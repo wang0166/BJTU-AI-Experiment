@@ -1,0 +1,36 @@
+# Raw data and generated datasets
+dataset/
+processed/
+
+# Training outputs and model artifacts
+checkpoints/
+runs/
+artifacts/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# Generated logs and caches
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Editor and local tooling
+.codex/
+.trae/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
