@@ -1,0 +1,16 @@
+{
+  "seed": 20261117,
+  "source_group_chars": 4,
+  "context_ratio": 0.2,
+  "min_side": 64,
+  "target_size": 224,
+  "split_targets": {
+    "train": 57,
+    "valid": 12,
+    "test": 12
+  },
+  "jpeg_quality": 95,
+  "max_split_attempts": 50,
+  "raw_dir": "dataset",
+  "out_dir": "processed/dataset-v1"
+}

@@ -1,0 +1,4 @@
+split,source_groups,source_images,crops
+train,57,2485,6319
+valid,12,571,1445
+test,12,556,1370
