@@ -32,7 +32,7 @@ PYTHONPATH=src python -m wood_defect.data stats --raw-dir <原始数据目录> -
 PYTHONPATH=src python -m wood_defect.data freeze --out-dir processed/dataset-v1
 ```
 
-`--raw-dir` 默认 `dataset`；本机原始数据位于 `D:/杂/dataset`，运行时显式传入即可。
+`--raw-dir` 默认 `dataset`；若原始数据放在其他位置，运行时显式传入即可。
 
 `crop` 支持 `--limit N` 只处理前 N 个框，用于冒烟验证。
 

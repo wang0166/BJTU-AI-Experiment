@@ -77,14 +77,14 @@ processed/dataset-v1/
 
 ## 5. 复现命令
 
-在仓库根目录（原始数据本机位于 `D:/杂/dataset`）：
+在仓库根目录执行（将原始数据放在 `dataset/`，或运行时用 `--raw-dir` 指向实际位置）：
 
 ```bash
-PYTHONPATH=src python -m wood_defect.data audit --raw-dir D:/杂/dataset --out-dir processed/dataset-v1
-PYTHONPATH=src python -m wood_defect.data split --raw-dir D:/杂/dataset --out-dir processed/dataset-v1
-PYTHONPATH=src python -m wood_defect.data crop --raw-dir D:/杂/dataset --out-dir processed/dataset-v1
-PYTHONPATH=src python -m wood_defect.data check --raw-dir D:/杂/dataset --out-dir processed/dataset-v1
-PYTHONPATH=src python -m wood_defect.data stats --raw-dir D:/杂/dataset --out-dir processed/dataset-v1
+PYTHONPATH=src python -m wood_defect.data audit --raw-dir dataset --out-dir processed/dataset-v1
+PYTHONPATH=src python -m wood_defect.data split --raw-dir dataset --out-dir processed/dataset-v1
+PYTHONPATH=src python -m wood_defect.data crop --raw-dir dataset --out-dir processed/dataset-v1
+PYTHONPATH=src python -m wood_defect.data check --raw-dir dataset --out-dir processed/dataset-v1
+PYTHONPATH=src python -m wood_defect.data stats --raw-dir dataset --out-dir processed/dataset-v1
 ```
 
 依赖：Python 3.11+ 与 Pillow，无需 torch。使用同一份原始数据与 `processing_config.json` 重跑，结果逐位一致。
