@@ -26,14 +26,7 @@ VGG11-BN 实现入口：
 
 原始数据位于本地 `dataset/`，包含 3612 张木板图像、8 类缺陷和 9211 个 YOLO 标注框，许可证为 CC BY 4.0。
 
-原始数据和生成数据不提交到 Git：
-
-```text
-dataset/
-processed/
-```
-
-打开项目后需另行放置原始数据。处理脚本将按照 OpenSpec 规格生成无来源组泄漏的分类数据集。
+原始数据不提交到 Git，打开项目后需另行放置。处理后的分类裁剪数据集已提交到 `processed/dataset-v1/`，包含 9134 张 224×224 裁剪图与完整追溯清单（manifest、来源组划分、类别统计、无效框记录）。处理脚本按 OpenSpec 规格可从原始数据重新生成相同结果，运行说明见 `docs/data_pipeline.md`。
 
 ## 项目约束
 
@@ -46,7 +39,10 @@ processed/
 ## 目录
 
 ```text
-dataset/   本地原始数据，不纳入 Git
-openspec/  变更提案、规格、设计、任务和分工
-README.md  项目入口
+dataset/               本地原始数据，不纳入 Git
+processed/dataset-v1/  处理后的分类数据集（已提交）
+docs/                  数据流水线与交接说明
+openspec/              变更提案、规格、设计、任务和分工
+src/                   模型与数据处理代码
+README.md              项目入口
 ```

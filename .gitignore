@@ -1,7 +1,13 @@
-# Raw data and generated datasets
+# Raw data stays local
 dataset/
 dataset.zip
-processed/
+
+# Processed dataset: commit dataset-v1 deliverables only
+processed/**
+!processed/dataset-v1
+!processed/dataset-v1/**
+processed/dataset-v1/crop_summary.json
+processed/dataset-v1/freeze_info.json
 
 # Training outputs and model artifacts
 checkpoints/
@@ -30,6 +36,7 @@ env/
 .trae/
 .vscode/
 .idea/
+.workbuddy/
 
 # OS files
 .DS_Store
