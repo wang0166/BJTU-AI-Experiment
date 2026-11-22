@@ -1,0 +1,8 @@
+{
+  "model_name": "vgg11_bn",
+  "num_classes": 8,
+  "input_size": [3, 224, 224],
+  "weights": "none",
+  "head_type": "gap",
+  "dropout": 0.5
+}

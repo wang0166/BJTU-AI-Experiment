@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-项目已完成 OpenSpec 规划，尚未开始数据处理、模型训练和结果生成。
+项目已完成 OpenSpec 规划，并已搭建通过冒烟验证的 VGG11-BN 模型；尚未开始数据处理、正式模型训练和结果生成。
 
 规划入口：
 
@@ -13,6 +13,14 @@
 - [规格](openspec/changes/add-wood-defect-classification/specs)
 - [任务](openspec/changes/add-wood-defect-classification/tasks.md)
 - [六人分工](openspec/changes/add-wood-defect-classification/team-division.md)
+
+VGG11-BN 实现入口：
+
+- [模型使用说明](docs/vgg11_bn.md)
+- [独立实现 change](openspec/changes/build-vgg11-bn-network)
+- 模型代码：`src/wood_defect/models/`
+- 自动化测试：`tests/test_vgg11_bn.py`
+- GPU 冒烟脚本：`scripts/vgg_smoke_test.py`
 
 ## 数据说明
 

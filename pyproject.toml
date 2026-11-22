@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wood-defect-classification"
+version = "0.1.0"
+description = "Classic CNN models for eight-class wood surface defect classification"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.11,<2.12",
+  "torchvision>=0.26,<0.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9,<10"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
