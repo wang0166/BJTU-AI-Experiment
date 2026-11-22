@@ -1,5 +1,6 @@
 # Raw data and generated datasets
 dataset/
+dataset.zip
 processed/
 
 # Training outputs and model artifacts
@@ -34,3 +35,4 @@ env/
 .DS_Store
 Thumbs.db
 
+dataset.zip
