@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-项目已完成 OpenSpec 规划，并已搭建通过冒烟验证的 VGG11-BN 模型；尚未开始数据处理、正式模型训练和结果生成。
+项目已完成 OpenSpec 规划并发布 `dataset-v1`。VGG11-BN 与 ResNet18 均有独立模型和冒烟验证入口。
 
 规划入口：
 
@@ -21,6 +21,52 @@ VGG11-BN 实现入口：
 - 模型代码：`src/wood_defect/models/`
 - 自动化测试：`tests/test_vgg11_bn.py`
 - GPU 冒烟脚本：`scripts/vgg_smoke_test.py`
+
+### ResNet18 基线
+
+在已安装项目依赖的 CUDA 环境中，从仓库根目录运行：
+
+```powershell
+python scripts/resnet_smoke_test.py --device cuda
+python scripts/train_classifier.py --config configs/resnet18_baseline.json
+python scripts/profile_classifier.py runs/resnet18_baseline
+```
+
+基线仅训练和验证 `dataset-v1`。来源组与类别映射在训练前检查，验证集 Macro-F1 用于选择最佳检查点和早停。默认结果目录 `runs/resnet18_baseline/` 保存配置、逐轮指标、曲线、最佳与最后检查点、最佳轮每类指标以及单张验证图推理耗时。重新运行时用 `--output` 指定新目录，保留原始记录。
+
+用同一训练配置复跑 VGG11-BN 并生成基线对比表：
+
+```powershell
+python scripts/train_classifier.py --config configs/resnet18_baseline.json --model-config configs/vgg11_bn.json --experiment-id vgg11_bn_baseline_local
+python scripts/profile_classifier.py runs/vgg11_bn_baseline_local
+python scripts/compare_baselines.py runs/vgg11_bn_baseline_local runs/resnet18_baseline --output runs/baseline_comparison
+```
+
+对比脚本核对两个运行的训练参数、数据文件校验和、初始化方式和硬件，并输出对比表、两条逐轮曲线的数据以及每类验证指标。
+
+### ResNet18 受控实验和多种子复验
+
+```powershell
+python scripts/run_resnet_experiments.py
+python scripts/repeat_resnet_best.py
+python scripts/prepare_resnet_handoff.py
+```
+
+第一条命令根据已完成的基线配置运行 8 组实验，逐组更新 `runs/resnet18_experiments/experiment_registry.csv`。第二条命令在基线与 8 组实验中按验证 Macro-F1 选配置，使用三个独立种子复验，并在 `runs/resnet18_seed_repeats/seed_summary.json` 保存均值和样本标准差。第三条命令核对各轮记录和检查点，并将验证集预测、混淆矩阵、代表性错误和交接索引写入 `runs/member_c_handoff/`。这些步骤只读取训练和验证图像。
+
+### 成员 C 的验证结果
+
+| 运行 | 验证准确率 | 验证 Macro-F1 |
+|---|---:|---:|
+| ResNet18 基线 | 69.97% | 0.6014 |
+| SiLU，受控实验的最优配置 | 80.97% | 0.7337 |
+| SiLU，三种子复验均值 ± 样本标准差 | 81.96% ± 0.50 个百分点 | 0.7289 ± 0.0074 |
+
+- [基线对比](runs/baseline_comparison/baseline_comparison.csv)，VGG11-BN 为本机复跑，待成员 B 复核。
+- [8 组实验台账](runs/resnet18_experiments/experiment_registry.csv)与[三种子汇总](runs/resnet18_seed_repeats/seed_summary.json)。
+- [交接索引](runs/member_c_handoff/handoff_summary.json)与[运行证据表](runs/member_c_handoff/member_d_experiment_evidence.csv)。
+
+已发布的记录使用原始 `runs/` 路径。重新训练或导出时指定新输出目录来保留这些记录。模型检查点使用 Git LFS 保存。测试集仍由组内统一冻结配置后评估。
 
 ## 数据说明
 

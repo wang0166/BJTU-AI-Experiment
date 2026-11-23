@@ -8,11 +8,13 @@ from typing import Any
 from torch import nn
 
 from wood_defect.models.vgg11_bn import MODEL_NAME, build_vgg11_bn
+from wood_defect.models.resnet18 import MODEL_NAME as RESNET18_NAME, build_resnet18
 
 ModelBuilder = Callable[..., nn.Module]
 
 _MODEL_BUILDERS: dict[str, ModelBuilder] = {
     MODEL_NAME: build_vgg11_bn,
+    RESNET18_NAME: build_resnet18,
 }
 
 

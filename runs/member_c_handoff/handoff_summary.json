@@ -1,0 +1,38 @@
+{
+  "dataset_version": "dataset-v1",
+  "dataset_sha256": {
+    "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+    "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+    "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+  },
+  "validated_run_count": 12,
+  "member_c_tasks": {
+    "2.4": "dataset split review passed",
+    "4.3": "CUDA smoke test passed",
+    "5.2": "ResNet18 baseline complete",
+    "5.4": "local comparison complete; team review pending",
+    "6.3": "eight controlled runs complete",
+    "6.6": "three independent seed repeats complete",
+    "8.7": "awaiting the report draft"
+  },
+  "test_status": "held_out",
+  "candidate_status": "validation_candidate_for_team_review",
+  "candidate_experiment": "r18_silu",
+  "candidate_checkpoint": "runs/resnet18_experiments/r18_silu/best.pt",
+  "candidate_checkpoint_sha256": "10386767a4fc647cddc98abccb102ce355b9d2090e8611dab851859163570b71",
+  "candidate_gradcam_target": "layer4.1.conv2",
+  "candidate_validation_accuracy": 0.8096885813148789,
+  "candidate_validation_macro_f1": 0.7336833345580254,
+  "candidate_inference_profile": "runs/resnet18_experiments/r18_silu/inference_profile.json",
+  "validation_misclassifications": 275,
+  "representative_error_selection": "Highest-confidence mistake per distinct class pair, up to 24 pairs",
+  "dataset_review": "artifacts/member_c_dataset_review.json",
+  "gpu_smoke_log": "artifacts/resnet_smoke_test.log",
+  "baseline_comparison": "runs/baseline_comparison/baseline_comparison.csv",
+  "seed_summary": "runs/resnet18_seed_repeats/seed_summary.json",
+  "pending_team_actions": [
+    "B reviews the local VGG11-BN comparison against the official baseline.",
+    "D confirms experiment IDs, freezes the deployment configuration, and evaluates the test split.",
+    "E supplies analysis figures for review and F supplies the report draft for section 8.7."
+  ]
+}

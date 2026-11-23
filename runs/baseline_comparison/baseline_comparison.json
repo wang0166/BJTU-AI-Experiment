@@ -1,0 +1,235 @@
+{
+  "test_status": "held_out",
+  "selection_metric": "macro_f1",
+  "elapsed_time_scope": "Sum of training and validation durations through the best epoch",
+  "shared_protocol": {
+    "training_config": {
+      "dataset": "processed/dataset-v1",
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "normalization": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "augmentation": {
+        "horizontal_flip": 0.5,
+        "rotation_degrees": 15,
+        "color_jitter": {
+          "brightness": 0.1,
+          "contrast": 0.1,
+          "saturation": 0.1,
+          "hue": 0.02
+        }
+      },
+      "optimizer": {
+        "name": "sgd",
+        "lr": 0.05,
+        "momentum": 0.9,
+        "weight_decay": 0.0005
+      },
+      "scheduler": {
+        "name": "cosine",
+        "warmup_epochs": 3
+      },
+      "imbalance_strategy": "inverse_frequency_weighted_cross_entropy",
+      "batch_size": 64,
+      "epochs": 60,
+      "patience": 10,
+      "selection_metric": "macro_f1",
+      "seed": 20261122,
+      "amp": true,
+      "workers": 4
+    },
+    "initialization": "none",
+    "dataset_sha256": {
+      "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+      "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+      "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+    },
+    "hardware": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "amp_active": true,
+    "profile_protocol": {
+      "split": "valid",
+      "batch_size": 1,
+      "precision": "float32",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "warmup": 30,
+      "repetitions": 100
+    }
+  },
+  "models": [
+    {
+      "model_name": "vgg11_bn",
+      "experiment_id": "vgg11_bn_baseline_local",
+      "source_run": "vgg11_bn_baseline_local",
+      "accuracy": 0.6788927335640138,
+      "macro_f1": 0.591755697167288,
+      "best_epoch": 10,
+      "last_epoch": 20,
+      "stop_reason": "early_stopping",
+      "seconds_to_best_epoch": 328.86932810011785,
+      "training_seconds": 624.8500979000237,
+      "parameter_count": 9230088,
+      "peak_gpu_memory_mib": 2989.7470703125,
+      "mean_inference_ms": 2.8134369966574013,
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "Crack",
+          "precision": 0.7777777777777778,
+          "recall": 0.691358024691358,
+          "f1": 0.7320261437908496,
+          "support": 81
+        },
+        {
+          "class_id": 1,
+          "class_name": "Dead knot",
+          "precision": 0.9387755102040817,
+          "recall": 0.6301369863013698,
+          "f1": 0.7540983606557377,
+          "support": 438
+        },
+        {
+          "class_id": 2,
+          "class_name": "Knot missing",
+          "precision": 0.43333333333333335,
+          "recall": 0.65,
+          "f1": 0.52,
+          "support": 20
+        },
+        {
+          "class_id": 3,
+          "class_name": "Knot with crack",
+          "precision": 0.21666666666666667,
+          "recall": 0.6842105263157895,
+          "f1": 0.3291139240506329,
+          "support": 76
+        },
+        {
+          "class_id": 4,
+          "class_name": "Live Knot",
+          "precision": 0.7870216306156406,
+          "recall": 0.7276923076923076,
+          "f1": 0.7561950439648282,
+          "support": 650
+        },
+        {
+          "class_id": 5,
+          "class_name": "Marrow",
+          "precision": 0.8157894736842105,
+          "recall": 0.6739130434782609,
+          "f1": 0.7380952380952381,
+          "support": 46
+        },
+        {
+          "class_id": 6,
+          "class_name": "Quartzity",
+          "precision": 0.13253012048192772,
+          "recall": 0.4782608695652174,
+          "f1": 0.20754716981132076,
+          "support": 23
+        },
+        {
+          "class_id": 7,
+          "class_name": "Resin",
+          "precision": 0.7931034482758621,
+          "recall": 0.6216216216216216,
+          "f1": 0.696969696969697,
+          "support": 111
+        }
+      ]
+    },
+    {
+      "model_name": "resnet18",
+      "experiment_id": "resnet18_baseline",
+      "source_run": "resnet18_baseline",
+      "accuracy": 0.6996539792387543,
+      "macro_f1": 0.601439422842258,
+      "best_epoch": 10,
+      "last_epoch": 20,
+      "stop_reason": "early_stopping",
+      "seconds_to_best_epoch": 119.26331229996867,
+      "training_seconds": 236.4667132999748,
+      "parameter_count": 11180616,
+      "peak_gpu_memory_mib": 957.32763671875,
+      "mean_inference_ms": 4.876440000953153,
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "Crack",
+          "precision": 0.7540983606557377,
+          "recall": 0.5679012345679012,
+          "f1": 0.647887323943662,
+          "support": 81
+        },
+        {
+          "class_id": 1,
+          "class_name": "Dead knot",
+          "precision": 0.8678304239401496,
+          "recall": 0.7945205479452054,
+          "f1": 0.8295589988081049,
+          "support": 438
+        },
+        {
+          "class_id": 2,
+          "class_name": "Knot missing",
+          "precision": 0.35555555555555557,
+          "recall": 0.8,
+          "f1": 0.49230769230769234,
+          "support": 20
+        },
+        {
+          "class_id": 3,
+          "class_name": "Knot with crack",
+          "precision": 0.24468085106382978,
+          "recall": 0.9078947368421053,
+          "f1": 0.3854748603351955,
+          "support": 76
+        },
+        {
+          "class_id": 4,
+          "class_name": "Live Knot",
+          "precision": 0.9070796460176991,
+          "recall": 0.6307692307692307,
+          "f1": 0.7441016333938294,
+          "support": 650
+        },
+        {
+          "class_id": 5,
+          "class_name": "Marrow",
+          "precision": 0.7555555555555555,
+          "recall": 0.7391304347826086,
+          "f1": 0.7472527472527473,
+          "support": 46
+        },
+        {
+          "class_id": 6,
+          "class_name": "Quartzity",
+          "precision": 0.1836734693877551,
+          "recall": 0.391304347826087,
+          "f1": 0.25,
+          "support": 23
+        },
+        {
+          "class_id": 7,
+          "class_name": "Resin",
+          "precision": 0.7181818181818181,
+          "recall": 0.7117117117117117,
+          "f1": 0.7149321266968326,
+          "support": 111
+        }
+      ]
+    }
+  ]
+}

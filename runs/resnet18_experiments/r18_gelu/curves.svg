@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300">
+<rect width="960" height="300" fill="white"/>
+<g font-family="sans-serif" font-size="13">
+<text x="48" y="26" font-weight="bold">Cross entropy</text>
+<path d="M 48 236.0 h 250" stroke="#ddd"/>
+<text x="42" y="240.0" text-anchor="end">0.00</text>
+<path d="M 48 189.0 h 250" stroke="#ddd"/>
+<text x="42" y="193.0" text-anchor="end">0.77</text>
+<path d="M 48 142.0 h 250" stroke="#ddd"/>
+<text x="42" y="146.0" text-anchor="end">1.54</text>
+<path d="M 48 95.0 h 250" stroke="#ddd"/>
+<text x="42" y="99.0" text-anchor="end">2.31</text>
+<path d="M 48 48.0 h 250" stroke="#ddd"/>
+<text x="42" y="52.0" text-anchor="end">3.08</text>
+<polyline points="48.0,125.4 61.2,149.2 74.3,157.8 87.5,165.4 100.6,171.3 113.8,172.8 126.9,176.8 140.1,180.1 153.3,183.7 166.4,184.7 179.6,186.7 192.7,187.3 205.9,188.0 219.1,191.5 232.2,194.3 245.4,192.4 258.5,193.5 271.7,197.6 284.8,195.8 298.0,198.0" fill="none" stroke="#2361b3" stroke-width="2"/>
+<polyline points="48.0,135.1 61.2,160.2 74.3,179.2 87.5,48.0 100.6,149.2 113.8,105.8 126.9,156.9 140.1,178.6 153.3,177.4 166.4,186.1 179.6,154.8 192.7,156.1 205.9,183.8 219.1,167.7 232.2,195.3 245.4,190.2 258.5,187.0 271.7,183.2 284.8,183.6 298.0,182.4" fill="none" stroke="#c44e32" stroke-width="2"/>
+<text x="48" y="256">Epoch 1</text>
+<text x="298" y="256" text-anchor="end">20</text>
+<text x="368" y="26" font-weight="bold">Top-1 accuracy</text>
+<path d="M 368 236.0 h 250" stroke="#ddd"/>
+<text x="362" y="240.0" text-anchor="end">0.00</text>
+<path d="M 368 189.0 h 250" stroke="#ddd"/>
+<text x="362" y="193.0" text-anchor="end">0.25</text>
+<path d="M 368 142.0 h 250" stroke="#ddd"/>
+<text x="362" y="146.0" text-anchor="end">0.50</text>
+<path d="M 368 95.0 h 250" stroke="#ddd"/>
+<text x="362" y="99.0" text-anchor="end">0.75</text>
+<path d="M 368 48.0 h 250" stroke="#ddd"/>
+<text x="362" y="52.0" text-anchor="end">1.00</text>
+<polyline points="368.0,164.6 381.2,147.7 394.3,141.7 407.5,133.2 420.6,122.7 433.8,119.4 446.9,117.1 460.1,113.6 473.3,112.3 486.4,112.3 499.6,108.5 512.7,109.7 525.9,109.8 539.1,106.7 552.2,103.2 565.4,105.6 578.5,104.6 591.7,101.2 604.8,101.5 618.0,100.6" fill="none" stroke="#2361b3" stroke-width="2"/>
+<polyline points="368.0,187.3 381.2,125.8 394.3,104.2 407.5,201.7 420.6,159.8 433.8,191.5 446.9,137.9 460.1,119.0 473.3,118.9 486.4,107.5 499.6,158.5 512.7,138.7 525.9,108.5 539.1,135.0 552.2,95.9 565.4,103.9 578.5,103.9 591.7,110.6 604.8,111.1 618.0,110.2" fill="none" stroke="#c44e32" stroke-width="2"/>
+<text x="368" y="256">Epoch 1</text>
+<text x="618" y="256" text-anchor="end">20</text>
+<text x="688" y="26" font-weight="bold">Macro-F1</text>
+<path d="M 688 236.0 h 250" stroke="#ddd"/>
+<text x="682" y="240.0" text-anchor="end">0.00</text>
+<path d="M 688 189.0 h 250" stroke="#ddd"/>
+<text x="682" y="193.0" text-anchor="end">0.25</text>
+<path d="M 688 142.0 h 250" stroke="#ddd"/>
+<text x="682" y="146.0" text-anchor="end">0.50</text>
+<path d="M 688 95.0 h 250" stroke="#ddd"/>
+<text x="682" y="99.0" text-anchor="end">0.75</text>
+<path d="M 688 48.0 h 250" stroke="#ddd"/>
+<text x="682" y="52.0" text-anchor="end">1.00</text>
+<polyline points="688.0,188.0 701.2,171.3 714.3,164.0 727.5,153.5 740.6,146.3 753.8,142.4 766.9,137.6 780.1,136.0 793.3,130.8 806.4,129.9 819.6,127.0 832.7,126.4 845.9,128.6 859.1,122.2 872.2,119.1 885.4,120.2 898.5,120.0 911.7,115.5 924.8,117.8 938.0,115.1" fill="none" stroke="#2361b3" stroke-width="2"/>
+<polyline points="688.0,190.1 701.2,157.4 714.3,147.8 727.5,194.8 740.6,159.1 753.8,182.4 766.9,147.8 780.1,146.9 793.3,142.9 806.4,117.7 819.6,163.6 832.7,170.5 845.9,128.2 859.1,149.1 872.2,118.9 885.4,126.0 898.5,126.2 911.7,128.8 924.8,130.6 938.0,129.5" fill="none" stroke="#c44e32" stroke-width="2"/>
+<text x="688" y="256">Epoch 1</text>
+<text x="938" y="256" text-anchor="end">20</text>
+<path d="M 374 278 h 20" stroke="#2361b3" stroke-width="2"/>
+<text x="400" y="282">Train</text>
+<path d="M 474 278 h 20" stroke="#c44e32" stroke-width="2"/>
+<text x="500" y="282">Validation</text>
+</g></svg>

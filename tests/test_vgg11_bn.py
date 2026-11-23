@@ -45,7 +45,7 @@ def test_factory_builds_default_eight_class_model() -> None:
     model = build_model("vgg11_bn")
     config = get_model_config(model)
 
-    assert available_models() == ("vgg11_bn",)
+    assert "vgg11_bn" in available_models()
     assert config.num_classes == 8
     assert config.input_size == (3, 224, 224)
     assert model.classifier[-1].out_features == 8
@@ -83,7 +83,7 @@ def test_builder_rejects_invalid_configuration(
 
 def test_factory_rejects_unknown_model() -> None:
     with pytest.raises(ValueError, match="Unknown model"):
-        build_model("resnet18")
+        build_model("unregistered_classifier")
 
 
 def test_standard_head_preserves_classic_dimensions() -> None:

@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "experiment_id": "r18_silu_seed_20261124",
+  "started_utc": "2026-11-23T08:16:04.901236+00:00",
+  "dataset_version": "dataset-v1",
+  "dataset_sha256": {
+    "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+    "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+    "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+  },
+  "test_status": "held_out",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python": "3.13.5",
+  "torch": "2.11.0+cu128",
+  "parameter_count": 11180616,
+  "train_samples": 6319,
+  "validation_samples": 1445,
+  "class_counts": [
+    378,
+    2002,
+    81,
+    352,
+    2822,
+    130,
+    127,
+    427
+  ],
+  "class_weights": [
+    2.089616298675537,
+    0.394542932510376,
+    9.751543045043945,
+    2.2439632415771484,
+    0.279899001121521,
+    6.075961589813232,
+    6.219488143920898,
+    1.84982430934906
+  ],
+  "amp_active": true,
+  "stop_reason": "epoch_budget",
+  "last_epoch": 60,
+  "best_epoch": 60,
+  "validation_accuracy": 0.8228373702422145,
+  "validation_macro_f1": 0.7333914287101952,
+  "training_seconds": 543.4790598999243,
+  "peak_gpu_memory_mib": 1237.89013671875,
+  "best_checkpoint": "best.pt",
+  "last_checkpoint": "last.pt"
+}

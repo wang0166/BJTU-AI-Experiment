@@ -1,0 +1,62 @@
+{
+  "timestamp_utc": "2026-11-23T06:41:29.487109+00:00",
+  "status": "passed",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "python_version": "3.13.5",
+  "torch_version": "2.11.0+cu128",
+  "torchvision_version": "0.26.0+cu128",
+  "seed": 20261122,
+  "model_config": {
+    "model_name": "resnet18",
+    "num_classes": 8,
+    "weights": "none",
+    "input_size": [
+      3,
+      224,
+      224
+    ]
+  },
+  "parameter_count": {
+    "total": 11180616,
+    "trainable": 11180616
+  },
+  "functional_smoke": {
+    "input_shape": [
+      2,
+      3,
+      224,
+      224
+    ],
+    "output_shape": [
+      2,
+      8
+    ],
+    "loss": 2.26611328125,
+    "gradients_finite": true,
+    "parameter_updated": true,
+    "checkpoint_round_trip_exact": true,
+    "amp_enabled": true
+  },
+  "cuda_batch_probe": {
+    "status": "completed",
+    "successful_batch_sizes": [
+      8,
+      16,
+      32,
+      48,
+      64
+    ],
+    "safe_batch_size": 64,
+    "peak_gpu_memory_mb": 912.28,
+    "peak_gpu_memory_by_batch_mb": {
+      "8": 198.95,
+      "16": 339.65,
+      "32": 529.21,
+      "48": 717.17,
+      "64": 912.28
+    },
+    "first_failure": null,
+    "note": "Training-step probe with AMP and SGD momentum; use a margin for formal runs."
+  }
+}
