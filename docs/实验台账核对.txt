@@ -1,0 +1,41 @@
+成员 D 实验台账核对
+2026-11-26
+
+纳入 13 条仓库运行记录。两组基线和三次种子复验有各自的记录。按任务书 6.5，
+采用仅统计不同调参配置的口径，现有 8/15 组，还差至少 7 组。CSV 中
+counts_toward_15 为 1 的记录计入这一口径。以前的本地三轮试训练留在原试训练台账。
+
+仓库可见证据
+两组基线来自成员 C 分支中的基线对比。使用相同训练协议、验证集和随机初始化策略。
+ResNet18 基线准确率 69.97%，Macro-F1 0.6014。
+VGG11-BN GAP 基线准确率 67.89%，Macro-F1 0.5918。
+8 组 ResNet18 调参中，SiLU 的验证 Macro-F1 最高，为 0.7337。
+SiLU 的三次独立种子复验得到验证 Macro-F1 均值 0.7289、样本标准差 0.0074。
+这些是分支已发布的验证结果。本次核对查阅了结果表、训练配置及产物路径，
+未重新执行训练或加载 Git LFS 权重。仓库结果标记测试集为 held_out。
+
+数据和计数口径
+基线比较中的 manifest.csv 和 group_split.csv 摘要与 main 冻结版一致。
+运行记录中的 class_mapping.json 哈希与仓库文件转换为 Windows CRLF 后精确对应，
+类别 ID 与名称一致。此前发现的 freeze_info.json 自身校验条目不一致仍需 A 核对，
+正式测试前应完成冻结文件复核。两种模型的初始化按仓库默认策略从零训练。
+AdamW 实验采用其对应学习率，应表述为一组优化方案，不能把差异单独归因于优化器。
+
+剩余工作
+成员 B。main、可见分支和 PR 中暂未找到 B 的 5 组 VGG11-BN 调参和三种子复验产物。
+成员 C 分支中的一组 VGG 基线已纳入台账。如果 B 另有本地结果，请提供每组的配置、
+验证结果、训练历史及最佳权重位置，再按模型和配置核对是否重复。
+成员 D。任务 6.4 要完成增强、Label Smoothing、类别权重或采样的策略对比，
+以仓库基线为参照，明确每组改动。若 B 交付 5 组不同的有效配置，补齐 15 组
+总量仍需至少 2 组额外的独立配置。任务 6.4 中尚未覆盖的策略也应逐项安排。
+两个模型按验证集 Macro-F1 选定配置并完成种子复验后，再冻结最终配置。
+
+来源
+任务书
+https://github.com/wang0166/BJTU-AI-Experiment/blob/main/openspec/changes/add-wood-defect-classification/tasks.md
+两组基线
+https://github.com/wang0166/BJTU-AI-Experiment/blob/95e87fc43a8acad089cf86f50be68486922f5d6c/runs/baseline_comparison/baseline_comparison.json
+成员 C 运行明细
+https://github.com/wang0166/BJTU-AI-Experiment/blob/95e87fc43a8acad089cf86f50be68486922f5d6c/runs/member_c_handoff/member_d_experiment_evidence.csv
+ResNet18 复验摘要
+https://github.com/wang0166/BJTU-AI-Experiment/blob/95e87fc43a8acad089cf86f50be68486922f5d6c/runs/resnet18_seed_repeats/seed_summary.json
