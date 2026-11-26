@@ -71,7 +71,7 @@ val_accuracy, val_macro_f1, train_time, peak_gpu_memory, checkpoint
 
 ## 关键依赖
 
-- 成员 A（王楷霖） 在 11-22 前冻结 `dataset-v1`。
+- 成员 A（王锴霖） 在 11-22 前冻结 `dataset-v1`。
 - 成员 D（刘玮丞） 在 11-21 前提供共享训练、指标和记录框架。
 - 成员 F（刘毅） 在 11-18 前确认是否允许 ImageNet 预训练。
 - 若教师未在 11-19 前答复，VGG11-BN 与 ResNet18 统一从零训练。
