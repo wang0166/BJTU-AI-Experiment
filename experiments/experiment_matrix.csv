@@ -1,0 +1,7 @@
+experiment_id,model,factor,baseline_value,experiment_value,config,status
+vgg_baseline,vgg11_bn,baseline,,,configs/experiments/vgg_baseline.json,complete
+vgg_t01_lr_010,vgg11_bn,learning_rate,0.05,0.1,configs/experiments/vgg_t01_lr_010.json,complete
+vgg_t02_lr_001,vgg11_bn,learning_rate,0.05,0.01,configs/experiments/vgg_t02_lr_001.json,complete
+vgg_t03_adamw,vgg11_bn,optimizer,SGD 0.05,AdamW 0.001,configs/experiments/vgg_t03_adamw.json,complete
+vgg_t04_label_smoothing,vgg11_bn,label_smoothing,0.0,0.1,configs/experiments/vgg_t04_label_smoothing.json,complete
+vgg_t05_unweighted_ce,vgg11_bn,imbalance_strategy,weighted_ce,none,configs/experiments/vgg_t05_unweighted_ce.json,complete

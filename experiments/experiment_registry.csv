@@ -1,0 +1,7 @@
+experiment_id,model,initialization,split_version,input_size,optimizer,learning_rate,batch_size,epoch_budget,augmentation,label_smoothing,imbalance_strategy,seed,stopping_epoch,best_epoch,val_accuracy,val_macro_f1,train_time_seconds,peak_gpu_memory_mb,checkpoint,test_status
+vgg_baseline,vgg11_bn,none,dataset-v1-grouped,224,sgd,0.05,64,60,conservative,0.0,weighted_ce,20261127,60,51,0.8138408065,0.7358592756,2843.139993,2967.684082,experiments/vgg_baseline/best.pt,not_evaluated
+vgg_t01_lr_010,vgg11_bn,none,dataset-v1-grouped,224,sgd,0.1,64,60,conservative,0.0,weighted_ce,20261127,60,56,0.8096885681,0.7325938499,2740.374586,2930.072266,experiments/vgg_t01_lr_010/best.pt,not_evaluated
+vgg_t02_lr_001,vgg11_bn,none,dataset-v1-grouped,224,sgd,0.01,64,60,conservative,0.0,weighted_ce,20261127,56,46,0.7826989889,0.7070672262,2774.895944,2930.072266,experiments/vgg_t02_lr_001/best.pt,not_evaluated
+vgg_t03_adamw,vgg11_bn,none,dataset-v1-grouped,224,adamw,0.001,64,60,conservative,0.0,weighted_ce,20261127,60,57,0.8276816607,0.7422586223,2989.066764,3002.787109,experiments/vgg_t03_adamw/best.pt,not_evaluated
+vgg_t04_label_smoothing,vgg11_bn,none,dataset-v1-grouped,224,sgd,0.05,64,60,conservative,0.1,weighted_ce,20261127,60,55,0.7993079424,0.7030055859,2126.981607,2930.072266,experiments/vgg_t04_label_smoothing/best.pt,not_evaluated
+vgg_t05_unweighted_ce,vgg11_bn,none,dataset-v1-grouped,224,sgd,0.05,64,60,conservative,0.0,none,20261127,49,39,0.8415225148,0.7588949412,1454.663342,2930.071777,experiments/vgg_t05_unweighted_ce/best.pt,not_evaluated

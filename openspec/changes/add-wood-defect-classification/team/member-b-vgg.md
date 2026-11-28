@@ -97,11 +97,11 @@ val_accuracy, val_macro_f1, train_time, peak_gpu_memory, checkpoint
 
 ## 个人完成清单
 
-- [ ] VGG11-BN 冒烟测试通过。
-- [ ] 安全 batch size 和峰值显存已记录。
-- [ ] VGG11-BN 独立基线完成。
-- [ ] 至少 5 组 VGG11-BN 受控实验完成。
-- [ ] 每组实验配置和结果完整。
+- [x] VGG11-BN 冒烟测试通过。
+- [x] 安全 batch size 和峰值显存已记录。
+- [x] VGG11-BN 独立基线完成。
+- [x] 至少 5 组 VGG11-BN 受控实验完成。
+- [x] 每组实验配置和结果完整。
 - [ ] 最佳配置完成 3 个随机种子复验。
 - [ ] 所有结果使用冻结分类数据和统一类别映射。
 - [ ] 报告中的 VGG 结果已完成数值复核。

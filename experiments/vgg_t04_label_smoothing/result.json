@@ -1,0 +1,178 @@
+{
+  "status": "complete",
+  "experiment_id": "vgg_t04_label_smoothing",
+  "model": "vgg11_bn",
+  "initialization": "none",
+  "split_version": "dataset-v1-grouped",
+  "input_size": 224,
+  "optimizer": "sgd",
+  "learning_rate": 0.05,
+  "batch_size": 64,
+  "epoch_budget": 60,
+  "stopping_epoch": 60,
+  "best_epoch": 55,
+  "augmentation": "conservative",
+  "label_smoothing": 0.1,
+  "imbalance_strategy": "weighted_ce",
+  "seed": 20261127,
+  "val_accuracy": 0.7993079423904419,
+  "val_macro_f1": 0.7030055859272449,
+  "per_class": [
+    {
+      "class_id": 0,
+      "support": 81,
+      "precision": 0.95,
+      "recall": 0.9382716049382716,
+      "f1": 0.9440993788819876,
+      "class_name": "Crack"
+    },
+    {
+      "class_id": 1,
+      "support": 438,
+      "precision": 0.9243697478991597,
+      "recall": 0.7534246575342466,
+      "f1": 0.830188679245283,
+      "class_name": "Dead knot"
+    },
+    {
+      "class_id": 2,
+      "support": 20,
+      "precision": 0.2857142857142857,
+      "recall": 0.9,
+      "f1": 0.4337349397590361,
+      "class_name": "Knot missing"
+    },
+    {
+      "class_id": 3,
+      "support": 76,
+      "precision": 0.4166666666666667,
+      "recall": 0.8552631578947368,
+      "f1": 0.560344827586207,
+      "class_name": "Knot with crack"
+    },
+    {
+      "class_id": 4,
+      "support": 650,
+      "precision": 0.8984238178633975,
+      "recall": 0.7892307692307692,
+      "f1": 0.8402948402948403,
+      "class_name": "Live Knot"
+    },
+    {
+      "class_id": 5,
+      "support": 46,
+      "precision": 0.7454545454545455,
+      "recall": 0.8913043478260869,
+      "f1": 0.8118811881188119,
+      "class_name": "Marrow"
+    },
+    {
+      "class_id": 6,
+      "support": 23,
+      "precision": 0.20754716981132076,
+      "recall": 0.4782608695652174,
+      "f1": 0.2894736842105263,
+      "class_name": "Quartzity"
+    },
+    {
+      "class_id": 7,
+      "support": 111,
+      "precision": 0.9181818181818182,
+      "recall": 0.9099099099099099,
+      "f1": 0.914027149321267,
+      "class_name": "Resin"
+    }
+  ],
+  "confusion_matrix": [
+    [
+      76,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    [
+      0,
+      330,
+      30,
+      14,
+      51,
+      2,
+      8,
+      3
+    ],
+    [
+      0,
+      0,
+      18,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      65,
+      7,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      22,
+      14,
+      75,
+      513,
+      0,
+      21,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      41,
+      4,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      11,
+      11,
+      0
+    ],
+    [
+      3,
+      3,
+      0,
+      1,
+      0,
+      0,
+      3,
+      101
+    ]
+  ],
+  "train_time_seconds": 2126.981606800001,
+  "peak_gpu_memory_mb": 2930.072265625,
+  "parameter_count": 9230088,
+  "checkpoint": "experiments/vgg_t04_label_smoothing/best.pt",
+  "test_status": "not_evaluated",
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.11.0+cu128",
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  }
+}
