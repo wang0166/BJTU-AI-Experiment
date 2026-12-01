@@ -1,0 +1,5 @@
+﻿run,owner,best_epoch,valid_loss,valid_accuracy,valid_macro_f1
+resnet18_baseline,C,10,0.7497,0.6997,0.6014
+r18_sgd_lr_001,C,56,0.5051,0.8249,0.7307
+r18_silu,C,52,0.5303,0.8097,0.7337
+r18_silu_seed_20261122_recreated,D,16,0.6614,0.7412,0.651

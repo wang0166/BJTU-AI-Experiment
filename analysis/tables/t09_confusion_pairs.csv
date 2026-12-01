@@ -1,0 +1,9 @@
+﻿model,true,pred,count,share_of_true
+vgg11_bn,Dead knot,Live Knot,62,0.13107822410147993
+vgg11_bn,Live Knot,Dead knot,44,0.07652173913043478
+vgg11_bn,Knot with crack,Live Knot,32,0.3333333333333333
+vgg11_bn,Live Knot,Knot with crack,18,0.03130434782608696
+resnet18,Live Knot,Knot with crack,111,0.19304347826086957
+resnet18,Live Knot,Dead knot,70,0.12173913043478261
+resnet18,Dead knot,Knot with crack,23,0.048625792811839326
+resnet18,Dead knot,Live Knot,16,0.03382663847780127
