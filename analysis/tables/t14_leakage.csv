@@ -1,0 +1,3 @@
+﻿scheme,groups,cross_train_valid,cross_all_three,cross_split_groups
+roboflow_original,81,80,77,81
+dataset-v1_grouped,81,0,0,0

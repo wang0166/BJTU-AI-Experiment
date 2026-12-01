@@ -1,0 +1,15 @@
+figure_id,figure_title,script,data_source,key_values,cited_in_chapter_draft,readability_check,reviewer_note
+FIG-01,八类总体分布与三集合分布,fig01_class_distribution.py,t01_class_distribution.csv,"Live Knot 44.3% / Knot missing 1.3% / 34.8:1 比例",Yes,8pt 字号可读 / 色盲友好配色,待 A 复核分布数字
+FIG-02,VGG11-BN 训练/验证曲线,fig02_vgg_curves.py,t02_vgg_curve_summary.csv,"best_epoch 41 / stop 51 / 验证 Macro-F1 0.7636",Yes,曲线清晰 / 圆点标记最佳 epoch,待 B 复核曲线形状
+FIG-03,ResNet18 训练/验证曲线,fig03_resnet_curves.py,t03_resnet_curve_summary.csv,"C SiLU 81.0% vs D 复建 74.1%",Yes,4 条曲线区分明显 / D 复建虚线,待 C 复核 D 复建口径
+FIG-04,两模型验证准确率对照,fig04_valid_accuracy_compare.py,t04_valid_accuracy_compare.csv,"VGG 80% vs R18 74.1%",Yes,柱状图清晰 / 数值标注无重叠,待 B 复核
+FIG-05,测试集模型对比与泛化落差,fig05_model_comparison.py,t05_model_comparison.csv,"VGG 82.7%/0.715 vs R18 72.9%/0.604 / 落差 5pp",Yes,泛化落差箭头清晰,待 D 复核测试指标
+FIG-06,多种子均值±标准差,fig06_seed_variance.py,t06_seed_variance.csv,"VGG 0.6855±0.0733 vs R18 0.7289±0.0074",Yes,误差棒清晰 / 单点散点标注,待 C 复核种子数据来源
+FIG-07,ResNet18 调参敏感性,fig07_resnet_sensitivity.py,t07_resnet_sensitivity.csv,"SiLU 73.37% 最优 / 基线 60.14%",Yes,双栏横向柱状图 / 因子颜色图例,待 C 复核 9 组实验口径
+FIG-08,VGG11-BN 调参敏感性,fig08_vgg_sensitivity.py,t08_vgg_sensitivity.csv,"unweighted CE 0.7589 最优",Yes,柱状图清晰,待 B 复核损失函数对比
+FIG-09,混淆矩阵,fig09_confusion_matrix.py,t09_confusion_pairs.csv,"VGG Dead knot→Live Knot 62 / R18 Live Knot→Knot with crack 111",Yes,热力图清晰 / 橙色框标注主错对,待 C 复核混淆对清单
+FIG-10,逐类 P/R/F1,fig10_per_class_metrics.py,t10_per_class_metrics.csv,"VGG Knot missing F1 0.250 / Quartzity 0.522",Yes,分组柱状图 / 图例在底部,待 C 复核每类指标
+FIG-11,效率对比,fig11_efficiency.py,t11_efficiency.csv + t11_inference_time.csv,"VGG 77.6ms vs R18 22.4ms (CPU) / 显存 2930 vs 1238 MiB",Yes,四子图并列 / † 标注 CPU 口径,待 D 复核推理时间实测
+FIG-12,Grad-CAM 对比,fig12_gradcam.py,t12_gradcam.csv,"VGG 聚焦木节中心 / R18 关注边缘",Yes,热力图清晰 / 高激活区高亮,待 B 复核关注区域语义
+FIG-13,错误样本叠加,fig13_error_cases.py,t13_error_cases.csv,"VGG 高置信度错误 87.8% / 低置信度 52.4%",Yes,原图+文字叠加清晰,待 B 复核失败原因分类
+FIG-14,泄漏对比,fig14_leakage_comparison.py,t14_leakage.csv,"随机划分虚高约 3pp (80-81% vs 77-81%)",Yes,双柱对比清晰,待 D 复核泄漏口径
