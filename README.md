@@ -1,48 +1,95 @@
 # 木材表面缺陷分类
 
-基于经典卷积神经网络完成木材表面缺陷八分类的课程项目。项目使用与板面缺陷对应的图像裁剪样本，分别独立训练和评估 VGG11-BN 与 ResNet18。
+基于两个经典卷积神经网络的木材表面缺陷八分类课程项目：VGG11-BN 与 ResNet18 在同一份冻结数据、同一类别映射、同一初始化政策下分别独立训练、调参与评估。
+
+**最终结果**（冻结测试集 1370 张 / 12 个来源组，配置冻结后单次评估）：
+
+| 模型 | Accuracy | Macro-F1 | 参数量 | 训练耗时 | CPU 推理 |
+|---|---:|---:|---:|---:|---:|
+| VGG11-BN | **82.70%** | **0.7148** | 9.23 M | 29.6 min | 77.58 ms/张 |
+| ResNet18 | 72.85% | 0.6040 | 11.18 M | 13.3 min | 22.38 ms/张 |
 
 ## 当前状态
 
-项目已完成 OpenSpec 规划，并已搭建通过冒烟验证的 VGG11-BN 模型；尚未开始数据处理、正式模型训练和结果生成。
+已完成：数据冻结（`dataset-v1`，9134 张）、两模型独立基线、15 组唯一配置受控实验、三种子复验、最终测试与 14 张图表。报告见 [`docs/report/report.md`](docs/report/report.md)（v0.9 定稿候选）。
 
-规划入口：
+## 环境
 
-- [提案](openspec/changes/add-wood-defect-classification/proposal.md)
-- [设计](openspec/changes/add-wood-defect-classification/design.md)
-- [规格](openspec/changes/add-wood-defect-classification/specs)
-- [任务](openspec/changes/add-wood-defect-classification/tasks.md)
-- [六人分工](openspec/changes/add-wood-defect-classification/team-division.md)
+Python 3.11+（数据处理）/ 3.14（分析）、PyTorch 2.11.0+cu128、torchvision 0.26.0，Windows + 8 GB 显存笔记本可跑通。
 
-VGG11-BN 实现入口：
+```powershell
+pip install -r requirements.txt
+```
 
-- [模型使用说明](docs/vgg11_bn.md)
-- [独立实现 change](openspec/changes/build-vgg11-bn-network)
-- 模型代码：`src/wood_defect/models/`
-- 自动化测试：`tests/test_vgg11_bn.py`
-- GPU 冒烟脚本：`scripts/vgg_smoke_test.py`
+依赖版本与许可证清单见 [`docs/references.md`](docs/references.md)。
 
-## 数据说明
+## 数据
 
-原始数据位于本地 `dataset/`，包含 3612 张木板图像、8 类缺陷和 9211 个 YOLO 标注框，许可证为 CC BY 4.0。
+原始数据为公开的木材表面缺陷数据集（CC BY 4.0）的 8 类子集，3612 张图、9211 个 YOLO 标注框。出处、许可证与本项目的修改说明见 [`docs/references.md`](docs/references.md) 第 1 节。
 
-原始数据不提交到 Git，打开项目后需另行放置。处理后的分类裁剪数据集已提交到 `processed/dataset-v1/`，包含 9134 张 224×224 裁剪图与完整追溯清单（manifest、来源组划分、类别统计、无效框记录）。处理脚本按 OpenSpec 规格可从原始数据重新生成相同结果，运行说明见 `docs/data_pipeline.md`。
+原始数据不纳入 Git，需置于本地 `dataset/`。处理后的分类数据集已提交到 `processed/dataset-v1/`（9134 张 224×224 裁剪图 + 完整追溯清单），无需原始数据即可直接训练。
 
-## 项目约束
+## 复现
 
-- VGG11-BN 与 ResNet18 均独立完成同一个八分类任务；
-- 两个模型使用相同的数据划分、类别映射和初始化政策；
-- 按文件名前四位划分木材来源组，避免连续帧泄漏；
-- 至少完成 15 组可复现的受控实验；
-- 最终测试集只在模型配置冻结后评估。
+数据处理（输入 `dataset/`，输出 `processed/dataset-v1/`）：
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m wood_defect.data audit
+python -m wood_defect.data split
+python -m wood_defect.data crop
+python -m wood_defect.data check
+python -m wood_defect.data stats
+python -m wood_defect.data freeze
+```
+
+训练与评估（示例：VGG11-BN 基线；其余实验换 `--config`）：
+
+```powershell
+python scripts/train_vgg_experiment.py --config configs/experiments/vgg_baseline.json
+```
+
+图表与数值表：
+
+```powershell
+cd analysis\scripts
+python make_all.py            # FIG-01…FIG-11、FIG-14 共 12 张图与对应数值表
+python fig12_gradcam.py       # FIG-12，需最终权重文件
+python fig13_error_cases.py   # FIG-13，需测试集预测结果
+```
+
+单元测试：
+
+```powershell
+python -m pytest tests
+```
 
 ## 目录
 
 ```text
 dataset/               本地原始数据，不纳入 Git
-processed/dataset-v1/  处理后的分类数据集（已提交）
-docs/                  数据流水线与交接说明
-openspec/              变更提案、规格、设计、任务和分工
-src/                   模型与数据处理代码
-README.md              项目入口
+processed/dataset-v1/  冻结的分类数据集（9134 张裁剪图与追溯清单）
+configs/               模型与实验配置
+experiments/           各次实验的配置、history 与结果
+analysis/              图表脚本、14 张图、数值表
+src/wood_defect/       数据处理与模型代码
+scripts/               训练与冒烟脚本
+docs/                  报告、数据流水线、引用清单与提交文档
+openspec/              变更提案、规格、设计、任务与六人分工
 ```
+
+## 项目约束
+
+- VGG11-BN 与 ResNet18 各自独立完成同一个八分类任务；
+- 两模型共用同一份冻结数据、同一类别映射，且均从零训练；
+- 按文件名前四位划分木材来源组，训练/验证/测试三集合组级互斥；
+- 15 组唯一配置实验，同一配置的不同随机种子不计为新实验；
+- 测试集只在配置冻结后评估一次。
+
+## 已知限制
+
+- ResNet18 的部分实验产物存放在成员分支，本仓库只保留汇总数值；
+- FIG-12/FIG-13 依赖最终权重与预测结果文件，单独运行前需按实际位置配置输入目录；
+- 少数类（Knot missing、Quartzity）测试支持数仅 15–17 张，单样本波动对指标影响明显。
+
+完整讨论见报告第 12 章。

@@ -16,21 +16,22 @@
 | # | 文档 | 状态 |
 |---|---|---|
 | B1 | `docs/teacher_requirements.md` | ✅ 已建（10 项均“未确认”，附默认口径与提问清单） |
-| B2 | `docs/references.md` | ✅ 已建（数据集链接待 A 补） |
+| B2 | `docs/references.md` | ✅ 已建（数据集出处已查实：Kodytek 2022 / Zenodo DOI，CC BY 4.0） |
 | B3 | `docs/aistudio.md` | ✅ 已建（项目未发布，地址待填） |
 | B4 | `docs/freeze_record.md` | ✅ 已建（12-07 回填校验和） |
 | B5 | `docs/submission_checklist.md`、`docs/submission_email.md` | ✅ 已建（阻断项 3 条） |
 
-外部事实仍缺：教师答复、数据集原始链接、AIStudio 地址、最终校验和。
+外部事实仍缺：教师答复、AIStudio 地址与组号、最终校验和（数据集出处已补齐，仅待 A 复核子集导出页）。
 
 ## C. 已发现的口径冲突（正文已规避，建议通知对应成员）
 
 | # | 冲突 | 处理 |
 |---|---|---|
-| C1 | `docs/data_pipeline.md` 内联类别分布合计 9162，冻结版 `class_statistics.csv` 为 9134（Live Knot 4049→4047、Knot with crack 542→524、Quartzity 171→165、Resin 650→648） | 正文按冻结版写；建议 A 修正该文档 |
+| C1 | `docs/data_pipeline.md` 内联类别分布合计 9162，冻结版 `class_statistics.csv` 为 9134（Live Knot 4049→4047、Knot with crack 542→524、Quartzity 171→165、Resin 650→648） | 正文按冻结版写；**已修正**：data_pipeline.md 现全为 9134 |
 | C2 | D 的台账核对于 11-26 写"B 的 5 组 VGG 调参未找到"，早于 B 的提交 | 正文按 main 上 6 组 VGG 写 |
 | C3 | 推理时间为 CPU 实测（200 张），非 GPU | 正文已标注"CPU 参考值" |
 | C4 | 测试集 1370 张 / 12 组，与验证集 1445 张 / 12 组来源组不同 | 已在 4.4 说明，避免误读 |
+| C5 | 原稿 §4.3 与结论 1 写"随机划分虚高约 3 个百分点"，但 t14/fig14 只有来源组重叠计数，无任何精度对比数据 | v0.9 已删除该数字，改为组级重叠论证；若 A/D 后续补做随机划分对照训练，可恢复该论点并补一张精度对比图 |
 
 ## D. 复核分工
 
@@ -41,7 +42,9 @@
 
 ## E. 进度
 
-- [x] 13 章正文初稿（v0.3）
+- [x] 13 章正文 v0.9 定稿候选
 - [x] 5 份配套文档（1.1、8.4、8.5、9.1、9.5、9.6）
-- [ ] 补外部事实：教师答复、数据集链接、AIStudio 地址 → v1.0
+- [x] 14 张图插入正文，图号改为按出现顺序 1–14，每图配四问
+- [x] 数据集署名落到报告与参考文献（Kodytek 2022 / Zenodo，CC BY 4.0）
+- [ ] 补外部事实：教师答复、AIStudio 地址、组号 → v1.0
 - [ ] 12-07 内部冻结

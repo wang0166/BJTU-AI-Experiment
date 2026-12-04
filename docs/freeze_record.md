@@ -15,11 +15,11 @@
 
 | # | 产物 | 位置 | 状态 | 冻结前须完成 |
 |---|---|---|---|---|
-| 1 | 课程报告 v1.0 | `docs/report/report.md` | v0.2 | 补 13.4 引用与 AIStudio 地址；B/C/D/E 复核 |
+| 1 | 课程报告 v1.0 | `docs/report/report.md` | v0.9 定稿候选 | 补 AIStudio 地址；B/C/D/E 复核 |
 | 2 | 图表包（14 张 SVG/PNG） | `analysis/figures/` | 已完成 | E 的编号与数值核对（9.3） |
 | 3 | 结果表（15 个 CSV） | `analysis/tables/` | 已完成 | 与报告表号一致 |
 | 4 | 实验台账 | `experiments/experiment_registry.csv` + D 台账 | 分两处 | 合并为提交用单表 |
-| 5 | README | `README.md` | 内容过期 | D 更新（8.3），F 复核 |
+| 5 | README | `README.md` | 已重写 | D 端到端复跑并复核（8.3） |
 | 6 | AIStudio 项目 | `docs/aistudio.md` | 未发布 | 发布并填地址 |
 | 7 | 提交压缩包 | — | 未打包 | 命名规则确认后打包 |
 
