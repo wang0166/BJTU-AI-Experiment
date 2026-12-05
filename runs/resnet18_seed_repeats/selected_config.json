@@ -1,0 +1,72 @@
+{
+  "selection_metric": "validation_macro_f1",
+  "tie_breaker": "validation_accuracy",
+  "selected_experiment": "r18_silu",
+  "selected_validation_macro_f1": 0.7336833345580254,
+  "selected_validation_accuracy": 0.8096885813148789,
+  "dataset_sha256": {
+    "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+    "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+    "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+  },
+  "seeds": [
+    20261123,
+    20261124,
+    20261125
+  ],
+  "config": {
+    "experiment_id": "r18_silu",
+    "dataset": "processed/dataset-v1",
+    "model": {
+      "model_name": "resnet18",
+      "num_classes": 8,
+      "weights": "none",
+      "activation": "silu"
+    },
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "augmentation": {
+      "horizontal_flip": 0.5,
+      "rotation_degrees": 15,
+      "color_jitter": {
+        "brightness": 0.1,
+        "contrast": 0.1,
+        "saturation": 0.1,
+        "hue": 0.02
+      }
+    },
+    "optimizer": {
+      "name": "sgd",
+      "lr": 0.05,
+      "momentum": 0.9,
+      "weight_decay": 0.0005
+    },
+    "scheduler": {
+      "name": "cosine",
+      "warmup_epochs": 3
+    },
+    "imbalance_strategy": "inverse_frequency_weighted_cross_entropy",
+    "batch_size": 64,
+    "epochs": 60,
+    "patience": 10,
+    "selection_metric": "macro_f1",
+    "seed": 20261122,
+    "amp": true,
+    "workers": 4
+  }
+}

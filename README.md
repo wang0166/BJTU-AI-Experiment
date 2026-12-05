@@ -49,6 +49,16 @@ python -m wood_defect.data freeze
 python scripts/train_vgg_experiment.py --config configs/experiments/vgg_baseline.json
 ```
 
+ResNet18 的训练与验证支持以下入口。复跑时使用新的输出目录，以保留原始结果。
+
+```powershell
+python scripts/resnet_smoke_test.py --device cuda
+python scripts/train_classifier.py --config configs/resnet18_baseline.json --output runs/resnet18_baseline_replay
+python scripts/profile_classifier.py runs/resnet18_baseline_replay
+```
+
+成员 C 的[8 组调参](runs/resnet18_experiments/experiment_registry.csv)、[三种子复验](runs/resnet18_seed_repeats/seed_summary.json)和[交接索引](runs/member_c_handoff/handoff_summary.json)记录的是训练、验证及验证集选型。正式测试见上方结果和[课程报告](docs/report/report.md)。
+
 图表与数值表：
 
 ```powershell
@@ -71,6 +81,7 @@ dataset/               本地原始数据，不纳入 Git
 processed/dataset-v1/  冻结的分类数据集（9134 张裁剪图与追溯清单）
 configs/               模型与实验配置
 experiments/           各次实验的配置、history 与结果
+runs/                  成员 C 的基线、调参、复验和 Git LFS 检查点
 analysis/              图表脚本、14 张图、数值表
 src/wood_defect/       数据处理与模型代码
 scripts/               训练与冒烟脚本
@@ -88,7 +99,7 @@ openspec/              变更提案、规格、设计、任务与六人分工
 
 ## 已知限制
 
-- ResNet18 的部分实验产物存放在成员分支，本仓库只保留汇总数值；
+- 成员 C 的历史检查点通过 Git LFS 保存。若打包需要实际权重，先在本地克隆中运行 `git lfs pull`，并核对交付文件，避免把指针当作权重；
 - FIG-12/FIG-13 依赖最终权重与预测结果文件，单独运行前需按实际位置配置输入目录；
 - 少数类（Knot missing、Quartzity）测试支持数仅 15–17 张，单样本波动对指标影响明显。
 

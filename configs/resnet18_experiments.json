@@ -1,0 +1,42 @@
+[
+  {
+    "id": "r18_sgd_lr_010",
+    "factor": "SGD learning rate",
+    "optimizer": {"lr": 0.1}
+  },
+  {
+    "id": "r18_sgd_lr_003",
+    "factor": "SGD learning rate",
+    "optimizer": {"lr": 0.03}
+  },
+  {
+    "id": "r18_sgd_lr_001",
+    "factor": "SGD learning rate",
+    "optimizer": {"lr": 0.01}
+  },
+  {
+    "id": "r18_adamw_lr_0001",
+    "factor": "Optimizer and learning rate (combo)",
+    "optimizer": {"name": "adamw", "lr": 0.001, "betas": [0.9, 0.999]}
+  },
+  {
+    "id": "r18_width_32",
+    "factor": "Stage width",
+    "model": {"base_width": 32}
+  },
+  {
+    "id": "r18_three_stages",
+    "factor": "Residual stage count",
+    "model": {"stage_count": 3}
+  },
+  {
+    "id": "r18_gelu",
+    "factor": "Activation",
+    "model": {"activation": "gelu"}
+  },
+  {
+    "id": "r18_silu",
+    "factor": "Activation",
+    "model": {"activation": "silu"}
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "split": "valid",
+  "batch_size": 1,
+  "precision": "float32",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "warmup": 30,
+  "repetitions": 100,
+  "checkpoint": "best.pt",
+  "checkpoint_bytes": 44801355,
+  "mean_inference_ms": 4.876440000953153,
+  "median_inference_ms": 4.613550030626357,
+  "scope": "Synchronized forward only. Input is already on the target device."
+}

@@ -1,0 +1,26 @@
+r18_width_32: 6319 train / 1445 valid on NVIDIA GeForce RTX 4060 Laptop GPU
+epoch 01/60 lr=0.016667 train_loss=1.7944 valid_loss=2.1316 valid_accuracy=0.1972 valid_macro_f1=0.2304 seconds=31.4
+epoch 02/60 lr=0.033333 train_loss=1.4346 valid_loss=1.0941 valid_accuracy=0.6519 valid_macro_f1=0.4428 seconds=6.1
+epoch 03/60 lr=0.050000 train_loss=1.3516 valid_loss=1.2452 valid_accuracy=0.5003 valid_macro_f1=0.4440 seconds=6.2
+epoch 04/60 lr=0.050000 train_loss=1.1582 valid_loss=1.0838 valid_accuracy=0.6173 valid_macro_f1=0.5172 seconds=6.2
+epoch 05/60 lr=0.049961 train_loss=1.0936 valid_loss=1.2544 valid_accuracy=0.5453 valid_macro_f1=0.4600 seconds=6.8
+epoch 06/60 lr=0.049843 train_loss=1.0358 valid_loss=2.3565 valid_accuracy=0.2872 valid_macro_f1=0.3319 seconds=6.9
+epoch 07/60 lr=0.049647 train_loss=0.9448 valid_loss=0.9282 valid_accuracy=0.6491 valid_macro_f1=0.4334 seconds=6.8
+epoch 08/60 lr=0.049373 train_loss=0.8872 valid_loss=1.4087 valid_accuracy=0.4235 valid_macro_f1=0.3705 seconds=6.8
+epoch 09/60 lr=0.049023 train_loss=0.8479 valid_loss=0.7531 valid_accuracy=0.6824 valid_macro_f1=0.5811 seconds=6.9
+epoch 10/60 lr=0.048597 train_loss=0.8325 valid_loss=0.8727 valid_accuracy=0.6498 valid_macro_f1=0.5939 seconds=6.8
+epoch 11/60 lr=0.048097 train_loss=0.8015 valid_loss=0.8887 valid_accuracy=0.6228 valid_macro_f1=0.5290 seconds=6.9
+epoch 12/60 lr=0.047524 train_loss=0.7816 valid_loss=1.5619 valid_accuracy=0.3329 valid_macro_f1=0.2668 seconds=6.8
+epoch 13/60 lr=0.046881 train_loss=0.7893 valid_loss=0.7839 valid_accuracy=0.7080 valid_macro_f1=0.5416 seconds=6.7
+epoch 14/60 lr=0.046168 train_loss=0.7377 valid_loss=2.2782 valid_accuracy=0.2180 valid_macro_f1=0.2230 seconds=7.3
+epoch 15/60 lr=0.045389 train_loss=0.6837 valid_loss=0.6239 valid_accuracy=0.7730 valid_macro_f1=0.6448 seconds=7.8
+epoch 16/60 lr=0.044546 train_loss=0.7081 valid_loss=1.1182 valid_accuracy=0.5765 valid_macro_f1=0.4806 seconds=7.3
+epoch 17/60 lr=0.043641 train_loss=0.6879 valid_loss=0.7370 valid_accuracy=0.7156 valid_macro_f1=0.5936 seconds=8.5
+epoch 18/60 lr=0.042678 train_loss=0.6496 valid_loss=0.7826 valid_accuracy=0.7024 valid_macro_f1=0.6219 seconds=9.0
+epoch 19/60 lr=0.041659 train_loss=0.6588 valid_loss=0.8059 valid_accuracy=0.7066 valid_macro_f1=0.5852 seconds=11.1
+epoch 20/60 lr=0.040587 train_loss=0.6235 valid_loss=0.8765 valid_accuracy=0.6858 valid_macro_f1=0.5968 seconds=11.8
+epoch 21/60 lr=0.039467 train_loss=0.6025 valid_loss=0.6405 valid_accuracy=0.7502 valid_macro_f1=0.6442 seconds=11.8
+epoch 22/60 lr=0.038301 train_loss=0.6000 valid_loss=0.7677 valid_accuracy=0.7038 valid_macro_f1=0.6360 seconds=7.7
+epoch 23/60 lr=0.037093 train_loss=0.6030 valid_loss=0.7580 valid_accuracy=0.7073 valid_macro_f1=0.5963 seconds=10.3
+epoch 24/60 lr=0.035847 train_loss=0.6107 valid_loss=1.1808 valid_accuracy=0.5114 valid_macro_f1=0.4618 seconds=10.9
+epoch 25/60 lr=0.034567 train_loss=0.5701 valid_loss=0.7489 valid_accuracy=0.7142 valid_macro_f1=0.5953 seconds=10.6

@@ -1,0 +1,57 @@
+{
+  "task": "2.4",
+  "status": "passed",
+  "checked_utc": "2026-11-23T07:10:59.621891+00:00",
+  "dataset_version": "dataset-v1",
+  "scope": "CSV metadata only; no crop images opened",
+  "source_groups_disjoint": true,
+  "dataset_sha256": {
+    "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+    "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+    "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+  },
+  "splits": {
+    "train": {
+      "source_groups": 57,
+      "samples": 6319,
+      "class_counts": {
+        "0": 378,
+        "1": 2002,
+        "2": 81,
+        "3": 352,
+        "4": 2822,
+        "5": 130,
+        "6": 127,
+        "7": 427
+      }
+    },
+    "valid": {
+      "source_groups": 12,
+      "samples": 1445,
+      "class_counts": {
+        "0": 81,
+        "1": 438,
+        "2": 20,
+        "3": 76,
+        "4": 650,
+        "5": 46,
+        "6": 23,
+        "7": 111
+      }
+    },
+    "test": {
+      "source_groups": 12,
+      "samples": 1370,
+      "class_counts": {
+        "0": 54,
+        "1": 473,
+        "2": 17,
+        "3": 96,
+        "4": 575,
+        "5": 30,
+        "6": 15,
+        "7": 110
+      }
+    }
+  }
+}

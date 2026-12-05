@@ -1,0 +1,3 @@
+﻿model_name,experiment_id,source_run,accuracy,macro_f1,best_epoch,last_epoch,stop_reason,seconds_to_best_epoch,training_seconds,parameter_count,peak_gpu_memory_mib,mean_inference_ms
+vgg11_bn,vgg11_bn_baseline_local,vgg11_bn_baseline_local,0.6788927335640138,0.591755697167288,10,20,early_stopping,328.86932810011785,624.8500979000237,9230088,2989.7470703125,2.8134369966574013
+resnet18,resnet18_baseline,resnet18_baseline,0.6996539792387543,0.601439422842258,10,20,early_stopping,119.26331229996867,236.4667132999748,11180616,957.32763671875,4.876440000953153
