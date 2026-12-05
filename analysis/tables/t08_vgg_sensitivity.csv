@@ -1,0 +1,7 @@
+﻿experiment_id,label,optimizer,learning_rate,label_smoothing,imbalance_strategy,best_epoch,stopping_epoch,val_accuracy,val_macro_f1,train_time_seconds,peak_gpu_memory_mb
+vgg_t04_label_smoothing,Label smoothing 0.0 → 0.1,sgd,0.05,0.1,weighted_ce,55,60,0.7993079424,0.7030055859,2126.981607,2930.072266
+vgg_t02_lr_001,学习率 0.05 → 0.01,sgd,0.01,0.0,weighted_ce,46,56,0.7826989889,0.7070672262,2774.895944,2930.072266
+vgg_t01_lr_010,学习率 0.05 → 0.1,sgd,0.1,0.0,weighted_ce,56,60,0.8096885681,0.7325938499,2740.374586,2930.072266
+vgg_baseline,基线（SGD 0.05，加权 CE）,sgd,0.05,0.0,weighted_ce,51,60,0.8138408065,0.7358592756,2843.139993,2967.684082
+vgg_t03_adamw,优化器：SGD → AdamW 0.001,adamw,0.001,0.0,weighted_ce,57,60,0.8276816607,0.7422586223,2989.066764,3002.787109
+vgg_t05_unweighted_ce,加权 CE → 普通 CE,sgd,0.05,0.0,none,39,49,0.8415225148,0.7588949412,1454.663342,2930.071777

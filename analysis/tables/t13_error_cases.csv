@@ -1,0 +1,4 @@
+﻿model,true_class,pred_class,crop_path,true_prob,pred_prob,case
+vgg11_bn,Dead knot,Live Knot,test/101700077_0003_c1.jpg,0.0101,0.8784,VGG 最大数量错对 (62)
+vgg11_bn,Knot missing,Dead knot,test/105600015_0000_c2.jpg,0.0135,0.5242,VGG 归一化最差 (recall 17.6%)
+resnet18,Live Knot,Knot with crack,test/105600044_0005_c4.jpg,0.0431,0.5667,R18 最大数量错对 (111)

@@ -7,7 +7,6 @@ processed/**
 !processed/dataset-v1
 !processed/dataset-v1/**
 processed/dataset-v1/crop_summary.json
-processed/dataset-v1/freeze_info.json
 
 # Training outputs and model artifacts
 checkpoints/

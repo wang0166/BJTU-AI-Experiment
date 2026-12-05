@@ -1,0 +1,7 @@
+{
+  "experiment_id": "vgg_t04_label_smoothing", "seed": 20261127, "epochs": 60,
+  "early_stopping_patience": 10, "warmup_epochs": 3, "batch_size": 64, "num_workers": 4,
+  "optimizer": "sgd", "learning_rate": 0.05, "momentum": 0.9, "weight_decay": 0.0005,
+  "augmentation": "conservative", "imbalance_strategy": "weighted_ce", "label_smoothing": 0.1,
+  "weights": "none", "head_type": "gap", "dropout": 0.5
+}

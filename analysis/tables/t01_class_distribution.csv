@@ -1,0 +1,9 @@
+﻿class_id,class_name,train_count,valid_count,test_count,train_pct,valid_pct,test_pct,total,total_pct,is_minority
+4,Live Knot,2822,650,575,44.66,44.98,41.97,4047,44.31,False
+1,Dead knot,2002,438,473,31.68,30.31,34.53,2913,31.89,False
+7,Resin,427,111,110,6.76,7.68,8.03,648,7.09,False
+3,Knot with crack,352,76,96,5.57,5.26,7.01,524,5.74,False
+0,Crack,378,81,54,5.98,5.61,3.94,513,5.62,False
+5,Marrow,130,46,30,2.06,3.18,2.19,206,2.26,True
+6,Quartzity,127,23,15,2.01,1.59,1.09,165,1.81,True
+2,Knot missing,81,20,17,1.28,1.38,1.24,118,1.29,True

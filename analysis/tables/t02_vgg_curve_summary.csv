@@ -1,0 +1,3 @@
+﻿run,seed,epochs,best_epoch,valid_loss,valid_accuracy,valid_macro_f1
+vgg_t05_unweighted_ce_seed_20261128,20261128,51,41,0.4069,0.8478,0.7636
+vgg_baseline,20261127,60,51,0.5746,0.8138,0.7359

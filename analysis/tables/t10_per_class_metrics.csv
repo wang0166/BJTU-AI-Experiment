@@ -1,0 +1,17 @@
+﻿model,class_name,support,precision,recall,f1
+vgg11_bn,Live Knot,575,0.8317,0.8852,0.8576
+vgg11_bn,Dead knot,473,0.845,0.8182,0.8314
+vgg11_bn,Resin,110,0.8083,0.8818,0.8435
+vgg11_bn,Knot with crack,96,0.679,0.5729,0.6215
+vgg11_bn,Crack,54,0.9259,0.9259,0.9259
+vgg11_bn,Marrow,30,0.8667,0.8667,0.8667
+vgg11_bn,Knot missing,17,0.4286,0.1765,0.25
+vgg11_bn,Quartzity,15,0.75,0.4,0.5217
+resnet18,Live Knot,575,0.9181,0.6435,0.7566
+resnet18,Dead knot,473,0.8316,0.8351,0.8333
+resnet18,Resin,110,0.717,0.6909,0.7037
+resnet18,Knot with crack,96,0.3366,0.7188,0.4585
+resnet18,Crack,54,0.6216,0.8519,0.7187
+resnet18,Marrow,30,0.5,0.8667,0.6341
+resnet18,Knot missing,17,0.3929,0.6471,0.4889
+resnet18,Quartzity,15,0.1852,0.3333,0.2381

@@ -1,0 +1,252 @@
+crop_path,source_group,source_image,box_index,class_id,class_name,split,box_width_px,box_height_px
+train/101100062_0001_c0.jpg,1011,101100062_jpg.rf.842d3617146deecfa8174f0ff96b8114.jpg,1,0,Crack,train,6.0,2.0
+train/105400078_0005_c0.jpg,1054,105400078_jpg.rf.fb2dd45bb2f141bebb9c9e1a99ac9b4d.jpg,5,0,Crack,train,1.0,1.0
+train/99900011_0003_c0.jpg,9990,99900011_jpg.rf.2f6fa476e1b8b5c6ae0dc734026d60cc.jpg,3,0,Crack,train,3.0,2.0
+train/100000008_0001_c1.jpg,1000,100000008_jpg.rf.6869090b4202c37b869ab595aef74391.jpg,1,1,Dead knot,train,1.0,2.0
+train/100000009_0003_c1.jpg,1000,100000009_jpg.rf.85bd3ac016f56006a99d43959c6a3a6d.jpg,3,1,Dead knot,train,1.0,2.0
+train/100000021_0002_c1.jpg,1000,100000021_jpg.rf.c4dabbd7f90517733354756e6e44f86e.jpg,2,1,Dead knot,train,1.0,2.0
+train/100000062_0001_c1.jpg,1000,100000062_jpg.rf.a03c33ffd931674244a25f1e8f60df26.jpg,1,1,Dead knot,train,1.0,2.0
+train/100700003_0001_c1.jpg,1007,100700003_jpg.rf.bf08c081c4cef5dccb99e71faae052d1.jpg,1,1,Dead knot,train,8.0,2.0
+train/100700050_0000_c1.jpg,1007,100700050_jpg.rf.d1b4ad206c91e14d34b40317bd8ba38f.jpg,0,1,Dead knot,train,9.0,4.0
+train/100700077_0007_c1.jpg,1007,100700077_jpg.rf.e068971b7481f2eef2d45b2a65b61aa4.jpg,7,1,Dead knot,train,7.0,2.0
+train/101100062_0003_c1.jpg,1011,101100062_jpg.rf.842d3617146deecfa8174f0ff96b8114.jpg,3,1,Dead knot,train,6.0,1.0
+train/101500014_0000_c1.jpg,1015,101500014_jpg.rf.823e3f6102df8c567906f575ab48f686.jpg,0,1,Dead knot,train,7.0,4.0
+train/101500018_0002_c1.jpg,1015,101500018_jpg.rf.ba914a53fd8455405303f0bed1f22f3f.jpg,2,1,Dead knot,train,5.0,2.0
+train/104900021_0002_c1.jpg,1049,104900021_jpg.rf.24a5a86966fce2effd4f84f8d5eb450b.jpg,2,1,Dead knot,train,5.0,4.0
+train/104900021_0003_c1.jpg,1049,104900021_jpg.rf.24a5a86966fce2effd4f84f8d5eb450b.jpg,3,1,Dead knot,train,4.0,3.0
+train/104900021_0004_c1.jpg,1049,104900021_jpg.rf.24a5a86966fce2effd4f84f8d5eb450b.jpg,4,1,Dead knot,train,3.0,7.0
+train/105100052_0002_c1.jpg,1051,105100052_jpg.rf.c2e66f7de951894dadbbf526db27be0b.jpg,2,1,Dead knot,train,9.0,3.0
+train/105200084_0001_c1.jpg,1052,105200084_jpg.rf.15cf4450549bb355db0cadcea84198bd.jpg,1,1,Dead knot,train,2.0,2.0
+train/105200084_0002_c1.jpg,1052,105200084_jpg.rf.15cf4450549bb355db0cadcea84198bd.jpg,2,1,Dead knot,train,14.0,2.0
+train/106200037_0000_c1.jpg,1062,106200037_jpg.rf.4d3f702d07005b06026b9b1831368818.jpg,0,1,Dead knot,train,1.0,2.0
+train/106300023_0001_c1.jpg,1063,106300023_jpg.rf.eddce91ca2d3d929f6677fc78e156aff.jpg,1,1,Dead knot,train,3.0,4.0
+train/107900005_0001_c1.jpg,1079,107900005_jpg.rf.587da1e663e106cf3d079a86a9482d51.jpg,1,1,Dead knot,train,1.0,2.0
+train/107900038_0001_c1.jpg,1079,107900038_jpg.rf.1590ae9039d7103e381b61a36b876a50.jpg,1,1,Dead knot,train,4.0,3.0
+train/107900038_0002_c1.jpg,1079,107900038_jpg.rf.1590ae9039d7103e381b61a36b876a50.jpg,2,1,Dead knot,train,1.0,2.0
+train/107900038_0003_c1.jpg,1079,107900038_jpg.rf.1590ae9039d7103e381b61a36b876a50.jpg,3,1,Dead knot,train,1.0,1.0
+train/107900070_0001_c1.jpg,1079,107900070_jpg.rf.9abc83fa1779cbb7465e75718da7b1a2.jpg,1,1,Dead knot,train,4.0,4.0
+train/107900074_0004_c1.jpg,1079,107900074_jpg.rf.261c38c0223faee4af2df7a03fecf23a.jpg,4,1,Dead knot,train,2.0,2.0
+train/108900063_0000_c1.jpg,1089,108900063_jpg.rf.74ce1c69ba7af2c694ad74ca1c24d5a1.jpg,0,1,Dead knot,train,9.0,2.0
+train/108900076_0000_c1.jpg,1089,108900076_jpg.rf.8aa3370508bfc9dd3d92e4e7272b8410.jpg,0,1,Dead knot,train,6.0,3.0
+train/109200049_0003_c1.jpg,1092,109200049_jpg.rf.c0063e04cbfefd726b78e5037eb71ccc.jpg,3,1,Dead knot,train,1.0,2.0
+train/109200049_0004_c1.jpg,1092,109200049_jpg.rf.c0063e04cbfefd726b78e5037eb71ccc.jpg,4,1,Dead knot,train,1.0,1.0
+train/109200049_0005_c1.jpg,1092,109200049_jpg.rf.c0063e04cbfefd726b78e5037eb71ccc.jpg,5,1,Dead knot,train,1.0,7.0
+train/109300036_0002_c1.jpg,1093,109300036_jpg.rf.b8cb93246b0869c61ba4f5e121ae6fa1.jpg,2,1,Dead knot,train,1.0,5.0
+train/109600002_0000_c1.jpg,1096,109600002_jpg.rf.71e36c41f565b9dba4b1c43ade0323b2.jpg,0,1,Dead knot,train,1.0,2.0
+train/109800017_0000_c1.jpg,1098,109800017_jpg.rf.5127e2bd70312ffc338bad81cc9acb3e.jpg,0,1,Dead knot,train,4.0,4.0
+train/110100070_0001_c1.jpg,1101,110100070_jpg.rf.a7388b37b55902f75eed70ba7729143b.jpg,1,1,Dead knot,train,8.0,3.0
+train/110700009_0002_c1.jpg,1107,110700009_jpg.rf.b8748a70a032ddade4e0914928c4ca5c.jpg,2,1,Dead knot,train,1.0,2.0
+train/110700009_0003_c1.jpg,1107,110700009_jpg.rf.b8748a70a032ddade4e0914928c4ca5c.jpg,3,1,Dead knot,train,1.0,1.0
+train/110700009_0004_c1.jpg,1107,110700009_jpg.rf.b8748a70a032ddade4e0914928c4ca5c.jpg,4,1,Dead knot,train,13.0,2.0
+train/110900030_0001_c1.jpg,1109,110900030_jpg.rf.0e3b1e8d4d0ffcc110bbdb83ad8e1d97.jpg,1,1,Dead knot,train,7.0,4.0
+train/111200037_0000_c1.jpg,1112,111200037_jpg.rf.9adbf383daf57a1007732c130855cbf7.jpg,0,1,Dead knot,train,5.0,4.0
+train/111200061_0001_c1.jpg,1112,111200061_jpg.rf.11896bd8a70fb7625a835f92cf25b7ed.jpg,1,1,Dead knot,train,2.0,1.0
+train/113300008_0001_c1.jpg,1133,113300008_jpg.rf.a11203fab290ca1a5811bb65de76aeb7.jpg,1,1,Dead knot,train,1.0,2.0
+train/114600081_0000_c1.jpg,1146,114600081_jpg.rf.956659f041222386bf5ed8db0831c775.jpg,0,1,Dead knot,train,2.0,2.0
+train/115600045_0008_c1.jpg,1156,115600045_jpg.rf.3b003197491570341933173bf1a1811f.jpg,8,1,Dead knot,train,4.0,4.0
+train/104600023_0001_c2.jpg,1046,104600023_jpg.rf.27d32c6894670500d31b0acd74760d5f.jpg,1,2,Knot missing,train,2.0,1.0
+train/104600023_0002_c2.jpg,1046,104600023_jpg.rf.27d32c6894670500d31b0acd74760d5f.jpg,2,2,Knot missing,train,3.0,2.0
+train/100000044_0000_c3.jpg,1000,100000044_jpg.rf.a119aa2b0f4dcfb63ea9e5dc0c6dc0e1.jpg,0,3,Knot with crack,train,9.0,4.0
+train/101500016_0001_c3.jpg,1015,101500016_jpg.rf.544ae0f236d45d5a31600d3a065a68f0.jpg,1,3,Knot with crack,train,1.0,2.0
+train/101500063_0000_c3.jpg,1015,101500063_jpg.rf.6827c63156a17d4328dbc1c4793de4aa.jpg,0,3,Knot with crack,train,2.0,2.0
+train/101500063_0001_c3.jpg,1015,101500063_jpg.rf.6827c63156a17d4328dbc1c4793de4aa.jpg,1,3,Knot with crack,train,4.0,4.0
+train/103200026_0000_c3.jpg,1032,103200026_jpg.rf.77c1be58fbaaa710d5f52e39344f31cc.jpg,0,3,Knot with crack,train,5.0,1.0
+train/103900043_0000_c3.jpg,1039,103900043_jpg.rf.9d8fa2dfd24eb292cf5e53678055e0c0.jpg,0,3,Knot with crack,train,2.0,2.0
+train/103900043_0001_c3.jpg,1039,103900043_jpg.rf.9d8fa2dfd24eb292cf5e53678055e0c0.jpg,1,3,Knot with crack,train,1.0,3.0
+train/103900063_0001_c3.jpg,1039,103900063_jpg.rf.03166ba5e013acf94387d1e79834ff07.jpg,1,3,Knot with crack,train,8.0,4.0
+train/103900067_0000_c3.jpg,1039,103900067_jpg.rf.5fd3e77bb75f4eed3a6ec1cd7da68f99.jpg,0,3,Knot with crack,train,2.0,2.0
+train/104600084_0001_c3.jpg,1046,104600084_jpg.rf.825132d5851d44ff0eea1e779baba19b.jpg,1,3,Knot with crack,train,3.0,1.0
+train/104600084_0002_c3.jpg,1046,104600084_jpg.rf.825132d5851d44ff0eea1e779baba19b.jpg,2,3,Knot with crack,train,4.0,4.0
+train/104700070_0000_c3.jpg,1047,104700070_jpg.rf.19b3d3dd3710302b0809fc2e88f85b04.jpg,0,3,Knot with crack,train,1.0,2.0
+train/104700075_0000_c3.jpg,1047,104700075_jpg.rf.82ae719649ac1338feef6c107a858ed2.jpg,0,3,Knot with crack,train,1.0,2.0
+train/105100003_0001_c3.jpg,1051,105100003_jpg.rf.6042bc0851cad07d644822180e8636d6.jpg,1,3,Knot with crack,train,2.0,1.0
+train/105100003_0002_c3.jpg,1051,105100003_jpg.rf.6042bc0851cad07d644822180e8636d6.jpg,2,3,Knot with crack,train,1.0,2.0
+train/105100006_0000_c3.jpg,1051,105100006_jpg.rf.281bfffde1d5e8df557e3c08197a6342.jpg,0,3,Knot with crack,train,4.0,7.0
+train/105200081_0001_c3.jpg,1052,105200081_jpg.rf.defab23e864e879b12f0a4d69ee0cb2e.jpg,1,3,Knot with crack,train,12.0,2.0
+train/105900023_0001_c3.jpg,1059,105900023_jpg.rf.f0fec92777b9df99de248d3426643893.jpg,1,3,Knot with crack,train,6.0,4.0
+train/105900053_0000_c3.jpg,1059,105900053_jpg.rf.bfd3278fa6c4f57bb9b92032275eac1e.jpg,0,3,Knot with crack,train,7.0,4.0
+train/106200043_0000_c3.jpg,1062,106200043_jpg.rf.b0a09a1b645e29b1663f8016509fee1e.jpg,0,3,Knot with crack,train,3.0,2.0
+train/106200080_0000_c3.jpg,1062,106200080_jpg.rf.7bf804bbd501c13808086a06cc222fdf.jpg,0,3,Knot with crack,train,5.0,4.0
+train/106200080_0002_c3.jpg,1062,106200080_jpg.rf.7bf804bbd501c13808086a06cc222fdf.jpg,2,3,Knot with crack,train,3.0,13.0
+train/106300001_0002_c3.jpg,1063,106300001_jpg.rf.01f435b83453572857c03bae53e33e06.jpg,2,3,Knot with crack,train,3.0,2.0
+train/106300001_0004_c3.jpg,1063,106300001_jpg.rf.01f435b83453572857c03bae53e33e06.jpg,4,3,Knot with crack,train,4.0,2.0
+train/106300033_0000_c3.jpg,1063,106300033_jpg.rf.4e4d30c8f9b6f3e904f8138c215c1441.jpg,0,3,Knot with crack,train,4.0,3.0
+train/106300037_0000_c3.jpg,1063,106300037_jpg.rf.0f1b321b84843615ec1b262a1cd1212c.jpg,0,3,Knot with crack,train,3.0,3.0
+train/107900023_0000_c3.jpg,1079,107900023_jpg.rf.c946e1aada1555f9a40450e7a048e9c6.jpg,0,3,Knot with crack,train,1.0,2.0
+train/107900072_0001_c3.jpg,1079,107900072_jpg.rf.9376f9a08dabfcc6af900feed9fd1dd0.jpg,1,3,Knot with crack,train,2.0,4.0
+train/108400081_0000_c3.jpg,1084,108400081_jpg.rf.e02dc7f354d9bfc91c09c23a58f4dbc5.jpg,0,3,Knot with crack,train,3.0,2.0
+train/108600009_0000_c3.jpg,1086,108600009_jpg.rf.efc35dba32546b9f71f32d3a4198d9b2.jpg,0,3,Knot with crack,train,1.0,2.0
+train/108900054_0000_c3.jpg,1089,108900054_jpg.rf.1a0d97b7e857137dba9637a1f4c8cec7.jpg,0,3,Knot with crack,train,12.0,2.0
+train/108900054_0001_c3.jpg,1089,108900054_jpg.rf.1a0d97b7e857137dba9637a1f4c8cec7.jpg,1,3,Knot with crack,train,5.0,1.0
+train/108900059_0001_c3.jpg,1089,108900059_jpg.rf.3037d11bfcc1d8bd79d3f411b1406400.jpg,1,3,Knot with crack,train,6.0,4.0
+train/108900064_0000_c3.jpg,1089,108900064_jpg.rf.6063dbc8ba66e6ec5107926bb5ed81d6.jpg,0,3,Knot with crack,train,9.0,3.0
+train/108900064_0002_c3.jpg,1089,108900064_jpg.rf.6063dbc8ba66e6ec5107926bb5ed81d6.jpg,2,3,Knot with crack,train,1.0,2.0
+train/108900064_0003_c3.jpg,1089,108900064_jpg.rf.6063dbc8ba66e6ec5107926bb5ed81d6.jpg,3,3,Knot with crack,train,19.0,4.0
+train/108900064_0004_c3.jpg,1089,108900064_jpg.rf.6063dbc8ba66e6ec5107926bb5ed81d6.jpg,4,3,Knot with crack,train,3.0,2.0
+train/108900077_0000_c3.jpg,1089,108900077_jpg.rf.7ecf99151acfa653ef2ca35edc952a8d.jpg,0,3,Knot with crack,train,1.0,4.0
+train/109800002_0000_c3.jpg,1098,109800002_jpg.rf.92a625873b8a4b38f1d007bee52ecf11.jpg,0,3,Knot with crack,train,2.0,2.0
+train/109800019_0000_c3.jpg,1098,109800019_jpg.rf.d0af09eb9a047b636a293c1a6eb566e5.jpg,0,3,Knot with crack,train,4.0,4.0
+train/112000046_0001_c3.jpg,1120,112000046_jpg.rf.28ddb9f6147be174cd036abf2a09e6e3.jpg,1,3,Knot with crack,train,5.0,4.0
+train/112500012_0000_c3.jpg,1125,112500012_jpg.rf.4f07b73c1dfbdc5350391bfa4d3622ab.jpg,0,3,Knot with crack,train,7.0,2.0
+train/112500059_0000_c3.jpg,1125,112500059_jpg.rf.80e7b449b5d9178f5d10750e44cc95ac.jpg,0,3,Knot with crack,train,1.0,2.0
+train/113700066_0000_c3.jpg,1137,113700066_jpg.rf.82d407bdc05f4710d33b61d26c27e58b.jpg,0,3,Knot with crack,train,5.0,2.0
+train/100000039_0003_c4.jpg,1000,100000039_jpg.rf.e8eb78ef424753769bde4d5de1c012e0.jpg,3,4,Live Knot,train,10.0,3.0
+train/100000041_0001_c4.jpg,1000,100000041_jpg.rf.2eb6978c5e79e7953807a786595ccddf.jpg,1,4,Live Knot,train,1.0,12.0
+train/100000044_0004_c4.jpg,1000,100000044_jpg.rf.a119aa2b0f4dcfb63ea9e5dc0c6dc0e1.jpg,4,4,Live Knot,train,1.0,2.0
+train/100000045_0002_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,2,4,Live Knot,train,1.0,2.0
+train/100000045_0003_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,3,4,Live Knot,train,1.0,2.0
+train/100000045_0005_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,5,4,Live Knot,train,2.0,2.0
+train/100000045_0007_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,7,4,Live Knot,train,3.0,4.0
+train/100000045_0010_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,10,4,Live Knot,train,3.0,5.0
+train/100000045_0011_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,11,4,Live Knot,train,2.0,5.0
+train/100000045_0014_c4.jpg,1000,100000045_jpg.rf.859c8d47af68de2287ce1fd5318cdaf6.jpg,14,4,Live Knot,train,3.0,3.0
+train/100000048_0001_c4.jpg,1000,100000048_jpg.rf.31e9834ffb98c30af5aec9f38465db58.jpg,1,4,Live Knot,train,4.0,2.0
+train/100000048_0003_c4.jpg,1000,100000048_jpg.rf.31e9834ffb98c30af5aec9f38465db58.jpg,3,4,Live Knot,train,5.0,2.0
+train/100000049_0002_c4.jpg,1000,100000049_jpg.rf.b6cb603c5995184b05e16577f319cc77.jpg,2,4,Live Knot,train,6.0,4.0
+train/100000049_0003_c4.jpg,1000,100000049_jpg.rf.b6cb603c5995184b05e16577f319cc77.jpg,3,4,Live Knot,train,11.0,4.0
+train/100000051_0001_c4.jpg,1000,100000051_jpg.rf.16a1ef07faf79a5934f700f720e8806b.jpg,1,4,Live Knot,train,3.0,3.0
+train/100000051_0004_c4.jpg,1000,100000051_jpg.rf.16a1ef07faf79a5934f700f720e8806b.jpg,4,4,Live Knot,train,5.0,3.0
+train/100000053_0002_c4.jpg,1000,100000053_jpg.rf.7e3b3e2512cb5f614604c9e20ad5e69f.jpg,2,4,Live Knot,train,7.0,4.0
+train/100000053_0003_c4.jpg,1000,100000053_jpg.rf.7e3b3e2512cb5f614604c9e20ad5e69f.jpg,3,4,Live Knot,train,1.0,2.0
+train/100000053_0004_c4.jpg,1000,100000053_jpg.rf.7e3b3e2512cb5f614604c9e20ad5e69f.jpg,4,4,Live Knot,train,2.0,2.0
+train/100000053_0006_c4.jpg,1000,100000053_jpg.rf.7e3b3e2512cb5f614604c9e20ad5e69f.jpg,6,4,Live Knot,train,2.0,5.0
+train/100000053_0007_c4.jpg,1000,100000053_jpg.rf.7e3b3e2512cb5f614604c9e20ad5e69f.jpg,7,4,Live Knot,train,6.0,2.0
+train/100000054_0001_c4.jpg,1000,100000054_jpg.rf.2ebffb6c1f57a754a0c7c0ddc5897246.jpg,1,4,Live Knot,train,5.0,3.0
+train/100000054_0002_c4.jpg,1000,100000054_jpg.rf.2ebffb6c1f57a754a0c7c0ddc5897246.jpg,2,4,Live Knot,train,1.0,1.0
+train/100000054_0003_c4.jpg,1000,100000054_jpg.rf.2ebffb6c1f57a754a0c7c0ddc5897246.jpg,3,4,Live Knot,train,4.0,1.0
+train/100000056_0003_c4.jpg,1000,100000056_jpg.rf.7173ca7a06daa0b3ad95803a125c7001.jpg,3,4,Live Knot,train,8.0,2.0
+train/100000059_0002_c4.jpg,1000,100000059_jpg.rf.d696e097bf9ff583e2ea4784a53ece98.jpg,2,4,Live Knot,train,1.0,2.0
+train/100000060_0002_c4.jpg,1000,100000060_jpg.rf.9ab6957f7a053d4b334f58fe596a440b.jpg,2,4,Live Knot,train,4.0,3.0
+train/100000076_0003_c4.jpg,1000,100000076_jpg.rf.fe190e9703c95587374244fec1c71684.jpg,3,4,Live Knot,train,5.0,2.0
+train/100000077_0002_c4.jpg,1000,100000077_jpg.rf.bf26d2520e2350396fdce8551c62f2cb.jpg,2,4,Live Knot,train,4.0,4.0
+train/100000083_0001_c4.jpg,1000,100000083_jpg.rf.3c7e63ab32229b7324d936dda5f56924.jpg,1,4,Live Knot,train,5.0,3.0
+train/100200004_0001_c4.jpg,1002,100200004_jpg.rf.d25d3cb5071af08684a60efff98ef020.jpg,1,4,Live Knot,train,1.0,1.0
+train/100200010_0001_c4.jpg,1002,100200010_jpg.rf.68fb183297f948507f5ff83aa51ab262.jpg,1,4,Live Knot,train,1.0,2.0
+train/100200014_0003_c4.jpg,1002,100200014_jpg.rf.6f007482aef1924a5349ba999664b3bf.jpg,3,4,Live Knot,train,2.0,2.0
+train/100700000_0001_c4.jpg,1007,100700000_jpg.rf.effc3d8678ee02781f5671ca2f2f4657.jpg,1,4,Live Knot,train,5.0,4.0
+train/100700007_0001_c4.jpg,1007,100700007_jpg.rf.ba2d96482abda3e835cf139c85ae1774.jpg,1,4,Live Knot,train,4.0,3.0
+train/100700033_0002_c4.jpg,1007,100700033_jpg.rf.002e5360d9cb44e3063e688c899fa0b9.jpg,2,4,Live Knot,train,1.0,3.0
+train/100700033_0005_c4.jpg,1007,100700033_jpg.rf.002e5360d9cb44e3063e688c899fa0b9.jpg,5,4,Live Knot,train,4.0,5.0
+train/100700036_0001_c4.jpg,1007,100700036_jpg.rf.c79c4d394e69de28c4425876f945efe2.jpg,1,4,Live Knot,train,2.0,2.0
+train/100700036_0002_c4.jpg,1007,100700036_jpg.rf.c79c4d394e69de28c4425876f945efe2.jpg,2,4,Live Knot,train,2.0,2.0
+train/100700040_0002_c4.jpg,1007,100700040_jpg.rf.e42e8ab954846bb6659cdd46dcd2b2f8.jpg,2,4,Live Knot,train,1.0,2.0
+train/100700040_0003_c4.jpg,1007,100700040_jpg.rf.e42e8ab954846bb6659cdd46dcd2b2f8.jpg,3,4,Live Knot,train,1.0,2.0
+train/100700042_0001_c4.jpg,1007,100700042_jpg.rf.047f696f4218663d2f2532dec5ec69f3.jpg,1,4,Live Knot,train,1.0,3.0
+train/101100001_0002_c4.jpg,1011,101100001_jpg.rf.882702e50f2a30fa77fb4a8d8ee0bba8.jpg,2,4,Live Knot,train,1.0,2.0
+train/101500064_0001_c4.jpg,1015,101500064_jpg.rf.71216aaff6f67a63339ce148a5ed0e73.jpg,1,4,Live Knot,train,4.0,4.0
+train/101900063_0000_c4.jpg,1019,101900063_jpg.rf.c8f5effc82a8b0ef32d17afc3f877857.jpg,0,4,Live Knot,train,2.0,1.0
+train/101900067_0001_c4.jpg,1019,101900067_jpg.rf.eadd241a4656a30733252c97181ff799.jpg,1,4,Live Knot,train,5.0,2.0
+train/103000009_0004_c4.jpg,1030,103000009_jpg.rf.731c52328f83daa9cd9cc9ee5d6b5b26.jpg,4,4,Live Knot,train,2.0,2.0
+train/103000029_0001_c4.jpg,1030,103000029_jpg.rf.bac8b8b3d7af7867a55337141ec6616c.jpg,1,4,Live Knot,train,4.0,2.0
+train/103000048_0000_c4.jpg,1030,103000048_jpg.rf.6d11523f89f13cc9ac49ffd1bc4c5a7b.jpg,0,4,Live Knot,train,3.0,9.0
+train/103200030_0002_c4.jpg,1032,103200030_jpg.rf.2627854ff6a80f4aa284cca6ebaba4ae.jpg,2,4,Live Knot,train,2.0,6.0
+train/103200031_0002_c4.jpg,1032,103200031_jpg.rf.380f2e61cc75cbbd722e56e35be1583e.jpg,2,4,Live Knot,train,4.0,2.0
+train/103200042_0004_c4.jpg,1032,103200042_jpg.rf.d592755a1b74b50dca8bb8674a78f5fe.jpg,4,4,Live Knot,train,2.0,2.0
+train/103200042_0010_c4.jpg,1032,103200042_jpg.rf.d592755a1b74b50dca8bb8674a78f5fe.jpg,10,4,Live Knot,train,2.0,2.0
+train/103200046_0003_c4.jpg,1032,103200046_jpg.rf.e9f5436b0cb1568f2436d1efb7cb1b4b.jpg,3,4,Live Knot,train,3.0,2.0
+train/103200066_0004_c4.jpg,1032,103200066_jpg.rf.0f97b66fb3564ba250c75ebfac8cfb3c.jpg,4,4,Live Knot,train,1.0,1.0
+train/103900003_0000_c4.jpg,1039,103900003_jpg.rf.4d44c40cad591036f9e7d1ffba4be488.jpg,0,4,Live Knot,train,4.0,5.0
+train/103900040_0000_c4.jpg,1039,103900040_jpg.rf.2e112bb598aa8e5d401e76c3c3b0dc71.jpg,0,4,Live Knot,train,2.0,2.0
+train/104600080_0000_c4.jpg,1046,104600080_jpg.rf.9b70d4a1bbb0fa473025399cf100c764.jpg,0,4,Live Knot,train,6.0,1.0
+train/104700037_0001_c4.jpg,1047,104700037_jpg.rf.d24dbc0c89a281378bf389d27c7cb90f.jpg,1,4,Live Knot,train,3.0,3.0
+train/104900012_0001_c4.jpg,1049,104900012_jpg.rf.019ec0938efb821e5f641521d1e015a7.jpg,1,4,Live Knot,train,13.0,3.0
+train/105900018_0001_c4.jpg,1059,105900018_jpg.rf.cb23c50f77d578874f43b6ebe21dab6d.jpg,1,4,Live Knot,train,3.0,2.0
+train/106200069_0004_c4.jpg,1062,106200069_jpg.rf.a50b6bab1daf57ff34e9e98bd822f872.jpg,4,4,Live Knot,train,2.0,2.0
+train/106200069_0005_c4.jpg,1062,106200069_jpg.rf.a50b6bab1daf57ff34e9e98bd822f872.jpg,5,4,Live Knot,train,4.0,3.0
+train/108600043_0001_c4.jpg,1086,108600043_jpg.rf.6732f439c8fe2c5ff4ff7ca02da869bf.jpg,1,4,Live Knot,train,10.0,2.0
+train/108600048_0004_c4.jpg,1086,108600048_jpg.rf.b3ab8a5f60cf79b636f3382fe18c1c3f.jpg,4,4,Live Knot,train,12.0,1.0
+train/108900030_0005_c4.jpg,1089,108900030_jpg.rf.a892ec9c3786e4fd040960aca6fe83f7.jpg,5,4,Live Knot,train,6.0,2.0
+train/109200004_0001_c4.jpg,1092,109200004_jpg.rf.7bc7663108e1ddf28e91f1fce0fbffeb.jpg,1,4,Live Knot,train,5.0,4.0
+train/109600011_0001_c4.jpg,1096,109600011_jpg.rf.c935f860e317c4d07456f0ead251c296.jpg,1,4,Live Knot,train,1.0,2.0
+train/109600011_0002_c4.jpg,1096,109600011_jpg.rf.c935f860e317c4d07456f0ead251c296.jpg,2,4,Live Knot,train,2.0,10.0
+train/110100049_0003_c4.jpg,1101,110100049_jpg.rf.b176951ae3d0805d778493237eeeaea3.jpg,3,4,Live Knot,train,1.0,2.0
+train/110400043_0001_c4.jpg,1104,110400043_jpg.rf.e3dfb299891dc3ecd824f42891036814.jpg,1,4,Live Knot,train,1.0,2.0
+train/112000033_0003_c4.jpg,1120,112000033_jpg.rf.d725a82fc93409101ced3a9a9b086bc2.jpg,3,4,Live Knot,train,3.0,4.0
+train/113300056_0000_c4.jpg,1133,113300056_jpg.rf.f73d418828fb4413980d7b8e20d82f8c.jpg,0,4,Live Knot,train,1.0,2.0
+train/113700033_0002_c4.jpg,1137,113700033_jpg.rf.f456bc54b91824ab3c925acff824a6ca.jpg,2,4,Live Knot,train,2.0,1.0
+train/113700081_0004_c4.jpg,1137,113700081_jpg.rf.41c719d544020cb6bd0d0e6f9663a910.jpg,4,4,Live Knot,train,1.0,2.0
+train/113700081_0006_c4.jpg,1137,113700081_jpg.rf.41c719d544020cb6bd0d0e6f9663a910.jpg,6,4,Live Knot,train,5.0,3.0
+train/114600054_0002_c4.jpg,1146,114600054_jpg.rf.38b62e15268447e0d7a6eb62e64c075f.jpg,2,4,Live Knot,train,1.0,2.0
+train/114600084_0006_c4.jpg,1146,114600084_jpg.rf.84011099b35bb3537567b5d41b6b3fbf.jpg,6,4,Live Knot,train,2.0,2.0
+train/115300063_0001_c4.jpg,1153,115300063_jpg.rf.066b4a62b5a985d2d1fd9bbeefa3376a.jpg,1,4,Live Knot,train,5.0,3.0
+train/101900012_0000_c5.jpg,1019,101900012_jpg.rf.482cb409a92296d6d9b7f8ace590c9d8.jpg,0,5,Marrow,train,1.0,2.0
+train/112500071_0001_c5.jpg,1125,112500071_jpg.rf.927da3296453a58d5ccf08e883702063.jpg,1,5,Marrow,train,1.0,3.0
+train/100000039_0000_c6.jpg,1000,100000039_jpg.rf.e8eb78ef424753769bde4d5de1c012e0.jpg,0,6,Quartzity,train,5.0,2.0
+train/100700078_0001_c6.jpg,1007,100700078_jpg.rf.862c2c13131af7360de6865cbba3a083.jpg,1,6,Quartzity,train,1.0,14.0
+train/101900002_0002_c6.jpg,1019,101900002_jpg.rf.49ed527e7e6d95d0ff5ebfc42160aa4c.jpg,2,6,Quartzity,train,1.0,1.0
+train/101900002_0003_c6.jpg,1019,101900002_jpg.rf.49ed527e7e6d95d0ff5ebfc42160aa4c.jpg,3,6,Quartzity,train,2.0,2.0
+train/101900002_0004_c6.jpg,1019,101900002_jpg.rf.49ed527e7e6d95d0ff5ebfc42160aa4c.jpg,4,6,Quartzity,train,4.0,3.0
+train/101900003_0004_c6.jpg,1019,101900003_jpg.rf.70f36dcb30b6d66208177d0910bc2269.jpg,4,6,Quartzity,train,2.0,2.0
+train/101900004_0001_c6.jpg,1019,101900004_jpg.rf.cbe7ee6d776f4c59ddb9e7ca6aaecd53.jpg,1,6,Quartzity,train,3.0,5.0
+train/101900012_0002_c6.jpg,1019,101900012_jpg.rf.482cb409a92296d6d9b7f8ace590c9d8.jpg,2,6,Quartzity,train,3.0,2.0
+train/109600013_0000_c6.jpg,1096,109600013_jpg.rf.82c77db31a90924d3c8541f31351d613.jpg,0,6,Quartzity,train,5.0,2.0
+train/109600013_0001_c6.jpg,1096,109600013_jpg.rf.82c77db31a90924d3c8541f31351d613.jpg,1,6,Quartzity,train,1.0,2.0
+train/109600017_0001_c6.jpg,1096,109600017_jpg.rf.553b821065825b9bd62739df1775e5ec.jpg,1,6,Quartzity,train,6.0,4.0
+train/109600024_0001_c6.jpg,1096,109600024_jpg.rf.e2030bc7cfc1f035d822d0b1704f8d1a.jpg,1,6,Quartzity,train,3.0,3.0
+train/109600024_0002_c6.jpg,1096,109600024_jpg.rf.e2030bc7cfc1f035d822d0b1704f8d1a.jpg,2,6,Quartzity,train,4.0,7.0
+train/109600024_0005_c6.jpg,1096,109600024_jpg.rf.e2030bc7cfc1f035d822d0b1704f8d1a.jpg,5,6,Quartzity,train,2.0,5.0
+train/112000034_0000_c6.jpg,1120,112000034_jpg.rf.8613a8c4059d0c1646afa2319402e42b.jpg,0,6,Quartzity,train,1.0,2.0
+train/112000034_0002_c6.jpg,1120,112000034_jpg.rf.8613a8c4059d0c1646afa2319402e42b.jpg,2,6,Quartzity,train,1.0,2.0
+train/112000034_0003_c6.jpg,1120,112000034_jpg.rf.8613a8c4059d0c1646afa2319402e42b.jpg,3,6,Quartzity,train,7.0,3.0
+train/112800013_0001_c6.jpg,1128,112800013_jpg.rf.3ab028681f899c37ee57d5489b4769eb.jpg,1,6,Quartzity,train,1.0,6.0
+train/114600032_0002_c6.jpg,1146,114600032_jpg.rf.124f0cb55074b731af2f84e74c8cdf0e.jpg,2,6,Quartzity,train,5.0,4.0
+train/100700004_0001_c7.jpg,1007,100700004_jpg.rf.adda6ffb2b16b8f6dd348dba4b10f962.jpg,1,7,Resin,train,4.0,5.0
+train/104700067_0001_c7.jpg,1047,104700067_jpg.rf.ad7ff9da9e2dd79a110128657e56ae84.jpg,1,7,Resin,train,3.0,4.0
+train/104700067_0002_c7.jpg,1047,104700067_jpg.rf.ad7ff9da9e2dd79a110128657e56ae84.jpg,2,7,Resin,train,1.0,1.0
+train/109800009_0000_c7.jpg,1098,109800009_jpg.rf.07e4ca6c552d3ea5c5a1b6e14accca13.jpg,0,7,Resin,train,5.0,2.0
+train/113700060_0000_c7.jpg,1137,113700060_jpg.rf.fee89d1d09c89aed6df1aae805c1068a.jpg,0,7,Resin,train,1.0,2.0
+train/113700060_0001_c7.jpg,1137,113700060_jpg.rf.fee89d1d09c89aed6df1aae805c1068a.jpg,1,7,Resin,train,5.0,2.0
+valid/101600010_0001_c1.jpg,1016,101600010_jpg.rf.17861b7de2dc8e1feefbfe464858e7b2.jpg,1,1,Dead knot,valid,5.0,3.0
+valid/101600017_0003_c1.jpg,1016,101600017_jpg.rf.d560123f9946a444fc57ca3f0012fb1f.jpg,3,1,Dead knot,valid,10.0,1.0
+valid/101600077_0002_c1.jpg,1016,101600077_jpg.rf.c6e847890fd84cbf80b990f33eef23a2.jpg,2,1,Dead knot,valid,2.0,3.0
+valid/103300038_0000_c1.jpg,1033,103300038_jpg.rf.ba9e459b7ba957665bb82214f9c0b0b1.jpg,0,1,Dead knot,valid,4.0,3.0
+valid/105300005_0003_c1.jpg,1053,105300005_jpg.rf.7de1cd53930db7937b61c3eeed7f70df.jpg,3,1,Dead knot,valid,21.0,1.0
+valid/105300056_0000_c1.jpg,1053,105300056_jpg.rf.7d131fe77d33352155adc1ca06de8585.jpg,0,1,Dead knot,valid,3.0,7.0
+valid/106500029_0001_c1.jpg,1065,106500029_jpg.rf.28361c6b1a6ba902fecdcc7324be1e22.jpg,1,1,Dead knot,valid,2.0,2.0
+valid/106500071_0001_c1.jpg,1065,106500071_jpg.rf.e93a0a25fdef4b510fa23af83ff54b9b.jpg,1,1,Dead knot,valid,3.0,2.0
+valid/106500084_0001_c1.jpg,1065,106500084_jpg.rf.72fb3579713143ab39624754f915aed0.jpg,1,1,Dead knot,valid,5.0,3.0
+valid/111900080_0001_c1.jpg,1119,111900080_jpg.rf.89cda603f96ec14392c1a238afeb1985.jpg,1,1,Dead knot,valid,1.0,2.0
+valid/100400032_0000_c2.jpg,1004,100400032_jpg.rf.9a0e3be6fcf31f421f0d966b9d6f2bb2.jpg,0,2,Knot missing,valid,1.0,2.0
+valid/100400067_0001_c2.jpg,1004,100400067_jpg.rf.96136ed15fed62c6be91437bc7d6248a.jpg,1,2,Knot missing,valid,5.0,2.0
+valid/100400041_0000_c3.jpg,1004,100400041_jpg.rf.bcdfb1abb57fa66b5d94a29353051003.jpg,0,3,Knot with crack,valid,2.0,3.0
+valid/101600021_0001_c3.jpg,1016,101600021_jpg.rf.7c6a1258a06c2d6e108f6e58cab80fd1.jpg,1,3,Knot with crack,valid,2.0,2.0
+valid/101600027_0000_c3.jpg,1016,101600027_jpg.rf.00277796737efeffafc81cce5761272a.jpg,0,3,Knot with crack,valid,1.0,1.0
+valid/105300039_0001_c3.jpg,1053,105300039_jpg.rf.d9deeacb575864f7cac7c7b6745db304.jpg,1,3,Knot with crack,valid,7.0,3.0
+valid/105300039_0002_c3.jpg,1053,105300039_jpg.rf.d9deeacb575864f7cac7c7b6745db304.jpg,2,3,Knot with crack,valid,14.0,3.0
+valid/105300040_0001_c3.jpg,1053,105300040_jpg.rf.750cfef0c4a47d6d43f673246a192e86.jpg,1,3,Knot with crack,valid,12.0,1.0
+valid/105300040_0002_c3.jpg,1053,105300040_jpg.rf.750cfef0c4a47d6d43f673246a192e86.jpg,2,3,Knot with crack,valid,3.0,1.0
+valid/105300040_0003_c3.jpg,1053,105300040_jpg.rf.750cfef0c4a47d6d43f673246a192e86.jpg,3,3,Knot with crack,valid,5.0,1.0
+valid/105300053_0000_c3.jpg,1053,105300053_jpg.rf.61a27902ec9afd91a2252e5341bab6d2.jpg,0,3,Knot with crack,valid,3.0,4.0
+valid/105300083_0001_c3.jpg,1053,105300083_jpg.rf.3e970057bc9254f48d60bffb41edb899.jpg,1,3,Knot with crack,valid,10.0,3.0
+valid/106600017_0000_c3.jpg,1066,106600017_jpg.rf.54c7c7afc97fad6c68a2dc3c7159dbc1.jpg,0,3,Knot with crack,valid,3.0,2.0
+valid/106600052_0000_c3.jpg,1066,106600052_jpg.rf.a2b3341b55f74b46aea9451cd1aa6563.jpg,0,3,Knot with crack,valid,1.0,2.0
+valid/106600052_0001_c3.jpg,1066,106600052_jpg.rf.a2b3341b55f74b46aea9451cd1aa6563.jpg,1,3,Knot with crack,valid,1.0,3.0
+valid/106600059_0000_c3.jpg,1066,106600059_jpg.rf.185fab8be3ba2a5de292ffa3da40e405.jpg,0,3,Knot with crack,valid,9.0,2.0
+valid/106600083_0000_c3.jpg,1066,106600083_jpg.rf.d1462b74c1ca65d846b846d17346be52.jpg,0,3,Knot with crack,valid,5.0,3.0
+valid/111900013_0000_c3.jpg,1119,111900013_jpg.rf.9650da03b8075a231e6602295bd96f1e.jpg,0,3,Knot with crack,valid,2.0,2.0
+valid/114900054_0002_c3.jpg,1149,114900054_jpg.rf.5bdf5fb54aa88d9316def870066c1604.jpg,2,3,Knot with crack,valid,5.0,2.0
+valid/100100068_0000_c4.jpg,1001,100100068_jpg.rf.f82da7a6371622e2859e56de391a15e2.jpg,0,4,Live Knot,valid,3.0,2.0
+valid/100100068_0001_c4.jpg,1001,100100068_jpg.rf.f82da7a6371622e2859e56de391a15e2.jpg,1,4,Live Knot,valid,5.0,4.0
+valid/100100068_0003_c4.jpg,1001,100100068_jpg.rf.f82da7a6371622e2859e56de391a15e2.jpg,3,4,Live Knot,valid,3.0,3.0
+valid/100100068_0004_c4.jpg,1001,100100068_jpg.rf.f82da7a6371622e2859e56de391a15e2.jpg,4,4,Live Knot,valid,2.0,4.0
+valid/100100068_0005_c4.jpg,1001,100100068_jpg.rf.f82da7a6371622e2859e56de391a15e2.jpg,5,4,Live Knot,valid,1.0,3.0
+valid/100400016_0003_c4.jpg,1004,100400016_jpg.rf.84ab44e44b6346e24dedd6ad8f162cec.jpg,3,4,Live Knot,valid,7.0,1.0
+valid/100400027_0000_c4.jpg,1004,100400027_jpg.rf.256f4dd1654df080e3ba4e83c116aa1e.jpg,0,4,Live Knot,valid,9.0,2.0
+valid/100400041_0002_c4.jpg,1004,100400041_jpg.rf.bcdfb1abb57fa66b5d94a29353051003.jpg,2,4,Live Knot,valid,7.0,4.0
+valid/100400073_0001_c4.jpg,1004,100400073_jpg.rf.6355faaf5310248db5b1fdfc53240613.jpg,1,4,Live Knot,valid,2.0,2.0
+valid/100400074_0003_c4.jpg,1004,100400074_jpg.rf.f57a95781b312127d8c823d52b5367b4.jpg,3,4,Live Knot,valid,2.0,1.0
+valid/100400081_0001_c4.jpg,1004,100400081_jpg.rf.9d7e55b68a0d3b2be14db9fd8d2e46d6.jpg,1,4,Live Knot,valid,1.0,1.0
+valid/100500003_0003_c4.jpg,1005,100500003_jpg.rf.ba739c5cf50b558bf7626315659cf2f6.jpg,3,4,Live Knot,valid,3.0,1.0
+valid/100500008_0001_c4.jpg,1005,100500008_jpg.rf.1ad7698a08250b6fd8cf785596d8b1af.jpg,1,4,Live Knot,valid,2.0,2.0
+valid/101600076_0001_c4.jpg,1016,101600076_jpg.rf.8273626755f2404640338253ad6d8a82.jpg,1,4,Live Knot,valid,2.0,2.0
+valid/103300021_0003_c4.jpg,1033,103300021_jpg.rf.cf5b713cab5bbcdfda30fefad48f7544.jpg,3,4,Live Knot,valid,6.0,2.0
+valid/103300030_0001_c4.jpg,1033,103300030_jpg.rf.49b7d9ffd82b7f4420b550382d63b205.jpg,1,4,Live Knot,valid,5.0,1.0
+valid/103500047_0002_c4.jpg,1035,103500047_jpg.rf.6a286902b9441d3155e3359e65c698fa.jpg,2,4,Live Knot,valid,1.0,2.0
+valid/106600007_0001_c4.jpg,1066,106600007_jpg.rf.b3375e8dd8f21cf554d9f172586661ed.jpg,1,4,Live Knot,valid,3.0,2.0
+valid/106600009_0002_c4.jpg,1066,106600009_jpg.rf.5299cfa420789bc2d2b6a1f1f6628799.jpg,2,4,Live Knot,valid,5.0,3.0
+valid/114900036_0001_c4.jpg,1149,114900036_jpg.rf.27ae7f99ad743b4198e71526ce5ca801.jpg,1,4,Live Knot,valid,1.0,2.0
+valid/100100038_0001_c6.jpg,1001,100100038_jpg.rf.8b5d7e977b3f39cdf4c1ef66dfc35706.jpg,1,6,Quartzity,valid,1.0,2.0
+valid/100100038_0002_c6.jpg,1001,100100038_jpg.rf.8b5d7e977b3f39cdf4c1ef66dfc35706.jpg,2,6,Quartzity,valid,2.0,1.0
+valid/100100048_0000_c6.jpg,1001,100100048_jpg.rf.101b8c5a291f6a79ce7bd77a1c776543.jpg,0,6,Quartzity,valid,4.0,3.0
+valid/103500069_0000_c6.jpg,1035,103500069_jpg.rf.9756a3d081cf13a98554d57e4c2ca87b.jpg,0,6,Quartzity,valid,1.0,2.0
+valid/105300045_0000_c7.jpg,1053,105300045_jpg.rf.09219f5fcc2f79438504a6b40009a803.jpg,0,7,Resin,valid,8.0,4.0
