@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=9,<10"]
+paddle = ["paddlepaddle-gpu==3.3.0", "numpy>=1.26", "Pillow>=10"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

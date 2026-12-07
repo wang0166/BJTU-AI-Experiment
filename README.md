@@ -1,8 +1,20 @@
 # 木材表面缺陷分类
 
+## PaddlePaddle VGG 重训
+
+VGG11-BN 已用 PaddlePaddle 3.3.0 从随机初始化重训。冻结数据集未变；第 33 轮早停，最佳第 23 轮验证 Accuracy **84.50%**、Macro-F1 **0.7483**。这些是验证集指标，Paddle 版本尚未做最终测试。权重、配置和训练历史见 [`experiments_paddle/vgg_t05_unweighted_ce/`](experiments_paddle/vgg_t05_unweighted_ce/)，实现见 [Paddle VGG 说明](docs/paddle_vgg11_bn.md)。
+
+Windows GPU 环境使用 Python 3.11–3.13 和 `pip install -r requirements-paddle.txt`，先运行 `python -c "import paddle; paddle.utils.run_check()"`，再运行：
+
+```powershell
+python scripts/train_vgg_paddle.py --config configs/experiments/vgg_t05_unweighted_ce.json
+```
+
+迁移计划见 [PaddlePaddle 迁移说明](docs/PADDLEPADDLE_MIGRATION_GUIDE.md)。下方记录的两模型最终测试和课程报告来自**迁移前 PyTorch 实验**，不能当作 Paddle 测试结果。
+
 基于两个经典卷积神经网络的木材表面缺陷八分类课程项目：VGG11-BN 与 ResNet18 在同一份冻结数据、同一类别映射、同一初始化政策下分别独立训练、调参与评估。
 
-**最终结果**（冻结测试集 1370 张 / 12 个来源组，配置冻结后单次评估）：
+**迁移前 PyTorch 最终结果**（冻结测试集 1370 张 / 12 个来源组，配置冻结后单次评估）：
 
 | 模型 | Accuracy | Macro-F1 | 参数量 | 训练耗时 | CPU 推理 |
 |---|---:|---:|---:|---:|---:|
@@ -43,7 +55,7 @@ python -m wood_defect.data stats
 python -m wood_defect.data freeze
 ```
 
-训练与评估（示例：VGG11-BN 基线；其余实验换 `--config`）：
+迁移前 PyTorch 训练与评估（示例：VGG11-BN 基线；其余实验换 `--config`）：
 
 ```powershell
 python scripts/train_vgg_experiment.py --config configs/experiments/vgg_baseline.json

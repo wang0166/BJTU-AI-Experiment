@@ -13,6 +13,10 @@ checkpoints/
 runs/
 artifacts/
 *.pt
+*.pdparams
+experiments_paddle/
+.python/
+.uv-cache/
 *.pth
 *.onnx
 *.ckpt
