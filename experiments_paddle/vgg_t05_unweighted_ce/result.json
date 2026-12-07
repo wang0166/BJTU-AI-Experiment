@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "framework": "paddlepaddle",
+  "framework_version": "3.3.0",
+  "experiment_id": "vgg_t05_unweighted_ce",
+  "config_sha256": "5b9c92b8288aaca6c0f94e0dcc4ba89af25f945dc0a88a2d33e3d5f7738d8d2e",
+  "git_commit": "5af30f1c75d255d25b8b7673033c83e78fc97df4",
+  "device": "gpu:0",
+  "python": "3.13.9",
+  "seed": 20261127,
+  "train_samples": 6319,
+  "valid_samples": 1445,
+  "best_epoch": 23,
+  "stopping_epoch": 33,
+  "val_accuracy": 0.8449826989619377,
+  "val_macro_f1": 0.7483260457688181,
+  "parameter_count": 9235592,
+  "checkpoint": "experiments_paddle/vgg_t05_unweighted_ce/best.pdparams",
+  "test_status": "not_evaluated",
+  "git_dirty": true,
+  "checkpoint_sha256": "d8e2f71a7776edaedf1afd0821f8278e06e6bb9832480370ac15ea9ffc5c4670"
+}
