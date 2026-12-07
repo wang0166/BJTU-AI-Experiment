@@ -1,106 +1,48 @@
-# 木材表面缺陷分类
+﻿# 木材表面缺陷分类（PaddlePaddle）
 
-基于两个经典卷积神经网络的木材表面缺陷八分类课程项目：VGG11-BN 与 ResNet18 在同一份冻结数据、同一类别映射、同一初始化政策下分别独立训练、调参与评估。
+本项目用 VGG11-BN（GAP 分类头）和 ResNet18 独立完成木材表面缺陷八分类。正式训练采用 PaddlePaddle，从随机初始化开始。
 
-**最终结果**（冻结测试集 1370 张 / 12 个来源组，配置冻结后单次评估）：
+## 数据与结果
 
-| 模型 | Accuracy | Macro-F1 | 参数量 | 训练耗时 | CPU 推理 |
-|---|---:|---:|---:|---:|---:|
-| VGG11-BN | **82.70%** | **0.7148** | 9.23 M | 29.6 min | 77.58 ms/张 |
-| ResNet18 | 72.85% | 0.6040 | 11.18 M | 13.3 min | 22.38 ms/张 |
+复用冻结的 [dataset-v1](processed/dataset-v1)，共 9,134 张 224×224 RGB 裁剪图。训练、验证和测试分别为 6,319 / 1,445 / 1,370 张，来自互斥的 57 / 12 / 12 个来源组。数据、manifest、类别映射和来源组划分保持原样。数据出处及许可证见 [引用清单](docs/references.md)。
 
-## 当前状态
+Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` 权重、`history.csv`、验证指标、实验台账、配置与校验和。正式数据以该目录为准。此前的 `runs/`、`experiments/`、`analysis/` 和 [PyTorch 报告](docs/report/report.md) 是迁移前探索记录。
 
-已完成：数据冻结（`dataset-v1`，9134 张）、两模型独立基线、15 组唯一配置受控实验、三种子复验、最终测试与 14 张图表。报告见 [`docs/report/report.md`](docs/report/report.md)（v0.9 定稿候选）。
+## Windows CUDA 环境
 
-## 环境
-
-Python 3.11+（数据处理）/ 3.14（分析）、PyTorch 2.11.0+cu128、torchvision 0.26.0，Windows + 8 GB 显存笔记本可跑通。
+项目使用 Python 3.11、PaddlePaddle GPU 3.3.0 和 CUDA 11.8 软件源。创建专用环境后，在仓库根目录运行：
 
 ```powershell
-pip install -r requirements.txt
+python -m venv .venv-paddle
+$py = ".\.venv-paddle\Scripts\python.exe"
+& $py -m pip install -r requirements-paddle-gpu.txt
+& $py -m unittest discover -s tests/paddle_native -v
+& $py scripts/smoke_paddle.py
 ```
 
-依赖版本与许可证清单见 [`docs/references.md`](docs/references.md)。
+纯 CPU 环境可用 `requirements.txt` 进行数据、模型和检查点检查。Windows 安装细节见 [PaddlePaddle 官方说明](https://www.paddlepaddle.org.cn/documentation/docs/zh/install/pip/windows-pip.html)。
 
-## 数据
-
-原始数据为公开的木材表面缺陷数据集（CC BY 4.0）的 8 类子集，3612 张图、9211 个 YOLO 标注框。出处、许可证与本项目的修改说明见 [`docs/references.md`](docs/references.md) 第 1 节。
-
-原始数据不纳入 Git，需置于本地 `dataset/`。处理后的分类数据集已提交到 `processed/dataset-v1/`（9134 张 224×224 裁剪图 + 完整追溯清单），无需原始数据即可直接训练。
-
-## 复现
-
-数据处理（输入 `dataset/`，输出 `processed/dataset-v1/`）：
+## 从基线到正式实验
 
 ```powershell
-$env:PYTHONPATH = "src"
-python -m wood_defect.data audit
-python -m wood_defect.data split
-python -m wood_defect.data crop
-python -m wood_defect.data check
-python -m wood_defect.data stats
-python -m wood_defect.data freeze
+& $py scripts/train_paddle.py --list
+& $py scripts/train_paddle.py --experiment resnet18_baseline --smoke
+& $py scripts/run_paddle_experiments.py --stage baselines
+& $py scripts/run_paddle_experiments.py --stage matrix
+& $py scripts/run_paddle_experiments.py --stage repeats
 ```
 
-训练与评估（示例：VGG11-BN 基线；其余实验换 `--config`）：
+矩阵包含两套基线和 15 组调参。用 `--family resnet18` 或 `--family vgg11_bn` 分开运行。Windows 的 Paddle DataLoader 使用单进程（`workers=0`），batch size 保持 64。使用原输出目录重新执行同一命令会复用已完成的结果，并尝试从最近一轮已保存的 Paddle 检查点恢复。使用验证 Macro-F1 早停和选型，正式配置只从训练与验证结果得出。
+
+## 冻结、最终测试和可解释性
+
+由团队核对两种模型的正式实验、三种子复验及代码版本后执行：
 
 ```powershell
-python scripts/train_vgg_experiment.py --config configs/experiments/vgg_baseline.json
+& $py scripts/evaluate_paddle.py freeze
+& $py scripts/evaluate_paddle.py test
 ```
 
-ResNet18 的训练与验证支持以下入口。复跑时使用新的输出目录，以保留原始结果。
+冻结记录锁定代码、数据指纹、配置和权重哈希。正式测试预留独立目录，输出逐张预测、每类指标、混淆矩阵和测速。分析阶段从 Paddle 记录生成图表和报告；验证样本的 Grad-CAM 可用 `scripts/gradcam_paddle.py` 生成。团队曾查看旧框架在同一测试集上的结果，Paddle 的配置选择只依据验证集。
 
-```powershell
-python scripts/resnet_smoke_test.py --device cuda
-python scripts/train_classifier.py --config configs/resnet18_baseline.json --output runs/resnet18_baseline_replay
-python scripts/profile_classifier.py runs/resnet18_baseline_replay
-```
-
-成员 C 的[8 组调参](runs/resnet18_experiments/experiment_registry.csv)、[三种子复验](runs/resnet18_seed_repeats/seed_summary.json)和[交接索引](runs/member_c_handoff/handoff_summary.json)记录的是训练、验证及验证集选型。正式测试见上方结果和[课程报告](docs/report/report.md)。
-
-图表与数值表：
-
-```powershell
-cd analysis\scripts
-python make_all.py            # FIG-01…FIG-11、FIG-14 共 12 张图与对应数值表
-python fig12_gradcam.py       # FIG-12，需最终权重文件
-python fig13_error_cases.py   # FIG-13，需测试集预测结果
-```
-
-单元测试：
-
-```powershell
-python -m pytest tests
-```
-
-## 目录
-
-```text
-dataset/               本地原始数据，不纳入 Git
-processed/dataset-v1/  冻结的分类数据集（9134 张裁剪图与追溯清单）
-configs/               模型与实验配置
-experiments/           各次实验的配置、history 与结果
-runs/                  成员 C 的基线、调参、复验和 Git LFS 检查点
-analysis/              图表脚本、14 张图、数值表
-src/wood_defect/       数据处理与模型代码
-scripts/               训练与冒烟脚本
-docs/                  报告、数据流水线、引用清单与提交文档
-openspec/              变更提案、规格、设计、任务与六人分工
-```
-
-## 项目约束
-
-- VGG11-BN 与 ResNet18 各自独立完成同一个八分类任务；
-- 两模型共用同一份冻结数据、同一类别映射，且均从零训练；
-- 按文件名前四位划分木材来源组，训练/验证/测试三集合组级互斥；
-- 15 组唯一配置实验，同一配置的不同随机种子不计为新实验；
-- 测试集只在配置冻结后评估一次。
-
-## 已知限制
-
-- 成员 C 的历史检查点通过 Git LFS 保存。若打包需要实际权重，先在本地克隆中运行 `git lfs pull`，并核对交付文件，避免把指针当作权重；
-- FIG-12/FIG-13 依赖最终权重与预测结果文件，单独运行前需按实际位置配置输入目录；
-- 少数类（Knot missing、Quartzity）测试支持数仅 15–17 张，单样本波动对指标影响明显。
-
-完整讨论见报告第 12 章。
+迁移范围及验收清单见 [迁移指南](docs/PADDLEPADDLE_MIGRATION_GUIDE.md)。

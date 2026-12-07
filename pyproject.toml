@@ -8,12 +8,13 @@ version = "0.1.0"
 description = "Classic CNN models for eight-class wood surface defect classification"
 requires-python = ">=3.11"
 dependencies = [
-  "torch>=2.11,<2.12",
-  "torchvision>=0.26,<0.27",
+  "numpy==2.4.6",
+  "Pillow==12.2.0",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=9,<10"]
+cpu = ["paddlepaddle==3.3.0"]
+gpu = ["paddlepaddle-gpu==3.3.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -23,5 +24,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-testpaths = ["tests"]
+testpaths = ["tests/paddle_native"]
 addopts = "-ra"

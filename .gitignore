@@ -12,6 +12,9 @@ processed/dataset-v1/crop_summary.json
 checkpoints/
 runs/
 artifacts/
+experiments_paddle/
+*.pdparams
+*.pdstate
 *.pt
 *.pth
 *.onnx
@@ -27,6 +30,7 @@ __pycache__/
 
 # Python environments
 .venv/
+.venv-paddle/
 venv/
 env/
 

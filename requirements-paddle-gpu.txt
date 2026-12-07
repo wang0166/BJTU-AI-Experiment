@@ -1,0 +1,5 @@
+# Windows x64, CUDA 11.8
+--extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu118/
+paddlepaddle-gpu==3.3.0
+numpy==2.4.6
+Pillow==12.2.0

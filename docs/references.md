@@ -27,19 +27,19 @@
 
 | 软件 | 版本 | 许可证 | 用途 |
 |---|---|---|---|
-| Python | 3.11+（验证于 3.14.6） | PSF License | 运行环境 |
-| PyTorch | 2.11.0+cu128 | BSD-3-Clause | 模型训练与推理 |
-| torchvision | 0.26.0+cu128 | BSD-3-Clause | ResNet18 结构、数据变换 |
+| Python | 3.11 | PSF License | Paddle 运行环境 |
+| [PaddlePaddle](https://github.com/PaddlePaddle/Paddle) | 3.3.0 | Apache-2.0 | 正式模型、训练、验证、测试与 Grad-CAM |
+| PyTorch / torchvision | 2.11.0 / 0.26.0 | BSD-3-Clause | 迁移前探索记录 |
 | pytest | 9.1.1 | MIT | 单元测试 |
 | matplotlib | 3.11 | PSF-based（Matplotlib License） | 14 张图表 |
 | pandas | 3.0 | BSD-3-Clause | 结果表处理 |
-| numpy | 2.5 | BSD-3-Clause | 数值计算 |
-| Pillow | 12.x | MIT-CMU（HPND） | 图像裁剪与读取 |
+| numpy | 2.4.6 | BSD-3-Clause | 数值计算 |
+| Pillow | 12.2.0 | MIT-CMU（HPND） | 图像裁剪与读取 |
 | Git LFS | 3.5.1 | MIT | 权重文件存储（成员分支） |
 
 版本锁定见 `requirements.txt` 与 `pyproject.toml`。
 
-**未使用**：ImageNet 预训练权重。两个必选模型均从零训练，torchvision 仅提供网络结构定义。若后续启用预训练，须在此补充权重来源与许可证。
+两个必选模型在 Paddle 中从零训练。安装使用 [PaddlePaddle Windows 官方说明](https://www.paddlepaddle.org.cn/documentation/docs/zh/install/pip/windows-pip.html)；正向与反向使用 Paddle 原生算子。
 
 ## 3. 方法与论文
 
