@@ -1,0 +1,48 @@
+{
+  "framework": "paddlepaddle",
+  "framework_version": "3.3.0",
+  "frozen_utc": "2026-12-09T08:08:39.582975+00:00",
+  "frozen_git_commit": "923034b331b3c0ddda5fd47f0f9187c1f07a7e30",
+  "evaluation_code_sha256": "980bdfcd64348037d09c96d3f4b60a5f3cf33be6caa484392943f45447c8b5e7",
+  "test_used_before_freeze": false,
+  "selection": "original validation runs by Macro-F1, then accuracy; three independent repeats",
+  "historical_test_access": "The team previously saw PyTorch test results. They are excluded from Paddle selection.",
+  "models": [
+    {
+      "model": "resnet18",
+      "experiment_id": "d_r18_unweighted_ce",
+      "dataset_sha256": {
+        "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+        "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+        "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+      },
+      "experiment_git_commit": "bb004e0fea85f3d226170c392975d47ce16c4933",
+      "source_sha256": "d14a773cdd622be4f35ffa48bf489a9e5acec6b698d7268ec0b3a62c841ec4d7",
+      "framework_version": "3.3.0",
+      "validation_macro_f1": 0.7447644432534881,
+      "config": "d_r18_unweighted_ce/config.json",
+      "config_sha256": "164d9c0043150aecca8779744407b1ca956e3335519b5623daf3a6dd78ece798",
+      "checkpoint": "d_r18_unweighted_ce/best.pdparams",
+      "checkpoint_sha256": "4bff409cc2659aae0d187890384ad8492a934b6fa54179f5ed5cd557d11035f6",
+      "seed_summary_sha256": "483d9994a73ce108eb9020c4e08c88d17e2abacce30286b9f40127358bb7e0ea"
+    },
+    {
+      "model": "vgg11_bn",
+      "experiment_id": "vgg_t03_adamw",
+      "dataset_sha256": {
+        "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+        "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+        "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+      },
+      "experiment_git_commit": "bb004e0fea85f3d226170c392975d47ce16c4933",
+      "source_sha256": "d14a773cdd622be4f35ffa48bf489a9e5acec6b698d7268ec0b3a62c841ec4d7",
+      "framework_version": "3.3.0",
+      "validation_macro_f1": 0.7460784023063229,
+      "config": "vgg_t03_adamw/config.json",
+      "config_sha256": "36866f1f560d33947804f915a02b3132bf47e938a7dabb2ac882dd8e5d78c28f",
+      "checkpoint": "vgg_t03_adamw/best.pdparams",
+      "checkpoint_sha256": "b4b07b81fe8be31969ef2bd29664df3a4edbf53e45ddbb584f6f3122f6bb7f6b",
+      "seed_summary_sha256": "b5ad1d03815ba077230f6bcf17467cfe1decc56c46bc66c996e6a3717df906ea"
+    }
+  ]
+}

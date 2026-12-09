@@ -1,0 +1,169 @@
+{
+  "framework": "paddlepaddle",
+  "framework_version": "3.3.0",
+  "device": "gpu:0",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda_version": "11.8",
+  "accuracy": 0.8248175182481752,
+  "macro_f1": 0.7073964006455216,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "Crack",
+      "support": 54,
+      "precision": 0.9347826086956522,
+      "recall": 0.7962962962962963,
+      "f1": 0.86
+    },
+    {
+      "class_id": 1,
+      "class_name": "Dead knot",
+      "support": 473,
+      "precision": 0.869757174392936,
+      "recall": 0.8329809725158562,
+      "f1": 0.8509719222462203
+    },
+    {
+      "class_id": 2,
+      "class_name": "Knot missing",
+      "support": 17,
+      "precision": 0.6666666666666666,
+      "recall": 0.23529411764705882,
+      "f1": 0.34782608695652173
+    },
+    {
+      "class_id": 3,
+      "class_name": "Knot with crack",
+      "support": 96,
+      "precision": 0.5824175824175825,
+      "recall": 0.5520833333333334,
+      "f1": 0.5668449197860963
+    },
+    {
+      "class_id": 4,
+      "class_name": "Live Knot",
+      "support": 575,
+      "precision": 0.8341543513957307,
+      "recall": 0.8834782608695653,
+      "f1": 0.8581081081081081
+    },
+    {
+      "class_id": 5,
+      "class_name": "Marrow",
+      "support": 30,
+      "precision": 0.6842105263157895,
+      "recall": 0.8666666666666667,
+      "f1": 0.7647058823529411
+    },
+    {
+      "class_id": 6,
+      "class_name": "Quartzity",
+      "support": 15,
+      "precision": 0.6153846153846154,
+      "recall": 0.5333333333333333,
+      "f1": 0.5714285714285714
+    },
+    {
+      "class_id": 7,
+      "class_name": "Resin",
+      "support": 110,
+      "precision": 0.8245614035087719,
+      "recall": 0.8545454545454545,
+      "f1": 0.8392857142857143
+    }
+  ],
+  "confusion_matrix": [
+    [
+      43,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      9
+    ],
+    [
+      0,
+      394,
+      2,
+      7,
+      58,
+      2,
+      0,
+      10
+    ],
+    [
+      0,
+      12,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      7,
+      0,
+      53,
+      36,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      34,
+      0,
+      30,
+      508,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      26,
+      2,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      2,
+      4,
+      8,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      4,
+      6,
+      2,
+      94
+    ]
+  ],
+  "loss": 0.5187608003616333,
+  "seconds": 18.257160600012867,
+  "split": "test",
+  "checkpoint_sha256": "4bff409cc2659aae0d187890384ad8492a934b6fa54179f5ed5cd557d11035f6",
+  "latency": {
+    "precision": "float32",
+    "batch_size": 1,
+    "mean_ms": 4.616076664145415,
+    "median_ms": 3.9484000008087605,
+    "warmup": 10,
+    "repetitions": 30
+  }
+}

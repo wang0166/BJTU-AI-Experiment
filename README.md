@@ -8,6 +8,19 @@
 
 Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` 权重、`history.csv`、验证指标、实验台账、配置与校验和。正式数据以该目录为准。此前的 `runs/`、`experiments/`、`analysis/` 和 [PyTorch 报告](docs/report/report.md) 是迁移前探索记录。
 
+已完成两套基线、15 组受控调参、每种模型 3 次种子复验，以及冻结后的单次测试。两种模型各评估同一批 1,370 张测试图。
+
+| 模型 | 冻结配置 | 测试准确率 | 测试 Macro-F1 |
+|---|---|---:|---:|
+| ResNet18 | 非加权交叉熵 | 82.48% | 0.7074 |
+| VGG11-BN | AdamW 0.001 | 82.12% | 0.7506 |
+
+- [PaddlePaddle 报告](docs/report/paddle_report.md)
+- [调参台账](experiments_paddle/experiment_registry.csv)和[种子复验](experiments_paddle/seed_repeats)
+- [冻结记录](experiments_paddle/final_freeze.json)、[测试原始结果](experiments_paddle/final_test)及[正式图表](experiments_paddle/figures)
+
+正式实验的最佳权重和最后一轮权重通过 Git LFS 存储。克隆后可以运行 `git lfs pull --include="experiments_paddle/**/*.pdparams"` 下载模型文件。
+
 ## Windows CUDA 环境
 
 项目使用 Python 3.11、PaddlePaddle GPU 3.3.0 和 CUDA 11.8 软件源。创建专用环境后，在仓库根目录运行：
@@ -46,5 +59,14 @@ $py = ".\.venv-paddle\Scripts\python.exe"
 冻结记录锁定代码、数据指纹、配置和权重哈希。正式测试预留独立目录，输出逐张预测、每类指标、混淆矩阵和测速。分析阶段从 Paddle 记录生成图表和报告；验证样本的 Grad-CAM 可用 `scripts/gradcam_paddle.py` 生成。团队曾查看旧框架在同一测试集上的结果，Paddle 的配置选择只依据验证集。
 
 分析交接可运行 `python scripts/export_paddle_analysis.py --output experiments_paddle/analysis_tables`，汇总已完成的 Paddle 验证结果和逐轮曲线数据。正式测试完成后，加 `--final` 一并导出测试表。Grad-CAM 的 `--final` 也仅接受已评估的测试图和同一冻结权重。
+
+从发布的测试记录重新生成 14 张报告图：
+
+```powershell
+& $py -m pip install -r requirements-paddle-analysis.txt
+& $py scripts/build_paddle_figures.py --output artifacts/paddle_figures_reproduced
+```
+
+重新训练时给矩阵、复验、冻结和测试命令指定同一个空白结果目录，例如 `--output experiments_paddle_reproduced`。报告引用的是已发布的冻结版本。中断续训所用的 `resume.pdstate` 是运行机器的训练状态文件。
 
 迁移范围及验收清单见 [迁移指南](docs/PADDLEPADDLE_MIGRATION_GUIDE.md)。

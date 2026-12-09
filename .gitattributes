@@ -1,1 +1,4 @@
 runs/**/*.pt filter=lfs diff=lfs merge=lfs -text
+experiments_paddle/** -text
+experiments_paddle/**/*.pdparams filter=lfs diff=lfs merge=lfs -text
+scripts/evaluate_paddle.py text eol=lf

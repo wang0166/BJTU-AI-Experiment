@@ -1,0 +1,3 @@
+﻿model,experiment_id,framework,accuracy,macro_f1,mean_fp32_ms,device
+resnet18,d_r18_unweighted_ce,paddlepaddle,0.8248175182481752,0.7073964006455216,4.616076664145415,NVIDIA GeForce RTX 4060 Laptop GPU
+vgg11_bn,vgg_t03_adamw,paddlepaddle,0.8211678832116789,0.7505743487334472,2.8288199983459585,NVIDIA GeForce RTX 4060 Laptop GPU
