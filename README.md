@@ -45,4 +45,6 @@ $py = ".\.venv-paddle\Scripts\python.exe"
 
 冻结记录锁定代码、数据指纹、配置和权重哈希。正式测试预留独立目录，输出逐张预测、每类指标、混淆矩阵和测速。分析阶段从 Paddle 记录生成图表和报告；验证样本的 Grad-CAM 可用 `scripts/gradcam_paddle.py` 生成。团队曾查看旧框架在同一测试集上的结果，Paddle 的配置选择只依据验证集。
 
+分析交接可运行 `python scripts/export_paddle_analysis.py --output experiments_paddle/analysis_tables`，汇总已完成的 Paddle 验证结果和逐轮曲线数据。正式测试完成后，加 `--final` 一并导出测试表。Grad-CAM 的 `--final` 也仅接受已评估的测试图和同一冻结权重。
+
 迁移范围及验收清单见 [迁移指南](docs/PADDLEPADDLE_MIGRATION_GUIDE.md)。

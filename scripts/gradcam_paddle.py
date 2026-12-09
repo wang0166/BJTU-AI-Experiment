@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import sys
 from pathlib import Path
 
@@ -20,28 +21,52 @@ from wood_defect.paddle_pipeline.engine import configure_device, dataset_path, j
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    parser.add_argument("--crop", required=True, help="Exact valid/... crop path from the manifest")
+    parser.add_argument("--crop", required=True, help="Crop path as recorded in the frozen manifest")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="gpu:0", choices=("cpu", "gpu:0"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--final", action="store_true", help="Explain a crop already scored in the official test")
+    mode.add_argument("--smoke", action="store_true", help="Verify only, using a validation crop and smoke weights")
     args = parser.parse_args()
     config = json_read(args.run / "config.json")
     result = json_read(args.run / "result.json")
     checkpoint = args.run / "best.pdparams"
-    if result["framework"] != "paddlepaddle" or result["phase"] != "validation" or digest(checkpoint) != result["best_checkpoint_sha256"]:
-        raise ValueError("Use a completed Paddle validation run")
+    sha = digest(checkpoint)
+    if (
+        result["framework"] != "paddlepaddle" or result["status"] != "completed"
+        or result["phase"] != ("smoke" if args.smoke else "validation")
+        or sha != result["best_checkpoint_sha256"]
+    ):
+        raise ValueError("Use a completed Paddle run of the requested type")
+    split = "valid"
+    if args.final:
+        root = args.run.resolve().parent
+        freeze_path = root / "final_freeze.json"
+        attempt = json_read(root / "final_test/attempt.json")
+        if attempt["status"] != "completed" or attempt["freeze_sha256"] != digest(freeze_path):
+            raise ValueError("Generate final Grad-CAM only after the official test is complete")
+        family = config["model"]["model_name"]
+        entries = json_read(freeze_path)["models"]
+        entry = next(row for row in entries if row["model"] == family)
+        if (root / entry["checkpoint"]).resolve() != checkpoint.resolve() or entry["checkpoint_sha256"] != sha:
+            raise ValueError("Use the frozen checkpoint used in the official test")
+        with (root / "final_test" / family / "predictions.csv").open(encoding="utf-8", newline="") as stream:
+            if not any(row["crop_path"] == args.crop for row in csv.DictReader(stream)):
+                raise ValueError("The crop must already appear in the official test predictions")
+        split = "test"
     configure_device(args.device)
     data = dataset_path(config)
     _, splits, fingerprint = load_manifest(data)
-    rows = [row for row in splits["valid"] if row["crop_path"] == args.crop]
+    rows = [row for row in splits[split] if row["crop_path"] == args.crop]
     if len(rows) != 1 or fingerprint != result["dataset_sha256"]:
-        raise ValueError("Choose a validation crop from the original frozen dataset")
+        raise ValueError(f"Choose a {split} crop from the original frozen dataset")
     crop = Crops(data, rows, config)
     image, _ = crop[0]
     model = restore_model(config, checkpoint)
     if config["model"]["model_name"] == "resnet18":
         target = model.stages[-1][-1].conv2
     else:
-        target = next(layer for layer in reversed(list(model.features)) if isinstance(layer, paddle.nn.Conv2D))
+        target = next(layer for layer in reversed(model.features.sublayers()) if isinstance(layer, paddle.nn.Conv2D))
     captured = []
     hook = target.register_forward_post_hook(lambda layer, inputs, out: captured.append(out))
     try:
