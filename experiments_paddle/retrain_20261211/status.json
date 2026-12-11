@@ -1,0 +1,35 @@
+{
+  "git_commit": "cb37934f1d2b72fd73ec9943a1c1782684d9022f",
+  "dataset": {
+    "dataset": "dataset-v1",
+    "counts_checked": {
+      "train": 6319,
+      "valid": 1445
+    },
+    "metadata": {
+      "manifest.csv": {
+        "canonical_sha256": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+        "team_recorded_sha256": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682"
+      },
+      "group_split.csv": {
+        "canonical_sha256": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+        "team_recorded_sha256": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559"
+      },
+      "class_mapping.json": {
+        "canonical_sha256": "13fa7a38a72f85fce6c2c12b8c0491eb5bddb90fa1adf96d1888c965f17e14e8",
+        "team_recorded_sha256": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+      }
+    },
+    "test_status": "held_out",
+    "checksum_file_sha256": "46ab7d4bb4d4f57b88cc4efa7fbc6c3940f37d240090459e779379ab5141916b"
+  },
+  "initialization": "scratch",
+  "runs": {
+    "d_r18_unweighted_ce": "completed",
+    "vgg_t03_adamw": "completed"
+  },
+  "started_at": "2026-12-11T01:01:41.947073+00:00",
+  "active_run": null,
+  "updated_at": "2026-12-11T01:27:38.239768+00:00",
+  "completed_at": "2026-12-11T02:17:17.822043+00:00"
+}
