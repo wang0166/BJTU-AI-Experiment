@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha256": "2e5198405989b6b7651787bc0a1af5e581652c4bae355276c86318b1cb091c71",
+  "validation_samples": 1445,
+  "validated_at": "2026-12-11T02:17:17.336217+00:00",
+  "confusion_matrix_match": true,
+  "accuracy": 0.7411764705882353,
+  "macro_f1": 0.6993565551111693,
+  "paddle_version": "3.3.0"
+}

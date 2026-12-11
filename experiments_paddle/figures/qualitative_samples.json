@@ -1,0 +1,83 @@
+{
+  "gradcam_crop_path": "test/105600073_0011_c1.jpg",
+  "gradcam_rows": {
+    "resnet18": {
+      "crop_path": "test/105600073_0011_c1.jpg",
+      "source_group": "1056",
+      "true_id": "1",
+      "true_class": "Dead knot",
+      "predicted_id": "7",
+      "predicted_class": "Resin",
+      "confidence": "0.997260332107544"
+    },
+    "vgg11_bn": {
+      "crop_path": "test/105600073_0011_c1.jpg",
+      "source_group": "1056",
+      "true_id": "1",
+      "true_class": "Dead knot",
+      "predicted_id": "7",
+      "predicted_class": "Resin",
+      "confidence": "0.9579200148582458"
+    }
+  },
+  "error_examples": {
+    "resnet18": [
+      {
+        "crop_path": "test/105600073_0011_c1.jpg",
+        "source_group": "1056",
+        "true_id": "1",
+        "true_class": "Dead knot",
+        "predicted_id": "7",
+        "predicted_class": "Resin",
+        "confidence": "0.997260332107544"
+      },
+      {
+        "crop_path": "test/113100041_0000_c3.jpg",
+        "source_group": "1131",
+        "true_id": "3",
+        "true_class": "Knot with crack",
+        "predicted_id": "4",
+        "predicted_class": "Live Knot",
+        "confidence": "0.996893048286438"
+      },
+      {
+        "crop_path": "test/103400081_0000_c4.jpg",
+        "source_group": "1034",
+        "true_id": "4",
+        "true_class": "Live Knot",
+        "predicted_id": "1",
+        "predicted_class": "Dead knot",
+        "confidence": "0.9945656061172485"
+      }
+    ],
+    "vgg11_bn": [
+      {
+        "crop_path": "test/111400033_0003_c1.jpg",
+        "source_group": "1114",
+        "true_id": "1",
+        "true_class": "Dead knot",
+        "predicted_id": "2",
+        "predicted_class": "Knot missing",
+        "confidence": "0.9996263980865479"
+      },
+      {
+        "crop_path": "test/103400058_0001_c1.jpg",
+        "source_group": "1034",
+        "true_id": "1",
+        "true_class": "Dead knot",
+        "predicted_id": "2",
+        "predicted_class": "Knot missing",
+        "confidence": "0.9988941550254822"
+      },
+      {
+        "crop_path": "test/111400033_0002_c1.jpg",
+        "source_group": "1114",
+        "true_id": "1",
+        "true_class": "Dead knot",
+        "predicted_id": "2",
+        "predicted_class": "Knot missing",
+        "confidence": "0.9988927245140076"
+      }
+    ]
+  }
+}

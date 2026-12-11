@@ -2,19 +2,17 @@
 dataset/
 dataset.zip
 
-# Processed dataset: commit dataset-v1 deliverables only
+# Processed datasets stay local
 processed/**
-!processed/dataset-v1
-!processed/dataset-v1/**
-processed/dataset-v1/crop_summary.json
 
 # Training outputs and model artifacts
 checkpoints/
 runs/
 artifacts/
-*.pt
-*.pdparams
 experiments_paddle/
+*.pdparams
+*.pdstate
+*.pt
 .python/
 .uv-cache/
 *.pth
@@ -31,6 +29,7 @@ __pycache__/
 
 # Python environments
 .venv/
+.venv-paddle/
 venv/
 env/
 
