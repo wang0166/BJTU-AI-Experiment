@@ -19,6 +19,7 @@ Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` �
 - [调参台账](experiments_paddle/experiment_registry.csv)和[种子复验](experiments_paddle/seed_repeats)
 - [18 组实验矩阵](experiments_paddle/experiment_matrix.csv)和[成员 D 审计与验收记录](docs/experiment_audit.md)
 - [冻结记录](experiments_paddle/final_freeze.json)、[测试原始结果](experiments_paddle/final_test)及[正式图表](experiments_paddle/figures)
+- [成员 E 图表分析](docs/report/member_e_analysis.md)及[抽检与图表验收](docs/member_e_acceptance.md)
 
 正式实验的最佳权重和最后一轮权重通过 Git LFS 存储。克隆后可以运行 `git lfs pull --include="experiments_paddle/**/*.pdparams"` 下载模型文件。
 
@@ -98,6 +99,8 @@ $env:PYTHONPATH = "src"
 & $py -m pip install -r requirements-paddle-analysis.txt
 & $py scripts/build_paddle_figures.py --output artifacts/paddle_figures_reproduced
 ```
+
+若当前机器不能运行 GPU Grad-CAM，可复用已发布的两张热图并校验对应测试样本与预测：`& $py scripts/build_paddle_figures.py --output artifacts/paddle_figures_reproduced --reuse-heatmaps experiments_paddle/figures`。成员 E 的抽检图集可用 `python scripts/member_e_spotcheck.py` 重建，`python scripts/audit_member_e.py` 检查图号、引用、类别、测试数值与样本追溯。
 
 重新训练时给矩阵、复验、冻结和测试命令指定同一个空白结果目录，例如 `--output experiments_paddle_reproduced`。报告引用的是已发布的冻结版本。中断续训所用的 `resume.pdstate` 是运行机器的训练状态文件。
 

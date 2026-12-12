@@ -61,22 +61,22 @@
         "confidence": "0.9996263980865479"
       },
       {
-        "crop_path": "test/103400058_0001_c1.jpg",
-        "source_group": "1034",
-        "true_id": "1",
-        "true_class": "Dead knot",
-        "predicted_id": "2",
-        "predicted_class": "Knot missing",
-        "confidence": "0.9988941550254822"
+        "crop_path": "test/109700040_0001_c4.jpg",
+        "source_group": "1097",
+        "true_id": "4",
+        "true_class": "Live Knot",
+        "predicted_id": "3",
+        "predicted_class": "Knot with crack",
+        "confidence": "0.9960980415344238"
       },
       {
-        "crop_path": "test/111400033_0002_c1.jpg",
-        "source_group": "1114",
+        "crop_path": "test/105600080_0007_c1.jpg",
+        "source_group": "1056",
         "true_id": "1",
         "true_class": "Dead knot",
-        "predicted_id": "2",
-        "predicted_class": "Knot missing",
-        "confidence": "0.9988927245140076"
+        "predicted_id": "7",
+        "predicted_class": "Resin",
+        "confidence": "0.9885750412940979"
       }
     ]
   }

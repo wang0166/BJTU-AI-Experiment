@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -41,7 +42,7 @@ def save(fig, output, name):
         fig.savefig(path, dpi=220, bbox_inches="tight")
         if suffix == "svg":
             rows = path.read_text(encoding="utf-8").splitlines()
-            path.write_text("\n".join(row.rstrip() for row in rows) + "\n", encoding="utf-8")
+            path.write_bytes(("\n".join(row.rstrip() for row in rows) + "\n").encode("utf-8"))
     plt.close(fig)
 
 
@@ -52,55 +53,72 @@ def two_bars(ax, values, title, *, percent=False):
     ax.set_ylim(0, max(values) * 1.19)
 
 
-def dataset_figures(rows, names, output):
+def dataset_figures(rows, names, output, data_dir):
     group_sets = {s: {row["source_group"] for row in rows if row["split"] == s} for s in SPLITS}
     counts = Counter((row["split"], row["class_name"]) for row in rows)
-    fig, ax = plt.subplots(figsize=(9.2, 4.4), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(14.4, 4.6), layout="constrained")
     x = np.arange(len(names))
+    overall = [sum(counts[split, name] for split in SPLITS) for name in names]
+    axes[0].bar(x, overall, color="#0072B2")
+    axes[0].set_title("All frozen crops (n=9,134)")
+    axes[0].set_ylabel("Crops (log scale)")
     for i, split in enumerate(SPLITS):
-        ax.bar(x + (i - 1) * 0.25, [counts[split, name] for name in names], width=0.24, label=split)
-    ax.set_yscale("log")
-    ax.set_xticks(x, names, rotation=22, ha="right")
-    ax.set_ylabel("Crops (log scale)")
-    ax.set_title("Frozen dataset-v1 class distribution")
-    ax.legend()
+        axes[1].bar(x + (i - 1) * 0.25, [counts[split, name] for name in names],
+                    width=0.24, label=split)
+    axes[1].set_title("Train / validation / test")
+    for ax in axes:
+        ax.set_yscale("log")
+        ax.set_xticks(x, names, rotation=30, ha="right")
+    axes[1].legend()
+    fig.suptitle("Frozen dataset-v1 class distribution")
     save(fig, output, "fig01_class_distribution")
 
     overlap = np.array([[len(group_sets[a] & group_sets[b]) for b in SPLITS] for a in SPLITS])
-    fig, ax = plt.subplots(figsize=(4.4, 3.8), layout="constrained")
-    ax.imshow(overlap, cmap="Blues")
-    for i, row in enumerate(overlap):
-        for j, value in enumerate(row):
-            ax.text(j, i, value, ha="center", va="center", color="white" if value > 30 else "black")
-    ax.set_xticks(range(3), SPLITS)
-    ax.set_yticks(range(3), SPLITS)
-    ax.set_title("Shared source groups by split")
+    original = {s: set() for s in SPLITS}
+    for row in read_csv(data_dir / "source_group_audit.csv"):
+        for split in row["roboflow_splits"].split("+"):
+            original[split].add(row["source_group"])
+    prior = np.array([[len(original[a] & original[b]) for b in SPLITS] for a in SPLITS])
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.8), layout="constrained")
+    for ax, matrix, title in zip(axes, (prior, overlap),
+                                 ("Original Roboflow split", "Frozen source-group split"), strict=True):
+        ax.imshow(matrix, cmap="Blues", vmin=0, vmax=max(prior.max(), overlap.max()))
+        for i, line in enumerate(matrix):
+            for j, value in enumerate(line):
+                ax.text(j, i, value, ha="center", va="center",
+                        color="white" if value > 40 else "black")
+        ax.set_xticks(range(3), SPLITS)
+        ax.set_yticks(range(3), SPLITS)
+        ax.set_title(title)
+    fig.suptitle("Shared source groups by split")
     save(fig, output, "fig14_source_group_overlap")
 
 
-def curve_figures(rows, curves, output):
+def curve_figures(rows, curves, output, chosen):
     by_trial = defaultdict(list)
     for row in curves:
         by_trial[row["experiment_id"]].append(row)
-    for family, curve_name, sensitivity_name in (
-        ("vgg11_bn", "fig02_vgg_curves", "fig08_vgg_sensitivity"),
-        ("resnet18", "fig03_resnet_curves", "fig07_resnet_sensitivity"),
+    for family, curve_name, sensitivity_name, baseline_id in (
+        ("vgg11_bn", "fig02_vgg_curves", "fig08_vgg_sensitivity", "vgg_baseline"),
+        ("resnet18", "fig03_resnet_curves", "fig07_resnet_sensitivity", "resnet18_baseline"),
     ):
         selected = [row for row in rows if row["model"] == family]
-        fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.1), layout="constrained")
-        for trial in selected:
-            history = by_trial[trial["experiment_id"]]
+        fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.0), layout="constrained")
+        final_id = chosen[family]["experiment_id"]
+        for trial_id, style in ((baseline_id, "--"), (final_id, "-")):
+            history = by_trial[trial_id]
             epochs = [int(row["epoch"]) for row in history]
-            for ax, metric in zip(axes, ("valid_loss", "valid_macro_f1"), strict=True):
-                vals = [float(row[metric]) for row in history]
-                line, = ax.plot(epochs, vals, linewidth=1.1, label=trial["experiment_id"])
-                best = epochs.index(trial["best_epoch"])
-                ax.scatter(epochs[best], vals[best], s=12, color=line.get_color())
+            for ax, metric in zip(axes, ("loss", "accuracy"), strict=True):
+                for split, color in (("train", "#0072B2"), ("valid", "#D55E00")):
+                    ax.plot(epochs, [float(row[f"{split}_{metric}"]) for row in history],
+                            linestyle=style, color=color, linewidth=1.5,
+                            label=f"{trial_id}: {split}")
                 ax.set_xlabel("Epoch")
-        axes[0].set_title("Validation loss")
-        axes[1].set_title("Validation Macro-F1")
+        axes[0].set_title("Training and validation loss")
+        axes[1].set_title("Training and validation Accuracy")
+        axes[1].set_ylim(0, 1)
         axes[1].legend(fontsize=7, loc="lower right", frameon=False)
-        fig.suptitle(f"{LABEL[family]} Paddle validation curves")
+        fig.suptitle(f"{LABEL[family]}: baseline (dashed) vs selected (solid)")
         save(fig, output, curve_name)
 
         fig, ax = plt.subplots(figsize=(8.6, 2.5 + len(selected) * 0.25), layout="constrained")
@@ -113,16 +131,26 @@ def curve_figures(rows, curves, output):
         save(fig, output, sensitivity_name)
 
 
-def metrics_figures(root, selected, validation, results, output):
-    for title, name, values in (
-        ("Selected configurations on validation", "fig04_validation_comparison", validation),
-        ("Frozen models on the test split", "fig05_final_test_comparison", results),
-    ):
-        fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.6), layout="constrained")
-        two_bars(axes[0], [values[m]["accuracy"] for m in FAMILIES], "Accuracy", percent=True)
-        two_bars(axes[1], [values[m]["macro_f1"] for m in FAMILIES], "Macro-F1")
-        fig.suptitle(title)
-        save(fig, output, name)
+def metrics_figures(root, selected, validation, results, curves, chosen, output):
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 3.8), layout="constrained")
+    for family in FAMILIES:
+        history = [row for row in curves if row["experiment_id"] == chosen[family]["experiment_id"]]
+        epochs = [int(row["epoch"]) for row in history]
+        for ax, key in zip(axes, ("valid_accuracy", "valid_macro_f1"), strict=True):
+            ax.plot(epochs, [float(row[key]) for row in history], color=COLORS[family],
+                    label=f"{LABEL[family]} ({chosen[family]['experiment_id']})")
+            ax.set(xlabel="Epoch", ylabel=key.replace("valid_", ""), ylim=(0, 1))
+    axes[0].set_title("Validation Accuracy")
+    axes[1].set_title("Validation Macro-F1")
+    axes[1].legend(fontsize=8)
+    fig.suptitle("Selected configurations on validation")
+    save(fig, output, "fig04_validation_comparison")
+
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.6), layout="constrained")
+    two_bars(axes[0], [results[m]["accuracy"] for m in FAMILIES], "Accuracy", percent=True)
+    two_bars(axes[1], [results[m]["macro_f1"] for m in FAMILIES], "Macro-F1")
+    fig.suptitle("Frozen models on the test split")
+    save(fig, output, "fig05_final_test_comparison")
 
     fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.9), layout="constrained")
     seeds = {fam: read_json(root / "seed_repeats" / fam / "seed_summary.json") for fam in FAMILIES}
@@ -176,13 +204,26 @@ def metrics_figures(root, selected, validation, results, output):
     save(fig, output, "fig11_efficiency")
 
 
-def qualitative_figures(root, output, data_dir, chosen):
+def qualitative_figures(root, output, data_dir, chosen, reuse_heatmaps=None):
     predictions = {m: read_csv(root / "final_test" / m / "predictions.csv") for m in FAMILIES}
     indexed = {m: {row["crop_path"]: row for row in predictions[m]} for m in FAMILIES}
     cases = []
     for fam in FAMILIES:
         errors = [row for row in predictions[fam] if row["true_id"] != row["predicted_id"]]
-        cases.append(sorted(errors, key=lambda row: (-float(row["confidence"]), row["crop_path"]))[:3])
+        ordered = sorted(errors, key=lambda row: (-float(row["confidence"]), row["crop_path"]))
+        picked = []
+        pairs, groups = set(), set()
+        for row in ordered:
+            pair = (row["true_id"], row["predicted_id"])
+            if pair not in pairs and row["source_group"] not in groups:
+                picked.append(row)
+                pairs.add(pair)
+                groups.add(row["source_group"])
+            if len(picked) == 3:
+                break
+        if len(picked) < 3:
+            picked.extend(row for row in ordered if row not in picked and len(picked) < 3)
+        cases.append(picked)
     fig, axes = plt.subplots(2, 3, figsize=(9.2, 6.8), layout="constrained")
     for i, fam in enumerate(FAMILIES):
         for ax, row in zip(axes[i], cases[i], strict=True):
@@ -200,27 +241,36 @@ def qualitative_figures(root, output, data_dir, chosen):
     axes[0].set_title(f"Input · {indexed[FAMILIES[0]][file]['true_class']}")
     for ax, fam in zip(axes[1:], FAMILIES, strict=True):
         heatmap = output / f"fig12_heatmap_{fam}.png"
-        subprocess.run([
-            sys.executable, "-B", str(ROOT / "scripts/gradcam_paddle.py"),
-            str(root / chosen[fam]["experiment_id"]), "--final", "--device", "gpu:0",
-            "--crop", file, "--output", str(heatmap),
-        ], check=True, cwd=ROOT)
+        if reuse_heatmaps is not None:
+            source = reuse_heatmaps / heatmap.name
+            prior = read_json(reuse_heatmaps / "qualitative_samples.json")
+            if prior["gradcam_crop_path"] != file or prior["gradcam_rows"][fam] != indexed[fam][file]:
+                raise ValueError("Reused Grad-CAM does not match the selected frozen prediction")
+            shutil.copyfile(source, heatmap)
+        else:
+            subprocess.run([
+                sys.executable, "-B", str(ROOT / "scripts/gradcam_paddle.py"),
+                str(root / chosen[fam]["experiment_id"]), "--final", "--device", "gpu:0",
+                "--crop", file, "--output", str(heatmap),
+            ], check=True, cwd=ROOT)
         ax.imshow(plt.imread(heatmap))
         ax.set_title(f"{LABEL[fam]} · {indexed[fam][file]['predicted_class']}")
     for ax in axes:
         ax.set_axis_off()
     fig.suptitle("Grad-CAM for each model's predicted class on one scored test crop")
     save(fig, output, "fig12_gradcam")
-    (output / "qualitative_samples.json").write_text(json.dumps({
+    (output / "qualitative_samples.json").write_bytes((json.dumps({
         "gradcam_crop_path": file, "gradcam_rows": {m: indexed[m][file] for m in FAMILIES},
         "error_examples": dict(zip(FAMILIES, cases, strict=True)),
-    }, indent=2) + "\n", encoding="utf-8")
+    }, indent=2) + "\n").encode("utf-8"))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "experiments_paddle")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--reuse-heatmaps", type=Path,
+                        help="Reuse frozen Grad-CAM PNGs after verifying their sample and prediction")
     args = parser.parse_args()
     root = args.runs.resolve()
     output = (args.output or root / "figures").resolve()
@@ -239,10 +289,11 @@ def main():
     names = [row["class_name"] for row in results[FAMILIES[0]]["per_class"]]
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     output.mkdir(parents=True, exist_ok=False)
-    dataset_figures(read_csv(data / "manifest.csv"), names, output)
-    curve_figures(tables["validation_runs"], tables["validation_curves"], output)
-    metrics_figures(root, selected, validation, results, output)
-    qualitative_figures(root, output, data, chosen)
+    dataset_figures(read_csv(data / "manifest.csv"), names, output, data)
+    curve_figures(tables["validation_runs"], tables["validation_curves"], output, chosen)
+    metrics_figures(root, selected, validation, results, tables["validation_curves"], chosen, output)
+    qualitative_figures(root, output, data, chosen,
+                        args.reuse_heatmaps.resolve() if args.reuse_heatmaps else None)
     print(f"Created {len(list(output.glob('fig*.svg')))} report figures in {output}")
 
 

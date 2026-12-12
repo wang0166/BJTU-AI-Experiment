@@ -44,6 +44,8 @@ ResNet18 把 58 张死节图判为活节。VGG11-BN 把 58 张活节图判为带
 
 [图 5 最终测试](../../experiments_paddle/figures/fig05_final_test_comparison.png) · [图 9 混淆矩阵](../../experiments_paddle/figures/fig09_confusion_matrix.png) · [图 10 每类指标](../../experiments_paddle/figures/fig10_per_class_metrics.png) · [图 11 效率](../../experiments_paddle/figures/fig11_efficiency.png) · [图 12 Grad-CAM](../../experiments_paddle/figures/fig12_gradcam.png) · [图 13 误分类](../../experiments_paddle/figures/fig13_error_cases.png)
 
+成员 E 的[逐图分析章节](member_e_analysis.md)逐一说明图 1–14 的比较对象、观察、可能原因与对模型选择的影响；[抽检及图表验收记录](../member_e_acceptance.md)列出 160 张样本索引和仍需原标注方确认的样本。
+
 ## 实验边界与复现
 
 冻结记录锁定配置、权重和数据指纹，并记录测试代码版本。团队此前看过旧框架在同一测试划分上的指标，Paddle 配置的选型始终以验证集为依据。报告中的耗时来自本机记录，可能受设备调度影响。种子稳定性统计针对验证集。完整混淆矩阵、逐张预测、配置与模型权重随实验目录一并发布。
