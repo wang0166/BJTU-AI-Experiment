@@ -17,6 +17,7 @@ Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` �
 
 - [PaddlePaddle 报告](docs/report/paddle_report.md)
 - [调参台账](experiments_paddle/experiment_registry.csv)和[种子复验](experiments_paddle/seed_repeats)
+- [18 组实验矩阵](experiments_paddle/experiment_matrix.csv)和[成员 D 审计与验收记录](docs/experiment_audit.md)
 - [冻结记录](experiments_paddle/final_freeze.json)、[测试原始结果](experiments_paddle/final_test)及[正式图表](experiments_paddle/figures)
 
 正式实验的最佳权重和最后一轮权重通过 Git LFS 存储。克隆后可以运行 `git lfs pull --include="experiments_paddle/**/*.pdparams"` 下载模型文件。
@@ -47,6 +48,21 @@ $py = ".\.venv-paddle\Scripts\python.exe"
 
 纯 CPU 环境可用 `requirements.txt` 进行数据、模型和检查点检查。Windows 安装细节见 [PaddlePaddle 官方说明](https://www.paddlepaddle.org.cn/documentation/docs/zh/install/pip/windows-pip.html)。
 
+## 数据生成与冻结版检查
+
+原始数据单独取得后放在 `dataset/`。首次生成新数据版本时，在仓库根目录依次运行：
+
+```powershell
+$env:PYTHONPATH = "src"
+& $py -m wood_defect.data audit --raw-dir dataset --out-dir processed/dataset-v1
+& $py -m wood_defect.data split --raw-dir dataset --out-dir processed/dataset-v1
+& $py -m wood_defect.data crop --raw-dir dataset --out-dir processed/dataset-v1
+& $py -m wood_defect.data check --raw-dir dataset --out-dir processed/dataset-v1
+& $py -m wood_defect.data stats --raw-dir dataset --out-dir processed/dataset-v1
+```
+
+上述前 3 条会生成数据，只用于空白输出目录；已有冻结版时只运行 `check`，不要覆盖已训练所用的 `dataset-v1`。处理参数见 [数据流水线说明](docs/data_pipeline.md)。`check` 失败时停止训练。
+
 ## 从基线到正式实验
 
 ```powershell
@@ -57,7 +73,7 @@ $py = ".\.venv-paddle\Scripts\python.exe"
 & $py scripts/run_paddle_experiments.py --stage repeats
 ```
 
-矩阵包含两套基线和 15 组调参。用 `--family resnet18` 或 `--family vgg11_bn` 分开运行。Windows 的 Paddle DataLoader 使用单进程（`workers=0`），batch size 保持 64。使用原输出目录重新执行同一命令会复用已完成的结果，并尝试从最近一轮已保存的 Paddle 检查点恢复。使用验证 Macro-F1 早停和选型，正式配置只从训练与验证结果得出。
+已发布的结果包含两套基线和 15 组调参；[实验矩阵](experiments_paddle/experiment_matrix.csv)另列一组未训练的 VGG 增强对照，不能计入完成数。用 `--family resnet18` 或 `--family vgg11_bn` 分开运行。Windows 的 Paddle DataLoader 使用单进程（`workers=0`），batch size 保持 64。使用原输出目录重新执行同一命令会复用已完成的结果，并尝试从最近一轮已保存的 Paddle 检查点恢复。使用验证 Macro-F1 早停和选型，正式配置只从训练与验证结果得出。
 
 ## 冻结、最终测试和可解释性
 
@@ -69,6 +85,10 @@ $py = ".\.venv-paddle\Scripts\python.exe"
 ```
 
 冻结记录锁定代码、数据指纹、配置和权重哈希。正式测试预留独立目录，输出逐张预测、每类指标、混淆矩阵和测速。分析阶段从 Paddle 记录生成图表和报告；验证样本的 Grad-CAM 可用 `scripts/gradcam_paddle.py` 生成。团队曾查看旧框架在同一测试集上的结果，Paddle 的配置选择只依据验证集。
+
+已发布的 `experiments_paddle/final_test/` 是正式单次测试记录。验收时运行 `python scripts/audit_member_d.py`，它只读取冻结数据、台账、权重和逐张预测，不再次执行正式测试。重新训练的完整独立复现应使用全新的输出目录，并重新冻结后才能评估测试集。
+
+成员 D 的[验收记录](docs/experiment_audit.md)列出完整的数据检查、基线验证重放与最终结果汇总命令，以及本机 Windows Paddle 环境的临时兼容设置。
 
 分析交接可运行 `python scripts/export_paddle_analysis.py --output experiments_paddle/analysis_tables`，汇总已完成的 Paddle 验证结果和逐轮曲线数据。正式测试完成后，加 `--final` 一并导出测试表。Grad-CAM 的 `--final` 也仅接受已评估的测试图和同一冻结权重。
 

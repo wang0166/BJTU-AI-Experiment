@@ -1,0 +1,19 @@
+experiment_id,model,base_config,controlled_variable,initialization_policy,seed,status,result_path,checkpoint_path,config_path,counts_toward_15
+resnet18_baseline,resnet18,resnet18_baseline,baseline,random/no pretrained weights,20261122,completed,resnet18_baseline/result.json,resnet18_baseline/best.pdparams,resnet18_baseline/config.json,0
+vgg_baseline,vgg11_bn,vgg_baseline,baseline,random/no pretrained weights,20261127,completed,vgg_baseline/result.json,vgg_baseline/best.pdparams,vgg_baseline/config.json,0
+r18_sgd_lr_010,resnet18,resnet18_baseline,optimizer.lr,random/no pretrained weights,20261122,completed,r18_sgd_lr_010/result.json,r18_sgd_lr_010/best.pdparams,r18_sgd_lr_010/config.json,1
+r18_sgd_lr_003,resnet18,resnet18_baseline,optimizer.lr,random/no pretrained weights,20261122,completed,r18_sgd_lr_003/result.json,r18_sgd_lr_003/best.pdparams,r18_sgd_lr_003/config.json,1
+r18_sgd_lr_001,resnet18,resnet18_baseline,optimizer.lr,random/no pretrained weights,20261122,completed,r18_sgd_lr_001/result.json,r18_sgd_lr_001/best.pdparams,r18_sgd_lr_001/config.json,1
+r18_adamw_lr_0001,resnet18,resnet18_baseline,optimizer.lr+optimizer.name,random/no pretrained weights,20261122,completed,r18_adamw_lr_0001/result.json,r18_adamw_lr_0001/best.pdparams,r18_adamw_lr_0001/config.json,1
+r18_width_32,resnet18,resnet18_baseline,model.base_width,random/no pretrained weights,20261122,completed,r18_width_32/result.json,r18_width_32/best.pdparams,r18_width_32/config.json,1
+r18_three_stages,resnet18,resnet18_baseline,model.stage_count,random/no pretrained weights,20261122,completed,r18_three_stages/result.json,r18_three_stages/best.pdparams,r18_three_stages/config.json,1
+r18_gelu,resnet18,resnet18_baseline,model.activation,random/no pretrained weights,20261122,completed,r18_gelu/result.json,r18_gelu/best.pdparams,r18_gelu/config.json,1
+r18_silu,resnet18,resnet18_baseline,model.activation,random/no pretrained weights,20261122,completed,r18_silu/result.json,r18_silu/best.pdparams,r18_silu/config.json,1
+d_r18_no_augmentation,resnet18,resnet18_baseline,augmentation,random/no pretrained weights,20261122,completed,d_r18_no_augmentation/result.json,d_r18_no_augmentation/best.pdparams,d_r18_no_augmentation/config.json,1
+d_r18_unweighted_ce,resnet18,resnet18_baseline,imbalance_strategy,random/no pretrained weights,20261122,completed,d_r18_unweighted_ce/result.json,d_r18_unweighted_ce/best.pdparams,d_r18_unweighted_ce/config.json,1
+vgg_t01_lr_010,vgg11_bn,vgg_baseline,optimizer.lr,random/no pretrained weights,20261127,completed,vgg_t01_lr_010/result.json,vgg_t01_lr_010/best.pdparams,vgg_t01_lr_010/config.json,1
+vgg_t02_lr_001,vgg11_bn,vgg_baseline,optimizer.lr,random/no pretrained weights,20261127,completed,vgg_t02_lr_001/result.json,vgg_t02_lr_001/best.pdparams,vgg_t02_lr_001/config.json,1
+vgg_t03_adamw,vgg11_bn,vgg_baseline,optimizer.lr+optimizer.name,random/no pretrained weights,20261127,completed,vgg_t03_adamw/result.json,vgg_t03_adamw/best.pdparams,vgg_t03_adamw/config.json,1
+vgg_t04_label_smoothing,vgg11_bn,vgg_baseline,label_smoothing,random/no pretrained weights,20261127,completed,vgg_t04_label_smoothing/result.json,vgg_t04_label_smoothing/best.pdparams,vgg_t04_label_smoothing/config.json,1
+vgg_t05_unweighted_ce,vgg11_bn,vgg_baseline,imbalance_strategy,random/no pretrained weights,20261127,completed,vgg_t05_unweighted_ce/result.json,vgg_t05_unweighted_ce/best.pdparams,vgg_t05_unweighted_ce/config.json,1
+vgg_t06_no_augmentation,vgg11_bn,vgg_baseline,augmentation,random/no pretrained weights,20261127,planned/untrained,,,configs/paddle_planned/vgg_t06_no_augmentation.json,0
