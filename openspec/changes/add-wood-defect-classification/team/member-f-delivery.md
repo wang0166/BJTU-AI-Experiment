@@ -1,5 +1,7 @@
 # 成员 F（刘毅） 个人任务书：项目协调、文档与提交负责人
 
+> 本页为任务书原始交付标准；实际执行状态以 `openspec/changes/add-wood-defect-classification/tasks.md` 和 `docs/submission_checklist.md` 为准（2026-12-15 更新）。
+
 ## 基本信息
 
 | 项目 | 内容 |

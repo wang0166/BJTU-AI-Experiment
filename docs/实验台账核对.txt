@@ -1,6 +1,8 @@
 成员 D 实验验收与正式测试核对
 更新日期 2026-12-05
 
+2026-12-15 注：本文件记录迁移前 PyTorch 验收；正式 PaddlePaddle 审计见 docs/experiment_audit.md，教师版课程报告见 docs/report/专题研究报告_木材表面缺陷八分类.docx，内部完整技术报告见 docs/report/report.md。
+
 台账状态
 本目录的 experiment_registry.csv 收录 21 条记录，其中 B 的 5 组 VGG11-BN 调参、C 的 8 组 ResNet18 调参、D 的 2 组 ResNet18 训练策略对照，共 15 组独立调参。另列 3 条基线及 C 的 3 次种子复验。VGG 的三种子复验见最终交接包和课程报告，种子复验均不计入 15 组。
 

@@ -4,7 +4,9 @@
 
 ## 1. 版本状态
 
-**dataset-v1 已于 2026-11-26 冻结**（任务 3.5）。成员 E/D 于 2026-11-25 完成人工抽检：160/160 张裁剪与原始标注一致、无系统性误裁；20 张待复核样本已逐条处置并记录在 `spot_check_decisions.csv`（全部保留：6 张直接可用、7 张极小框记录供训练侧参考、7 张标记待人工复核），无样本被静默删除。冻结内容与抽检所用版本一致（manifest SHA-256 `7903e90f…e2682`），全量文件校验和见 `checksums.sha256`。冻结后本版本不再修改；如后续需要变更，将生成新版本并重新走抽检与冻结流程。
+**dataset-v1 已于 2026-11-26 冻结**（任务 3.5）。成员 E/D 对 160 张裁剪完成人工抽检（每类 20 张，覆盖 69 个来源组），未发现成批的错误裁剪或类别错配；20 张待复核样本已逐条处置并记录在 `spot_check_decisions.csv`（全部保留：6 张直接可用、7 张极小框记录供训练侧参考、7 张标记待人工复核），无样本被静默删除。冻结内容与抽检所用版本一致（manifest SHA-256 `7903e90f…e2682`），全量文件校验和见 `checksums.sha256`。冻结后本版本不再修改；如后续需要变更，将生成新版本并重新走抽检与冻结流程。
+
+> 2026-12-15 按最终抽检索引（69 个来源组）与 E 的验收记录校正抽检表述；类别计数按冻结版 `class_statistics.csv` 校正。
 
 ## 2. 交接包内容
 
@@ -41,7 +43,7 @@ processed/dataset-v1/
 | 泄漏检查 | 通过：任意来源组只出现在一个划分 |
 | 输入规格 | 全部 224×224 RGB JPEG（quality 95） |
 
-类别分布（有效框全量）：Crack 513 / Dead knot 2913 / Knot missing 118 / Knot with crack 542 / Live Knot 4049 / Marrow 206 / Quartzity 171 / Resin 650。少数类为 Knot missing、Quartzity、Marrow，不平衡处理只能作用于训练侧（约束见 `wood-defect-dataset` 规格）。
+类别分布（有效框全量）：Crack 513 / Dead knot 2913 / Knot missing 118 / Knot with crack 524 / Live Knot 4047 / Marrow 206 / Quartzity 165 / Resin 648（合计 9134）。少数类为 Knot missing、Quartzity、Marrow，不平衡处理只能作用于训练侧（约束见 `wood-defect-dataset` 规格）。
 
 原始 Roboflow 划分已证实存在严重泄漏（81 组中 80 组跨 train+valid，77 组横跨三集合），仅保留作泄漏对比基线（任务 7.6），**不得用于最终准确率**。
 
@@ -96,7 +98,7 @@ PYTHONPATH=src python -m wood_defect.data stats --raw-dir dataset --out-dir proc
 
 ## 7. 冻结记录
 
-- 2026-11-25：成员 E/D 完成人工抽检（每类 20 张，共 160 张，覆盖 60 个来源组），160/160 与原始标注一致，未发现系统性误裁或类别转换错误。
+- 2026-11-25：成员 E/D 完成人工抽检（每类 20 张，共 160 张，覆盖 69 个来源组），未发现成批的错误裁剪、类别错配或系统性误判；问题样本及后续处置见 `docs/member_e_acceptance.md` 与 `spot_check_decisions.csv`。
 - 2026-11-26：成员 A 处置 20 张待复核样本（见 `spot_check_decisions.csv`）：极小框（短边 ≤4 px）7 张记录保留，训练侧可按 manifest 框像素尺寸自行过滤；邻近缺陷混入类保留；语义难辨 7 张标记待人工复核，需原始标注方确认。全量极小框清单见 `flagged_small_boxes.csv`（train+valid 共 251 张，与抽检扫描逐类一致）。
 - 2026-11-26：执行 `freeze`，生成 `checksums.sha256`（覆盖 9151 个文件）与 `freeze_info.json`；冻结后 `check` 再次通过。
 - 冻结版本即当前仓库 `processed/dataset-v1/` 目录，正式基线训练（任务 5.1 / 5.2）以本版本为准。
