@@ -52,9 +52,11 @@ PYTHONPATH=src python -m wood_defect.data freeze --out-dir processed/dataset-v1
 
 ## 类别分布（有效框，全量）
 
-Crack 513 / Dead knot 2913 / Knot missing 118 / Knot with crack 542 / Live Knot 4049 / Marrow 206 / Quartzity 171 / Resin 650。
+Crack 513 / Dead knot 2913 / Knot missing 118 / Knot with crack 524 / Live Knot 4047 / Marrow 206 / Quartzity 165 / Resin 648（合计 9134）。
 
-少数类：Knot missing（118）、Marrow（206）、Quartzity（171），详见 `minority_class_report.json`；不平衡处理只能作用于训练侧。
+少数类：Knot missing（118）、Marrow（206）、Quartzity（165），详见 `minority_class_report.json`；不平衡处理只能作用于训练侧。
+
+> 2026-12-15 按冻结版 `class_statistics.csv` 校正；早期草稿的类别合计 9162 作废。
 
 ## 输出文件
 

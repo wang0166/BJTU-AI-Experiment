@@ -1,4 +1,4 @@
-﻿# 木材表面缺陷分类（PaddlePaddle）
+# 木材表面缺陷分类（PaddlePaddle）
 
 本项目用 VGG11-BN（GAP 分类头）和 ResNet18 独立完成木材表面缺陷八分类。正式训练采用 PaddlePaddle，从随机初始化开始。
 
@@ -6,7 +6,7 @@
 
 复用冻结的 `processed/dataset-v1/`，共 9,134 张 224×224 RGB 裁剪图。训练、验证和测试分别为 6,319 / 1,445 / 1,370 张，来自互斥的 57 / 12 / 12 个来源组。数据、manifest、类别映射和来源组划分保持原样。数据集需单独取得并放在上述路径；数据出处及许可证见 [引用清单](docs/references.md)。
 
-Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` 权重、`history.csv`、验证指标、实验台账、配置与校验和。正式数据以该目录为准。此前的 `runs/`、`experiments/`、`analysis/` 和 [PyTorch 报告](docs/report/report.md) 是迁移前探索记录。
+Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` 权重、`history.csv`、验证指标、实验台账、配置与校验和。正式数据以该目录为准。此前的 `runs/`、`experiments/`、`analysis/` 和 [PyTorch 报告存档](docs/legacy/pytorch_report_v0.9.md) 是迁移前探索记录。
 
 已完成两套基线、15 组受控调参、每种模型 3 次种子复验，以及冻结后的单次测试。两种模型各评估同一批 1,370 张测试图。
 
@@ -15,7 +15,7 @@ Paddle 的正式记录写入 `experiments_paddle/`，包括原生 `.pdparams` �
 | ResNet18 | 非加权交叉熵 | 82.48% | 0.7074 |
 | VGG11-BN | AdamW 0.001 | 82.12% | 0.7506 |
 
-- [PaddlePaddle 报告](docs/report/paddle_report.md)
+- [教师版课程报告（Word，旧模板）](docs/report/专题研究报告_木材表面缺陷八分类.docx)、[可编辑 Markdown](docs/report/专题研究报告_木材表面缺陷八分类.md)、[内部完整技术报告](docs/report/report.md)与[PaddlePaddle 技术摘要](docs/report/paddle_report.md)
 - [调参台账](experiments_paddle/experiment_registry.csv)和[种子复验](experiments_paddle/seed_repeats)
 - [18 组实验矩阵](experiments_paddle/experiment_matrix.csv)和[成员 D 审计与验收记录](docs/experiment_audit.md)
 - [冻结记录](experiments_paddle/final_freeze.json)、[测试原始结果](experiments_paddle/final_test)及[正式图表](experiments_paddle/figures)
@@ -100,7 +100,15 @@ $env:PYTHONPATH = "src"
 & $py scripts/build_paddle_figures.py --output artifacts/paddle_figures_reproduced
 ```
 
-若当前机器不能运行 GPU Grad-CAM，可复用已发布的两张热图并校验对应测试样本与预测：`& $py scripts/build_paddle_figures.py --output artifacts/paddle_figures_reproduced --reuse-heatmaps experiments_paddle/figures`。成员 E 的抽检图集可用 `python scripts/member_e_spotcheck.py` 重建，`python scripts/audit_member_e.py` 检查图号、引用、类别、测试数值与样本追溯。
+若当前机器不能运行 GPU Grad-CAM，可复用已发布的两张热图并校验对应测试样本与预测：`& $py scripts/build_paddle_figures.py --output artifacts/paddle_figures_reproduced --reuse-heatmaps experiments_paddle/figures`。成员 E 的抽检图集可用 `python scripts/member_e_spotcheck.py` 重建，`python scripts/audit_member_e.py` 检查图号、引用、类别、测试数值与样本追溯；`python scripts/audit_report.py` 检查最终课程报告与冻结结果的一致性。
+
+补充统计（只读取已发布的逐张预测，不重新执行测试）：
+
+```powershell
+& $py scripts/analyze_report_uncertainty.py --iterations 20000 --seed 20261215
+```
+
+输出写入 `experiments_paddle/analysis_tables/report_uncertainty.json`，用于报告 8.5 节的 bootstrap 区间与配对 McNemar 检验。
 
 重新训练时给矩阵、复验、冻结和测试命令指定同一个空白结果目录，例如 `--output experiments_paddle_reproduced`。报告引用的是已发布的冻结版本。中断续训所用的 `resume.pdstate` 是运行机器的训练状态文件。
 
