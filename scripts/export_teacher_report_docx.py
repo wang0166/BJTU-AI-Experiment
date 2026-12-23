@@ -291,6 +291,21 @@ def create_styles(doc: Document) -> dict[str, str]:
     caption.paragraph_format.space_after = Pt(3)
     caption.paragraph_format.keep_with_next = True
 
+    figure_caption = doc.styles.add_style("图题", WD_STYLE_TYPE.PARAGRAPH)
+    figure_caption.base_style = normal
+    set_style_font(figure_caption, size=10.5, bold=True)
+    figure_caption.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    figure_caption.paragraph_format.space_before = Pt(0)
+    figure_caption.paragraph_format.space_after = Pt(6)
+
+    figure = doc.styles.add_style("报告图片", WD_STYLE_TYPE.PARAGRAPH)
+    figure.base_style = normal
+    figure.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    figure.paragraph_format.space_before = Pt(6)
+    figure.paragraph_format.space_after = Pt(0)
+    figure.paragraph_format.keep_with_next = True
+    figure.paragraph_format.line_spacing = 1.0
+
     item = doc.styles.add_style("条目", WD_STYLE_TYPE.PARAGRAPH)
     item.base_style = normal
     item.paragraph_format.left_indent = Cm(0.75)
@@ -299,7 +314,8 @@ def create_styles(doc: Document) -> dict[str, str]:
     item.paragraph_format.space_after = Pt(2)
 
     return {"body": "报告正文", "first": "一级标题", "second": "二级标题",
-            "third": "三级标题", "caption": "表题", "item": "条目"}
+            "third": "三级标题", "caption": "表题", "figcaption": "图题",
+            "figure": "报告图片", "item": "条目"}
 
 
 def main() -> None:
@@ -337,6 +353,16 @@ def main() -> None:
         if stripped == "---":
             index += 1
             continue
+        image_match = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", stripped)
+        if image_match:
+            image_path = (SOURCE.parent / image_match.group(2)).resolve()
+            if not image_path.is_file():
+                raise FileNotFoundError(f"Report image is missing: {image_path}")
+            paragraph = doc.add_paragraph(style=styles["figure"])
+            run = paragraph.add_run()
+            run.add_picture(str(image_path), width=Cm(14.2))
+            index += 1
+            continue
         if stripped.startswith("|"):
             table_lines: list[str] = []
             while index < len(body) and body[index].strip().startswith("|"):
@@ -360,6 +386,11 @@ def main() -> None:
             continue
         if stripped.startswith("**表 "):
             paragraph = doc.add_paragraph(style=styles["caption"])
+            add_inline(paragraph, stripped, size=10.5)
+            index += 1
+            continue
+        if stripped.startswith("**图 "):
+            paragraph = doc.add_paragraph(style=styles["figcaption"])
             add_inline(paragraph, stripped, size=10.5)
             index += 1
             continue

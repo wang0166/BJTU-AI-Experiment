@@ -1,6 +1,6 @@
 # 内部冻结记录
 
-> **2026-12-16 更新。** 教师已确认传统 CNN 项目使用旧模板《人工智能基础》专题研究报告模板。教师版 Word 报告已于 2026-12-16 生成，并已填入用户提供的 GitHub 项目地址；封面成员学号与组长暂未填写。PaddlePaddle 正式实验、权重和单次测试已于 2026-12-09 冻结；此前 2026-11-30 的 PyTorch 冻结仅作历史记录。2026-12-15 的内部完整技术报告 v1.0 保留为技术证据，不再作为课程提交件；教师版报告见第 4 节校验和。AIStudio 平台项目、教师提交所需的组号/课堂号、成员确认与最终提交记录仍待完成。
+> **2026-12-16 更新。** 教师已确认传统 CNN 项目使用旧模板《人工智能基础》专题研究报告模板。教师版 Word 报告已于 2026-12-16 生成，并已填入用户提供的 GitHub 项目地址；封面成员学号与组长暂未填写。PaddlePaddle 正式实验、权重和单次测试已于 2026-12-09 冻结；此前 2026-11-30 的 PyTorch 冻结仅作历史记录。2026-12-15 的内部完整技术报告 v1.0 保留为技术证据，不再作为课程提交件；教师版报告见第 4 节校验和。**2026-12-23 教师版报告补入图 1—4（验证曲线、测试对比、混淆矩阵、效率对比），复核数值，修正误差率舍入，并使损失函数权重写法与实现一致；同日生成 Pre 答辩用对比工作簿，并补入“项目思路”与 ResNet18 卷积层汇总；README 增加本地演示前端入口，随后同步更新校验和。** AIStudio 平台项目、教师提交所需的组号/课堂号、成员确认与最终提交记录仍待完成。
 
 **任务号**：9.1　**负责人**：F（刘毅）　**原计划冻结日**：2026-12-07　**文档复核日期**：2026-12-16
 **规则**：冻结后任何数字、图片或文本变更，都须由 F 重新发起验收；冻结产物保存校验和，避免合并时版本混淆。
@@ -48,23 +48,24 @@ Get-FileHash docs\report\report.md, docs\report\report.pdf, docs\report\report.d
 Get-FileHash <最终归档包>.zip -Algorithm SHA256
 ```
 
-## 4. 文档校验和（2026-12-16）
+## 4. 文档校验和（2026-12-23）
 
-> 本表为 2026-12-16 更新后的当前校验和；2026-12-15 的旧清单已被本表取代。教师规则、AIStudio 地址、成员签字或报告封面信息发生变化后，按第 5 节重新验收并更新本表。
+> 本表为 2026-12-23 更新后的当前校验和；2026-12-16 的旧清单已被本表取代。教师规则、AIStudio 地址、成员签字或报告封面信息发生变化后，按第 5 节重新验收并更新本表。
 
 | 文件 | SHA-256 | 说明 |
 |---|---|---|
-| `docs/report/专题研究报告_木材表面缺陷八分类.docx` | `dbb1dcf0f17c89d1ac039a33c625d9dc863321978a3b8b777b34e6fc4e415219` | 教师版专题研究报告（旧模板 Word；封面学号/组长暂空） |
-| `docs/report/专题研究报告_木材表面缺陷八分类.md` | `dfd3dbfdf8f0dcac9daafc9f08f56b13ca592d2fa1a498f64c83fd7f37bc4c2b` | 教师版专题研究报告源文件 |
+| `docs/report/专题研究报告_木材表面缺陷八分类.docx` | `18d942a5658e82fb1df05d404d4f247740266ba5f1e5c19d7fc62f6fe0ee9645` | 教师版专题研究报告（旧模板 Word；含图 1—4、项目思路与卷积层汇总；封面学号/组长暂空） |
+| `docs/report/专题研究报告_木材表面缺陷八分类.md` | `edd8d78a74b53918b3bcc47c3523e828ea641081ea62a551a3c8ee7a6fb2d00c` | 教师版专题研究报告源文件（含图 1—4、项目思路与卷积层汇总） |
+| `docs/VGG11-BN与ResNet18_实验对比.xlsx` | `dcc0eec2b4d62df9dce07c5566b54da6556a19f6b51c2421ffcbce56fe2a4fe8` | Pre 答辩用对比工作簿（4 个工作表；由 `scripts/export_comparison_excel.py` 生成） |
 | `docs/report/report.md` | `190f5c3939572d7c627b2251f294707416a0960e31929d126622c86a2423484a` | 内部完整技术报告 v1.0（已标注教师版入口） |
 | `docs/report/report.pdf` | `65c50891fca681c30965fb51cbe6a963b4638f8dc9ce921b897b3a3d44f012d6` | 内部完整技术报告 PDF（34 页） |
 | `docs/report/report.docx` | `20e9c79560704b11c909f172414532fc73289df3cc81a72bacfb10d5f4ad5ab0` | 内部完整技术报告 DOCX |
-| `README.md` | `3639eaf92972217cefbad89150429ad1760df113c565b6f6196b1c60979ced45` | 复现入口与教师版报告链接 |
+| `README.md` | `2cd8fc20c709719e23aa9e112376c32ab33f9fc3ef9dd3c082a35c3f9182cc2e` | 复现入口、教师版报告链接与本地演示前端入口 |
 | `docs/references.md` | `3e34f2245a22ef8170f4a7f2bb08ae9ed07fc432a6ed8b3d67d25043f88c13ee` | 数据、软件与方法引用；已补项目地址 |
-| `docs/teacher_requirements.md` | `731e1b80333ab932a90437afcdfc047abcd38fe76e035dcf8a4ba4a3a454a441` | 教师规则、旧模板判定与待确认信息 |
+| `docs/teacher_requirements.md` | `ddd47c502e3fbaa1e786d90eb5b67c16c508afba6c78b7a9efd3aea291c69fd8` | 教师规则、旧模板判定与待确认信息 |
 | `docs/aistudio.md` | `ce041c8c824c5860d1ee924965ac615955a3ab0dc3ee512ffb5777f083cd524c` | AIStudio 发布包与检查记录 |
 | `docs/team_confirmation.md` | `b5090a84af7f4dbac8210eae9923202601421bf638324acc2e00443da77bc556` | 六人名单、主责/备份、复核人与确认栏 |
-| `docs/submission_checklist.md` | `750a290e20b56406dff733140eb77d5b17661a6893bdc26225d7f8c96dc7d33d` | 最终提交清单（当前 7 项通过/5 项待补/1 项未通过） |
+| `docs/submission_checklist.md` | `0bbb3059f39055f3b28630f092443aeba756c3c18390fe32e61f2e679235a1fc` | 最终提交清单（当前 7 项通过/5 项待补/1 项未通过） |
 | `docs/submission_email.md` | `64136f84208f6538dd14f344aa00fad9ed69a521d8ea6c6f1436b4936dc04950` | 提交邮件草稿（旧模板 Word 报告） |
 | `docs/report/paddle_report.md` | `daa08e87bb6712fac26021be1d831ea4400aeaf888a0726be9dfa4eda046a1bf` | Paddle 技术摘要 |
 | `docs/report/member_e_analysis.md` | `3ccb8f78b768f72546c2d7eb17d0bc261a4857d9b03d03831e6e0c9abddfbb8f` | E 的 14 图分析与数值证据 |
