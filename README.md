@@ -35,6 +35,16 @@ git lfs pull --include="experiments_paddle/d_r18_unweighted_ce/best.pdparams,exp
 
 最后一条命令只下载两种最终模型的最佳权重；需要全部权重时再运行 `git lfs pull`。下载中断后可重新运行该命令获取缺失文件。仓库中的 `processed/dataset-v1/` 数据集需另行取得。
 
+## 本地演示前端
+
+仓库额外提供一个可选的浏览器演示页，用最终冻结权重在本机演示 VGG11-BN 与 ResNet18 的八分类。它读取 `experiments_paddle/final_freeze.json` 指定的两个 `.pdparams` 权重，用 PyTorch 重放相同网络结构，不修改实验记录：
+
+```powershell
+py -m demo.app
+```
+
+启动后访问 <http://127.0.0.1:7860>。依赖、验证与限制见 [demo/README.md](demo/README.md)。
+
 ## Windows CUDA 环境
 
 项目使用 Python 3.11、PaddlePaddle GPU 3.3.0 和 CUDA 11.8 软件源。创建专用环境后，在仓库根目录运行：

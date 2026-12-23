@@ -1,0 +1,9 @@
+# Local demo frontend. Only needed when these packages are not already installed.
+# The demo reads the final PaddlePaddle .pdparams weights with PyTorch; it does
+# not require PaddlePaddle.
+torch>=2.0
+numpy>=1.26
+Pillow>=10
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
