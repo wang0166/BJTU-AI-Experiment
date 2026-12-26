@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>木材表面缺陷分类 · 模型演示</title>
+  <meta name="description" content="使用最终冻结的 VGG11-BN 与 ResNet18 权重，在本地演示木材表面缺陷八分类。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1e1a'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='34' text-anchor='middle' fill='%23ffffff'%3E%E6%9C%A8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">木</span>
+        <span class="brand-title">木材表面缺陷分类</span>
+        <span class="brand-sub">模型演示</span>
+      </div>
+      <nav class="top-meta" aria-label="项目信息">
+        <span>dataset-v1</span>
+        <span>测试集 1,370 张</span>
+        <span>本地 CPU</span>
+        <a class="top-link" href="/api/docs" target="_blank" rel="noreferrer">接口文档 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div id="initError" class="banner error" role="alert" hidden></div>
+
+    <section class="workbench" aria-label="木材表面缺陷分类演示">
+      <section class="pane input-pane" aria-labelledby="inputTitle">
+        <div class="pane-head">
+          <h2 id="inputTitle">输入图片</h2>
+          <span id="inputPaneMeta" class="meta">待输入</span>
+        </div>
+
+        <div id="viewer" class="viewer" role="button" tabindex="0" aria-label="点击上传图片，或将图片拖拽到此区域">
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+          <div id="viewerPlaceholder" class="viewer-placeholder">
+            <strong>上传木材表面图片</strong>
+            <span>点击、拖拽，或按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴</span>
+            <span class="placeholder-rule">JPG / PNG / WebP · 最大 10 MB</span>
+          </div>
+          <img id="previewImage" alt="当前输入图片" hidden>
+          <span class="drop-hint" aria-hidden="true">松开以上传</span>
+        </div>
+        <div class="image-meta">
+          <span id="imageMetaLeft" class="meta-path"></span>
+          <span id="imageMetaRight" class="mono"></span>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="图片操作">
+          <button id="uploadButton" class="btn primary" type="button">上传图片</button>
+          <button id="pasteButton" class="btn" type="button">粘贴 <kbd>Ctrl V</kbd></button>
+          <span class="toolbar-spacer"></span>
+          <button id="clearButton" class="text-button" type="button" disabled>清除</button>
+        </div>
+
+        <div id="sampleSection" class="sample-section" hidden>
+          <div class="section-line">
+            <h3>示例图片</h3>
+            <span id="sampleSourceLabel">8 类各一张</span>
+          </div>
+          <div id="sampleGrid" class="filmstrip"></div>
+          <p id="sampleNote" class="caption"></p>
+        </div>
+      </section>
+
+      <section class="pane result-pane" aria-labelledby="resultTitle">
+        <div class="pane-head">
+          <h2 id="resultTitle">预测结果</h2>
+          <span id="resultMeta" class="meta">2 个模型 · 本地 CPU</span>
+        </div>
+        <div id="resultArea" class="result-area" aria-live="polite" aria-busy="false">
+          <div class="empty-result">
+            <strong>未选择图片</strong>
+            <p>上传图片或选择左侧示例。两个模型会各自输出 Top-1 类别、置信度和八类概率。</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="page-foot">
+      <div id="footerMetrics" class="footer-metrics">正在读取最终测试记录…</div>
+      <div class="footer-source">
+        <span>权重 <code>final_freeze.json</code></span>
+        <span>PyTorch 镜像推理</span>
+        <span>仅供课程演示</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
