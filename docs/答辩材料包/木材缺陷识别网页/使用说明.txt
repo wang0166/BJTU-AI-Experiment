@@ -1,0 +1,24 @@
+﻿木材表面缺陷识别网页
+
+在 Windows 上运行
+1. 安装 64 位 Python 3.13。将整个文件夹复制到本地，双击 Start.cmd。
+2. 在原项目内可复用已装好依赖的环境。单独复制时首次启动会联网安装缺少的依赖，随后浏览器会打开 http://127.0.0.1:8000/
+3. 保持命令窗口打开。在网页中选择图片和模型，点击「识别」，查看类别、置信度和前三名。
+4. 关闭服务时，在命令窗口按 Ctrl+C。再次使用时双击 Start.cmd 即可。
+
+模型和样图已放在文件夹里。识别在本机 CPU 上运行，安装好依赖后可以离线使用。
+网页默认选择 DINOv2（与改造后的 ResNet18 融合），也可切换到 ResNet18 或 VGG11-BN。若融合模型加载失败，网页默认使用 ResNet18。
+单处缺陷局部图可直接识别。上传整板照片后，点击「框选缺陷」，拖框圈住一处缺陷，松开预览再点击「识别」。网页会留出约 20% 的周边木纹，可重新框选或恢复整图。
+支持 JPG、PNG、WebP 和 BMP，文件不超过 15 MB。可先试「样图」中的 01_Dead knot.jpg。
+前两名置信度差距较小时，网页会提示复核。此时建议检查缺陷边缘是否清晰，必要时重选区域。该提示不改变模型预测。
+
+如果浏览器没有自动打开，请手动访问 http://127.0.0.1:8000/
+如果端口已被占用，在本目录打开 PowerShell，执行
+$py = if (Test-Path .\.venv\Scripts\python.exe) { ".\.venv\Scripts\python.exe" } else { "..\.venv\Scripts\python.exe" }
+& $py scripts\demo_web.py --port 8001 --open
+
+样图来源
+Kodytek P, Bodzas A, Bilik P. Supporting data for Deep Learning and Machine Vision based approaches for automated wood defect detection and quality control.
+https://doi.org/10.5281/zenodo.4694695
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+项目从八类子集中按标注框裁剪样图，统一缩放为 224×224。

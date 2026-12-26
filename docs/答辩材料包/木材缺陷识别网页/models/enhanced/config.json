@@ -1,0 +1,98 @@
+{
+  "names": [
+    "Crack",
+    "Dead knot",
+    "Knot missing",
+    "Knot with crack",
+    "Live Knot",
+    "Marrow",
+    "Quartzity",
+    "Resin"
+  ],
+  "models": [
+    {
+      "file": "dino168.onnx",
+      "sha256": "e89fdd8f60683fa0705721768bf5b4ba12508688cbabe175cd22a907d10fdc14",
+      "weight": 0.5,
+      "run": {
+        "run": "dino168",
+        "arch": "dino",
+        "size": 168,
+        "batch": 64,
+        "epochs": 12,
+        "lr": 4.5e-05,
+        "head_lr": 0.0015,
+        "balance": 0.1,
+        "tiny_weight": 0.75,
+        "smoothing": 0.01,
+        "seed": 20261224,
+        "device": "cuda",
+        "dataset_sha256": {
+          "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+          "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+          "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+        },
+        "names": [
+          "Crack",
+          "Dead knot",
+          "Knot missing",
+          "Knot with crack",
+          "Live Knot",
+          "Marrow",
+          "Quartzity",
+          "Resin"
+        ],
+        "pretrained_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "torch_version": "2.8.0+cu128"
+      },
+      "checkpoint_sha256": "898ac62d5fa241f8ed9e2e234261d889a762b922e7cd8ae5de54537d867686c4"
+    },
+    {
+      "file": "detail192.onnx",
+      "sha256": "65e9172a70f4a33b686103fe92e2e4a9c9010455967c7773a4f915c73e016afa",
+      "weight": 0.5,
+      "run": {
+        "run": "detail192",
+        "arch": "detail",
+        "optimizer": "sgd",
+        "size": 192,
+        "batch": 96,
+        "epochs": 19,
+        "lr": 0.012,
+        "head_lr": 0.035,
+        "balance": 0.13,
+        "tiny_weight": 0.7,
+        "smoothing": 0.025,
+        "seed": 2718,
+        "device": "cuda",
+        "dataset_sha256": {
+          "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+          "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+          "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+        },
+        "names": [
+          "Crack",
+          "Dead knot",
+          "Knot missing",
+          "Knot with crack",
+          "Live Knot",
+          "Marrow",
+          "Quartzity",
+          "Resin"
+        ],
+        "pretrained_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "torch_version": "2.8.0+cu128"
+      },
+      "checkpoint_sha256": "88590fa992442fbbc13888afbfb2b7ac76a687a0d643ecfa9939c32c0b4af049"
+    }
+  ],
+  "views": 4,
+  "dead_bias": 0.34329917253759334,
+  "temperature": 1.03,
+  "review_margin": 0.5,
+  "dataset_sha256": {
+    "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+    "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+    "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+  }
+}

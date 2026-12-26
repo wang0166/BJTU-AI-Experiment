@@ -1,6 +1,7 @@
 # Raw data stays local
 dataset/
 dataset.zip
+aistudio_release/
 
 # Processed datasets stay local
 processed/**

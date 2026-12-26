@@ -1,0 +1,177 @@
+{
+  "accuracy": 0.8865051903114187,
+  "macro_f1": 0.8223585232187766,
+  "per_class": [
+    {
+      "class_id": 0,
+      "class_name": "Crack",
+      "support": 81,
+      "precision": 0.9518072289156626,
+      "recall": 0.9753086419753086,
+      "f1": 0.9634146341463414
+    },
+    {
+      "class_id": 1,
+      "class_name": "Dead knot",
+      "support": 438,
+      "precision": 0.8752834467120182,
+      "recall": 0.8812785388127854,
+      "f1": 0.8782707622298066
+    },
+    {
+      "class_id": 2,
+      "class_name": "Knot missing",
+      "support": 20,
+      "precision": 0.72,
+      "recall": 0.9,
+      "f1": 0.8
+    },
+    {
+      "class_id": 3,
+      "class_name": "Knot with crack",
+      "support": 76,
+      "precision": 0.6593406593406593,
+      "recall": 0.7894736842105263,
+      "f1": 0.718562874251497
+    },
+    {
+      "class_id": 4,
+      "class_name": "Live Knot",
+      "support": 650,
+      "precision": 0.919431279620853,
+      "recall": 0.8953846153846153,
+      "f1": 0.9072486360093531
+    },
+    {
+      "class_id": 5,
+      "class_name": "Marrow",
+      "support": 46,
+      "precision": 0.8076923076923077,
+      "recall": 0.9130434782608695,
+      "f1": 0.8571428571428571
+    },
+    {
+      "class_id": 6,
+      "class_name": "Quartzity",
+      "support": 23,
+      "precision": 0.6428571428571429,
+      "recall": 0.391304347826087,
+      "f1": 0.4864864864864865
+    },
+    {
+      "class_id": 7,
+      "class_name": "Resin",
+      "support": 111,
+      "precision": 0.9905660377358491,
+      "recall": 0.9459459459459459,
+      "f1": 0.967741935483871
+    }
+  ],
+  "confusion_matrix": [
+    [
+      79,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      386,
+      7,
+      9,
+      35,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      18,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      4,
+      0,
+      60,
+      11,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      43,
+      0,
+      22,
+      582,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      42,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      2,
+      10,
+      9,
+      0
+    ],
+    [
+      1,
+      4,
+      0,
+      0,
+      1,
+      0,
+      0,
+      105
+    ]
+  ],
+  "split": "valid",
+  "samples": 1445,
+  "correct": 1281,
+  "review_margin": 0.5,
+  "review": 230,
+  "kept_correct": 1133,
+  "directed_errors": {
+    "死节 → 活节": 35,
+    "活节 → 死节": 43,
+    "树脂 → 活节": 1,
+    "活节 → 树脂": 0,
+    "树脂 → 死节": 4,
+    "死节 → 树脂": 1,
+    "带裂纹的节 → 活节": 11,
+    "活节 → 带裂纹的节": 22
+  },
+  "dataset_sha256": {
+    "manifest.csv": "7903e90f98b3ac4afd7a4d802f0d80b5363d7d4477f561016d799efb294e2682",
+    "group_split.csv": "4d4bdc15eb3d44add900b440e7756568c5a6688e73d91f6cf600e9498341f559",
+    "class_mapping.json": "6ef7b4f6c5c3492059734369955bef8cf7cc76f5b5fb19bdf465b8283d12e225"
+  },
+  "config_sha256": "7b0c485498a30cb5a72155e1e0b90d80ba0d8a907f1ddce351e1598092b5377c",
+  "device": "cpu",
+  "framework": "onnxruntime",
+  "seconds": 161.0393893999999
+}

@@ -1,0 +1,943 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>木材缺陷识别 · 错分图集</title>
+<style>
+body{margin:32px auto;padding:0 4%;max-width:1200px;background:#f7f6f0;color:#263a33;font:16px/1.5 "Microsoft YaHei",sans-serif}
+h1{font-size:30px}h2{font-size:18px;margin:8px 0}p{margin:4px 0}small{color:#56665e}
+select{font:inherit;padding:8px;margin:14px 0;background:white;border:1px solid #79887c;border-radius:5px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:18px}
+article{background:white;padding:14px;border-radius:9px;max-width:300px}img{display:block;width:100%;aspect-ratio:1}
+</style><h1>增强版测试集错分图集</h1>
+<p>箭头左侧是原始标注，右侧是增强版的第一名。按预测置信度从高到低排列，点击图片可查看原图。</p>
+<label>筛选方向 <select id="filter"><option value="">全部错分（185）</option><option value="4-1">活节 → 死节（66）</option><option value="1-4">死节 → 活节（33）</option><option value="4-3">活节 → 带裂纹的节（17）</option><option value="3-4">带裂纹的节 → 活节（16）</option><option value="1-3">死节 → 带裂纹的节（8）</option><option value="1-7">死节 → 树脂（7）</option><option value="3-1">带裂纹的节 → 死节（7）</option><option value="1-2">死节 → 缺节（6）</option><option value="2-1">缺节 → 死节（5）</option><option value="7-1">树脂 → 死节（4）</option><option value="6-5">Quartzity → 髓心（4）</option><option value="5-1">髓心 → 死节（2）</option><option value="4-0">活节 → 裂纹（2）</option><option value="7-0">树脂 → 裂纹（2）</option><option value="5-6">髓心 → Quartzity（1）</option><option value="6-7">Quartzity → 树脂（1）</option><option value="6-4">Quartzity → 活节（1）</option><option value="4-7">活节 → 树脂（1）</option><option value="0-1">裂纹 → 死节（1）</option><option value="0-4">裂纹 → 活节（1）</option>
+</select></label><main><article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600073_0011_c1.jpg"><img src="../../processed/dataset-v1/test/105600073_0011_c1.jpg" loading="lazy" alt="test/105600073_0011_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 99.0% · 未提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600073_0011_c1.jpg</small></article>
+<article data-pair="1-2">
+<a href="../../processed/dataset-v1/test/111400033_0003_c1.jpg"><img src="../../processed/dataset-v1/test/111400033_0003_c1.jpg" loading="lazy" alt="test/111400033_0003_c1.jpg"></a>
+<h2>死节 → 缺节</h2>
+<p>增强版 98.5% · 未提示复核</p>
+<p>原 ResNet18 预测为缺节</p><small>test/111400033_0003_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400022_0003_c4.jpg"><img src="../../processed/dataset-v1/test/111400022_0003_c4.jpg" loading="lazy" alt="test/111400022_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 98.2% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400022_0003_c4.jpg</small></article>
+<article data-pair="1-2">
+<a href="../../processed/dataset-v1/test/113100016_0000_c1.jpg"><img src="../../processed/dataset-v1/test/113100016_0000_c1.jpg" loading="lazy" alt="test/113100016_0000_c1.jpg"></a>
+<h2>死节 → 缺节</h2>
+<p>增强版 98.1% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/113100016_0000_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106100031_0004_c4.jpg"><img src="../../processed/dataset-v1/test/106100031_0004_c4.jpg" loading="lazy" alt="test/106100031_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 97.4% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106100031_0004_c4.jpg</small></article>
+<article data-pair="7-1">
+<a href="../../processed/dataset-v1/test/104800002_0000_c7.jpg"><img src="../../processed/dataset-v1/test/104800002_0000_c7.jpg" loading="lazy" alt="test/104800002_0000_c7.jpg"></a>
+<h2>树脂 → 死节</h2>
+<p>增强版 96.9% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/104800002_0000_c7.jpg</small></article>
+<article data-pair="1-2">
+<a href="../../processed/dataset-v1/test/103400058_0001_c1.jpg"><img src="../../processed/dataset-v1/test/103400058_0001_c1.jpg" loading="lazy" alt="test/103400058_0001_c1.jpg"></a>
+<h2>死节 → 缺节</h2>
+<p>增强版 96.7% · 未提示复核</p>
+<p>原 ResNet18 预测为缺节</p><small>test/103400058_0001_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700065_0003_c4.jpg"><img src="../../processed/dataset-v1/test/101700065_0003_c4.jpg" loading="lazy" alt="test/101700065_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 96.5% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/101700065_0003_c4.jpg</small></article>
+<article data-pair="5-1">
+<a href="../../processed/dataset-v1/test/106000046_0000_c5.jpg"><img src="../../processed/dataset-v1/test/106000046_0000_c5.jpg" loading="lazy" alt="test/106000046_0000_c5.jpg"></a>
+<h2>髓心 → 死节</h2>
+<p>增强版 96.3% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106000046_0000_c5.jpg</small></article>
+<article data-pair="7-1">
+<a href="../../processed/dataset-v1/test/104800001_0000_c7.jpg"><img src="../../processed/dataset-v1/test/104800001_0000_c7.jpg" loading="lazy" alt="test/104800001_0000_c7.jpg"></a>
+<h2>树脂 → 死节</h2>
+<p>增强版 96.3% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/104800001_0000_c7.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600042_0001_c4.jpg"><img src="../../processed/dataset-v1/test/105600042_0001_c4.jpg" loading="lazy" alt="test/105600042_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 96.2% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600042_0001_c4.jpg</small></article>
+<article data-pair="6-5">
+<a href="../../processed/dataset-v1/test/103400075_0000_c6.jpg"><img src="../../processed/dataset-v1/test/103400075_0000_c6.jpg" loading="lazy" alt="test/103400075_0000_c6.jpg"></a>
+<h2>Quartzity → 髓心</h2>
+<p>增强版 96.1% · 未提示复核</p>
+<p>原 ResNet18 预测为髓心</p><small>test/103400075_0000_c6.jpg</small></article>
+<article data-pair="1-2">
+<a href="../../processed/dataset-v1/test/111400015_0001_c1.jpg"><img src="../../processed/dataset-v1/test/111400015_0001_c1.jpg" loading="lazy" alt="test/111400015_0001_c1.jpg"></a>
+<h2>死节 → 缺节</h2>
+<p>增强版 95.4% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400015_0001_c1.jpg</small></article>
+<article data-pair="6-5">
+<a href="../../processed/dataset-v1/test/103400037_0000_c6.jpg"><img src="../../processed/dataset-v1/test/103400037_0000_c6.jpg" loading="lazy" alt="test/103400037_0000_c6.jpg"></a>
+<h2>Quartzity → 髓心</h2>
+<p>增强版 95.2% · 未提示复核</p>
+<p>原 ResNet18 预测为髓心</p><small>test/103400037_0000_c6.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/109700040_0001_c4.jpg"><img src="../../processed/dataset-v1/test/109700040_0001_c4.jpg" loading="lazy" alt="test/109700040_0001_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 95.0% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/109700040_0001_c4.jpg</small></article>
+<article data-pair="1-2">
+<a href="../../processed/dataset-v1/test/111400033_0002_c1.jpg"><img src="../../processed/dataset-v1/test/111400033_0002_c1.jpg" loading="lazy" alt="test/111400033_0002_c1.jpg"></a>
+<h2>死节 → 缺节</h2>
+<p>增强版 94.5% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400033_0002_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106900062_0000_c1.jpg"><img src="../../processed/dataset-v1/test/106900062_0000_c1.jpg" loading="lazy" alt="test/106900062_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 94.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900062_0000_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106100071_0001_c1.jpg"><img src="../../processed/dataset-v1/test/106100071_0001_c1.jpg" loading="lazy" alt="test/106100071_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 94.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106100071_0001_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400079_0001_c4.jpg"><img src="../../processed/dataset-v1/test/103400079_0001_c4.jpg" loading="lazy" alt="test/103400079_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 93.9% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/103400079_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106100059_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106100059_0000_c4.jpg" loading="lazy" alt="test/106100059_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 93.7% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106100059_0000_c4.jpg</small></article>
+<article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600080_0007_c1.jpg"><img src="../../processed/dataset-v1/test/105600080_0007_c1.jpg" loading="lazy" alt="test/105600080_0007_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 93.6% · 未提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600080_0007_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900051_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106900051_0001_c4.jpg" loading="lazy" alt="test/106900051_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 93.4% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106900051_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400061_0004_c4.jpg"><img src="../../processed/dataset-v1/test/103400061_0004_c4.jpg" loading="lazy" alt="test/103400061_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 93.3% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/103400061_0004_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400081_0000_c4.jpg"><img src="../../processed/dataset-v1/test/103400081_0000_c4.jpg" loading="lazy" alt="test/103400081_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 92.9% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/103400081_0000_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700072_0001_c4.jpg"><img src="../../processed/dataset-v1/test/101700072_0001_c4.jpg" loading="lazy" alt="test/101700072_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 92.8% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/101700072_0001_c4.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/101700075_0002_c1.jpg"><img src="../../processed/dataset-v1/test/101700075_0002_c1.jpg" loading="lazy" alt="test/101700075_0002_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 91.7% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/101700075_0002_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106900066_0000_c1.jpg"><img src="../../processed/dataset-v1/test/106900066_0000_c1.jpg" loading="lazy" alt="test/106900066_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 91.4% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900066_0000_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900031_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106900031_0001_c4.jpg" loading="lazy" alt="test/106900031_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 91.2% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106900031_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106100031_0003_c4.jpg"><img src="../../processed/dataset-v1/test/106100031_0003_c4.jpg" loading="lazy" alt="test/106100031_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 91.1% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106100031_0003_c4.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/111500043_0002_c4.jpg"><img src="../../processed/dataset-v1/test/111500043_0002_c4.jpg" loading="lazy" alt="test/111500043_0002_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 91.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111500043_0002_c4.jpg</small></article>
+<article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600079_0005_c1.jpg"><img src="../../processed/dataset-v1/test/105600079_0005_c1.jpg" loading="lazy" alt="test/105600079_0005_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 90.8% · 未提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600079_0005_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600023_0009_c1.jpg"><img src="../../processed/dataset-v1/test/105600023_0009_c1.jpg" loading="lazy" alt="test/105600023_0009_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 90.2% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600023_0009_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400022_0004_c4.jpg"><img src="../../processed/dataset-v1/test/111400022_0004_c4.jpg" loading="lazy" alt="test/111400022_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 89.7% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400022_0004_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400078_0001_c4.jpg"><img src="../../processed/dataset-v1/test/111400078_0001_c4.jpg" loading="lazy" alt="test/111400078_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 89.6% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400078_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000051_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106000051_0001_c4.jpg" loading="lazy" alt="test/106000051_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 89.6% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106000051_0001_c4.jpg</small></article>
+<article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600062_0003_c1.jpg"><img src="../../processed/dataset-v1/test/105600062_0003_c1.jpg" loading="lazy" alt="test/105600062_0003_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 89.5% · 未提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600062_0003_c1.jpg</small></article>
+<article data-pair="5-6">
+<a href="../../processed/dataset-v1/test/112600082_0000_c5.jpg"><img src="../../processed/dataset-v1/test/112600082_0000_c5.jpg" loading="lazy" alt="test/112600082_0000_c5.jpg"></a>
+<h2>髓心 → Quartzity</h2>
+<p>增强版 89.3% · 未提示复核</p>
+<p>原 ResNet18 预测为髓心</p><small>test/112600082_0000_c5.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/112600077_0000_c4.jpg"><img src="../../processed/dataset-v1/test/112600077_0000_c4.jpg" loading="lazy" alt="test/112600077_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 88.4% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/112600077_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/111400022_0000_c1.jpg"><img src="../../processed/dataset-v1/test/111400022_0000_c1.jpg" loading="lazy" alt="test/111400022_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 87.9% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400022_0000_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/109700018_0000_c4.jpg"><img src="../../processed/dataset-v1/test/109700018_0000_c4.jpg" loading="lazy" alt="test/109700018_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 87.8% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/109700018_0000_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000040_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106000040_0000_c4.jpg" loading="lazy" alt="test/106000040_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 87.0% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106000040_0000_c4.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/106900040_0001_c3.jpg"><img src="../../processed/dataset-v1/test/106900040_0001_c3.jpg" loading="lazy" alt="test/106900040_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 86.6% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106900040_0001_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/104800024_0003_c4.jpg"><img src="../../processed/dataset-v1/test/104800024_0003_c4.jpg" loading="lazy" alt="test/104800024_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 85.7% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/104800024_0003_c4.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/105600048_0004_c4.jpg"><img src="../../processed/dataset-v1/test/105600048_0004_c4.jpg" loading="lazy" alt="test/105600048_0004_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 85.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600048_0004_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000046_0002_c4.jpg"><img src="../../processed/dataset-v1/test/106000046_0002_c4.jpg" loading="lazy" alt="test/106000046_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 85.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106000046_0002_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900023_0002_c4.jpg"><img src="../../processed/dataset-v1/test/106900023_0002_c4.jpg" loading="lazy" alt="test/106900023_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 85.0% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106900023_0002_c4.jpg</small></article>
+<article data-pair="2-1">
+<a href="../../processed/dataset-v1/test/105600073_0004_c2.jpg"><img src="../../processed/dataset-v1/test/105600073_0004_c2.jpg" loading="lazy" alt="test/105600073_0004_c2.jpg"></a>
+<h2>缺节 → 死节</h2>
+<p>增强版 83.1% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600073_0004_c2.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106000036_0000_c1.jpg"><img src="../../processed/dataset-v1/test/106000036_0000_c1.jpg" loading="lazy" alt="test/106000036_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 82.8% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106000036_0000_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/113100041_0000_c3.jpg"><img src="../../processed/dataset-v1/test/113100041_0000_c3.jpg" loading="lazy" alt="test/113100041_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 82.5% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/113100041_0000_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400080_0001_c4.jpg"><img src="../../processed/dataset-v1/test/111400080_0001_c4.jpg" loading="lazy" alt="test/111400080_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 82.3% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400080_0001_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/101700021_0000_c1.jpg"><img src="../../processed/dataset-v1/test/101700021_0000_c1.jpg" loading="lazy" alt="test/101700021_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 82.3% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700021_0000_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106900035_0000_c1.jpg"><img src="../../processed/dataset-v1/test/106900035_0000_c1.jpg" loading="lazy" alt="test/106900035_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 81.8% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900035_0000_c1.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/104800012_0002_c4.jpg"><img src="../../processed/dataset-v1/test/104800012_0002_c4.jpg" loading="lazy" alt="test/104800012_0002_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 81.8% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/104800012_0002_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/101700031_0000_c1.jpg"><img src="../../processed/dataset-v1/test/101700031_0000_c1.jpg" loading="lazy" alt="test/101700031_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 81.2% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700031_0000_c1.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/104800012_0004_c4.jpg"><img src="../../processed/dataset-v1/test/104800012_0004_c4.jpg" loading="lazy" alt="test/104800012_0004_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 81.2% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/104800012_0004_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106900027_0000_c1.jpg"><img src="../../processed/dataset-v1/test/106900027_0000_c1.jpg" loading="lazy" alt="test/106900027_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 79.4% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/106900027_0000_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106100057_0002_c3.jpg"><img src="../../processed/dataset-v1/test/106100057_0002_c3.jpg" loading="lazy" alt="test/106100057_0002_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 79.4% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/106100057_0002_c3.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/105600049_0000_c3.jpg"><img src="../../processed/dataset-v1/test/105600049_0000_c3.jpg" loading="lazy" alt="test/105600049_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 79.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600049_0000_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000048_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106000048_0000_c4.jpg" loading="lazy" alt="test/106000048_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 78.8% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106000048_0000_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106100022_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106100022_0000_c4.jpg" loading="lazy" alt="test/106100022_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 78.7% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/106100022_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/101700077_0003_c1.jpg"><img src="../../processed/dataset-v1/test/101700077_0003_c1.jpg" loading="lazy" alt="test/101700077_0003_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 78.5% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700077_0003_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/113100029_0000_c3.jpg"><img src="../../processed/dataset-v1/test/113100029_0000_c3.jpg" loading="lazy" alt="test/113100029_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 78.4% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/113100029_0000_c3.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/104800012_0003_c4.jpg"><img src="../../processed/dataset-v1/test/104800012_0003_c4.jpg" loading="lazy" alt="test/104800012_0003_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 78.0% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/104800012_0003_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700062_0002_c4.jpg"><img src="../../processed/dataset-v1/test/101700062_0002_c4.jpg" loading="lazy" alt="test/101700062_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 78.0% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/101700062_0002_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400022_0005_c4.jpg"><img src="../../processed/dataset-v1/test/111400022_0005_c4.jpg" loading="lazy" alt="test/111400022_0005_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 77.7% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400022_0005_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106900062_0001_c1.jpg"><img src="../../processed/dataset-v1/test/106900062_0001_c1.jpg" loading="lazy" alt="test/106900062_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 77.5% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900062_0001_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106900002_0001_c3.jpg"><img src="../../processed/dataset-v1/test/106900002_0001_c3.jpg" loading="lazy" alt="test/106900002_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 77.3% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900002_0001_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600071_0003_c4.jpg"><img src="../../processed/dataset-v1/test/105600071_0003_c4.jpg" loading="lazy" alt="test/105600071_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 76.5% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600071_0003_c4.jpg</small></article>
+<article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600074_0005_c1.jpg"><img src="../../processed/dataset-v1/test/105600074_0005_c1.jpg" loading="lazy" alt="test/105600074_0005_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 76.4% · 未提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600074_0005_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/101700077_0004_c1.jpg"><img src="../../processed/dataset-v1/test/101700077_0004_c1.jpg" loading="lazy" alt="test/101700077_0004_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 75.3% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700077_0004_c1.jpg</small></article>
+<article data-pair="5-1">
+<a href="../../processed/dataset-v1/test/112600058_0000_c5.jpg"><img src="../../processed/dataset-v1/test/112600058_0000_c5.jpg" loading="lazy" alt="test/112600058_0000_c5.jpg"></a>
+<h2>髓心 → 死节</h2>
+<p>增强版 75.3% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/112600058_0000_c5.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/103400061_0000_c4.jpg"><img src="../../processed/dataset-v1/test/103400061_0000_c4.jpg" loading="lazy" alt="test/103400061_0000_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 75.3% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/103400061_0000_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000053_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106000053_0000_c4.jpg" loading="lazy" alt="test/106000053_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 74.4% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106000053_0000_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400081_0000_c4.jpg"><img src="../../processed/dataset-v1/test/111400081_0000_c4.jpg" loading="lazy" alt="test/111400081_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 74.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400081_0000_c4.jpg</small></article>
+<article data-pair="2-1">
+<a href="../../processed/dataset-v1/test/105600015_0000_c2.jpg"><img src="../../processed/dataset-v1/test/105600015_0000_c2.jpg" loading="lazy" alt="test/105600015_0000_c2.jpg"></a>
+<h2>缺节 → 死节</h2>
+<p>增强版 73.9% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600015_0000_c2.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/101700071_0000_c4.jpg"><img src="../../processed/dataset-v1/test/101700071_0000_c4.jpg" loading="lazy" alt="test/101700071_0000_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 73.9% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/101700071_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/103400053_0000_c1.jpg"><img src="../../processed/dataset-v1/test/103400053_0000_c1.jpg" loading="lazy" alt="test/103400053_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 73.9% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/103400053_0000_c1.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/103400061_0001_c4.jpg"><img src="../../processed/dataset-v1/test/103400061_0001_c4.jpg" loading="lazy" alt="test/103400061_0001_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 73.9% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/103400061_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400062_0000_c4.jpg"><img src="../../processed/dataset-v1/test/103400062_0000_c4.jpg" loading="lazy" alt="test/103400062_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 73.7% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/103400062_0000_c4.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/105600044_0001_c3.jpg"><img src="../../processed/dataset-v1/test/105600044_0001_c3.jpg" loading="lazy" alt="test/105600044_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 73.2% · 未提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/105600044_0001_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400080_0002_c4.jpg"><img src="../../processed/dataset-v1/test/103400080_0002_c4.jpg" loading="lazy" alt="test/103400080_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 72.5% · 未提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/103400080_0002_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000031_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106000031_0000_c4.jpg" loading="lazy" alt="test/106000031_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 72.5% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106000031_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/101700046_0000_c1.jpg"><img src="../../processed/dataset-v1/test/101700046_0000_c1.jpg" loading="lazy" alt="test/101700046_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 72.2% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700046_0000_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600077_0004_c4.jpg"><img src="../../processed/dataset-v1/test/105600077_0004_c4.jpg" loading="lazy" alt="test/105600077_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 71.7% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600077_0004_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600025_0001_c1.jpg"><img src="../../processed/dataset-v1/test/105600025_0001_c1.jpg" loading="lazy" alt="test/105600025_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 71.2% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600025_0001_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700072_0003_c4.jpg"><img src="../../processed/dataset-v1/test/101700072_0003_c4.jpg" loading="lazy" alt="test/101700072_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 70.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700072_0003_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900031_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106900031_0000_c4.jpg" loading="lazy" alt="test/106900031_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 70.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900031_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600069_0002_c1.jpg"><img src="../../processed/dataset-v1/test/105600069_0002_c1.jpg" loading="lazy" alt="test/105600069_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 70.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600069_0002_c1.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/106100009_0001_c3.jpg"><img src="../../processed/dataset-v1/test/106100009_0001_c3.jpg" loading="lazy" alt="test/106100009_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 69.8% · 未提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106100009_0001_c3.jpg</small></article>
+<article data-pair="2-1">
+<a href="../../processed/dataset-v1/test/105600073_0003_c2.jpg"><img src="../../processed/dataset-v1/test/105600073_0003_c2.jpg" loading="lazy" alt="test/105600073_0003_c2.jpg"></a>
+<h2>缺节 → 死节</h2>
+<p>增强版 69.5% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/105600073_0003_c2.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400066_0003_c4.jpg"><img src="../../processed/dataset-v1/test/111400066_0003_c4.jpg" loading="lazy" alt="test/111400066_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 69.3% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400066_0003_c4.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/111400034_0001_c1.jpg"><img src="../../processed/dataset-v1/test/111400034_0001_c1.jpg" loading="lazy" alt="test/111400034_0001_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 68.5% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/111400034_0001_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106000051_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106000051_0000_c4.jpg" loading="lazy" alt="test/106000051_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 68.4% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106000051_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/103400038_0001_c1.jpg"><img src="../../processed/dataset-v1/test/103400038_0001_c1.jpg" loading="lazy" alt="test/103400038_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 68.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/103400038_0001_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111500003_0001_c4.jpg"><img src="../../processed/dataset-v1/test/111500003_0001_c4.jpg" loading="lazy" alt="test/111500003_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 68.1% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111500003_0001_c4.jpg</small></article>
+<article data-pair="7-1">
+<a href="../../processed/dataset-v1/test/106000025_0000_c7.jpg"><img src="../../processed/dataset-v1/test/106000025_0000_c7.jpg" loading="lazy" alt="test/106000025_0000_c7.jpg"></a>
+<h2>树脂 → 死节</h2>
+<p>增强版 68.0% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106000025_0000_c7.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400082_0003_c4.jpg"><img src="../../processed/dataset-v1/test/103400082_0003_c4.jpg" loading="lazy" alt="test/103400082_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 67.4% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/103400082_0003_c4.jpg</small></article>
+<article data-pair="1-2">
+<a href="../../processed/dataset-v1/test/111400030_0000_c1.jpg"><img src="../../processed/dataset-v1/test/111400030_0000_c1.jpg" loading="lazy" alt="test/111400030_0000_c1.jpg"></a>
+<h2>死节 → 缺节</h2>
+<p>增强版 67.2% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400030_0000_c1.jpg</small></article>
+<article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600073_0010_c1.jpg"><img src="../../processed/dataset-v1/test/105600073_0010_c1.jpg" loading="lazy" alt="test/105600073_0010_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 66.8% · 已提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600073_0010_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106100067_0003_c3.jpg"><img src="../../processed/dataset-v1/test/106100067_0003_c3.jpg" loading="lazy" alt="test/106100067_0003_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 66.4% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106100067_0003_c3.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600006_0000_c1.jpg"><img src="../../processed/dataset-v1/test/105600006_0000_c1.jpg" loading="lazy" alt="test/105600006_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 66.0% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600006_0000_c1.jpg</small></article>
+<article data-pair="6-7">
+<a href="../../processed/dataset-v1/test/105600079_0002_c6.jpg"><img src="../../processed/dataset-v1/test/105600079_0002_c6.jpg" loading="lazy" alt="test/105600079_0002_c6.jpg"></a>
+<h2>Quartzity → 树脂</h2>
+<p>增强版 65.4% · 已提示复核</p>
+<p>原 ResNet18 预测为裂纹</p><small>test/105600079_0002_c6.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600034_0002_c4.jpg"><img src="../../processed/dataset-v1/test/105600034_0002_c4.jpg" loading="lazy" alt="test/105600034_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 65.0% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600034_0002_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/104800000_0001_c1.jpg"><img src="../../processed/dataset-v1/test/104800000_0001_c1.jpg" loading="lazy" alt="test/104800000_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 64.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/104800000_0001_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600084_0000_c1.jpg"><img src="../../processed/dataset-v1/test/105600084_0000_c1.jpg" loading="lazy" alt="test/105600084_0000_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 64.2% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600084_0000_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/111400034_0003_c1.jpg"><img src="../../processed/dataset-v1/test/111400034_0003_c1.jpg" loading="lazy" alt="test/111400034_0003_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 63.4% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/111400034_0003_c1.jpg</small></article>
+<article data-pair="4-0">
+<a href="../../processed/dataset-v1/test/111500055_0004_c4.jpg"><img src="../../processed/dataset-v1/test/111500055_0004_c4.jpg" loading="lazy" alt="test/111500055_0004_c4.jpg"></a>
+<h2>活节 → 裂纹</h2>
+<p>增强版 63.3% · 已提示复核</p>
+<p>原 ResNet18 预测为裂纹</p><small>test/111500055_0004_c4.jpg</small></article>
+<article data-pair="2-1">
+<a href="../../processed/dataset-v1/test/106100070_0000_c2.jpg"><img src="../../processed/dataset-v1/test/106100070_0000_c2.jpg" loading="lazy" alt="test/106100070_0000_c2.jpg"></a>
+<h2>缺节 → 死节</h2>
+<p>增强版 62.9% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106100070_0000_c2.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900062_0003_c4.jpg"><img src="../../processed/dataset-v1/test/106900062_0003_c4.jpg" loading="lazy" alt="test/106900062_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 62.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900062_0003_c4.jpg</small></article>
+<article data-pair="4-0">
+<a href="../../processed/dataset-v1/test/111500055_0006_c4.jpg"><img src="../../processed/dataset-v1/test/111500055_0006_c4.jpg" loading="lazy" alt="test/111500055_0006_c4.jpg"></a>
+<h2>活节 → 裂纹</h2>
+<p>增强版 62.1% · 已提示复核</p>
+<p>原 ResNet18 预测为裂纹</p><small>test/111500055_0006_c4.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/106900073_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106900073_0001_c4.jpg" loading="lazy" alt="test/106900073_0001_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 62.0% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900073_0001_c4.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106900083_0001_c3.jpg"><img src="../../processed/dataset-v1/test/106900083_0001_c3.jpg" loading="lazy" alt="test/106900083_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 61.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900083_0001_c3.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/106900061_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106900061_0001_c4.jpg" loading="lazy" alt="test/106900061_0001_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 61.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900061_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400066_0002_c4.jpg"><img src="../../processed/dataset-v1/test/111400066_0002_c4.jpg" loading="lazy" alt="test/111400066_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 61.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400066_0002_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/101700084_0002_c1.jpg"><img src="../../processed/dataset-v1/test/101700084_0002_c1.jpg" loading="lazy" alt="test/101700084_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 61.6% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700084_0002_c1.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/105600027_0002_c3.jpg"><img src="../../processed/dataset-v1/test/105600027_0002_c3.jpg" loading="lazy" alt="test/105600027_0002_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 61.0% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600027_0002_c3.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106100067_0001_c3.jpg"><img src="../../processed/dataset-v1/test/106100067_0001_c3.jpg" loading="lazy" alt="test/106100067_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 60.2% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106100067_0001_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900012_0004_c4.jpg"><img src="../../processed/dataset-v1/test/106900012_0004_c4.jpg" loading="lazy" alt="test/106900012_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 59.7% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900012_0004_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/106900038_0002_c1.jpg"><img src="../../processed/dataset-v1/test/106900038_0002_c1.jpg" loading="lazy" alt="test/106900038_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 58.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900038_0002_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111500059_0000_c4.jpg"><img src="../../processed/dataset-v1/test/111500059_0000_c4.jpg" loading="lazy" alt="test/111500059_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 58.1% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111500059_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/104800003_0001_c1.jpg"><img src="../../processed/dataset-v1/test/104800003_0001_c1.jpg" loading="lazy" alt="test/104800003_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 58.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/104800003_0001_c1.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/106100052_0000_c4.jpg"><img src="../../processed/dataset-v1/test/106100052_0000_c4.jpg" loading="lazy" alt="test/106100052_0000_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 58.0% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106100052_0000_c4.jpg</small></article>
+<article data-pair="6-4">
+<a href="../../processed/dataset-v1/test/105600023_0002_c6.jpg"><img src="../../processed/dataset-v1/test/105600023_0002_c6.jpg" loading="lazy" alt="test/105600023_0002_c6.jpg"></a>
+<h2>Quartzity → 活节</h2>
+<p>增强版 57.6% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600023_0002_c6.jpg</small></article>
+<article data-pair="7-1">
+<a href="../../processed/dataset-v1/test/103400033_0000_c7.jpg"><img src="../../processed/dataset-v1/test/103400033_0000_c7.jpg" loading="lazy" alt="test/103400033_0000_c7.jpg"></a>
+<h2>树脂 → 死节</h2>
+<p>增强版 57.5% · 已提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/103400033_0000_c7.jpg</small></article>
+<article data-pair="6-5">
+<a href="../../processed/dataset-v1/test/103400034_0001_c6.jpg"><img src="../../processed/dataset-v1/test/103400034_0001_c6.jpg" loading="lazy" alt="test/103400034_0001_c6.jpg"></a>
+<h2>Quartzity → 髓心</h2>
+<p>增强版 57.5% · 已提示复核</p>
+<p>原 ResNet18 预测为髓心</p><small>test/103400034_0001_c6.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900077_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106900077_0001_c4.jpg" loading="lazy" alt="test/106900077_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 57.4% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900077_0001_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/113100031_0001_c1.jpg"><img src="../../processed/dataset-v1/test/113100031_0001_c1.jpg" loading="lazy" alt="test/113100031_0001_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 57.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/113100031_0001_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700076_0001_c4.jpg"><img src="../../processed/dataset-v1/test/101700076_0001_c4.jpg" loading="lazy" alt="test/101700076_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 56.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700076_0001_c4.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/113100014_0001_c4.jpg"><img src="../../processed/dataset-v1/test/113100014_0001_c4.jpg" loading="lazy" alt="test/113100014_0001_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 56.6% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/113100014_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700072_0005_c4.jpg"><img src="../../processed/dataset-v1/test/101700072_0005_c4.jpg" loading="lazy" alt="test/101700072_0005_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 56.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700072_0005_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106100060_0001_c4.jpg"><img src="../../processed/dataset-v1/test/106100060_0001_c4.jpg" loading="lazy" alt="test/106100060_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 55.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106100060_0001_c4.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/111500043_0003_c4.jpg"><img src="../../processed/dataset-v1/test/111500043_0003_c4.jpg" loading="lazy" alt="test/111500043_0003_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 55.7% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111500043_0003_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400033_0004_c4.jpg"><img src="../../processed/dataset-v1/test/111400033_0004_c4.jpg" loading="lazy" alt="test/111400033_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 55.7% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/111400033_0004_c4.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/105600060_0003_c4.jpg"><img src="../../processed/dataset-v1/test/105600060_0003_c4.jpg" loading="lazy" alt="test/105600060_0003_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 55.5% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600060_0003_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600025_0002_c1.jpg"><img src="../../processed/dataset-v1/test/105600025_0002_c1.jpg" loading="lazy" alt="test/105600025_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 55.4% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600025_0002_c1.jpg</small></article>
+<article data-pair="2-1">
+<a href="../../processed/dataset-v1/test/105600073_0007_c2.jpg"><img src="../../processed/dataset-v1/test/105600073_0007_c2.jpg" loading="lazy" alt="test/105600073_0007_c2.jpg"></a>
+<h2>缺节 → 死节</h2>
+<p>增强版 55.3% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600073_0007_c2.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/105600023_0008_c1.jpg"><img src="../../processed/dataset-v1/test/105600023_0008_c1.jpg" loading="lazy" alt="test/105600023_0008_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 55.2% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600023_0008_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600083_0007_c4.jpg"><img src="../../processed/dataset-v1/test/105600083_0007_c4.jpg" loading="lazy" alt="test/105600083_0007_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 54.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600083_0007_c4.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/111400034_0002_c1.jpg"><img src="../../processed/dataset-v1/test/111400034_0002_c1.jpg" loading="lazy" alt="test/111400034_0002_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 54.7% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/111400034_0002_c1.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600083_0002_c1.jpg"><img src="../../processed/dataset-v1/test/105600083_0002_c1.jpg" loading="lazy" alt="test/105600083_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 54.7% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600083_0002_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/109700065_0001_c3.jpg"><img src="../../processed/dataset-v1/test/109700065_0001_c3.jpg" loading="lazy" alt="test/109700065_0001_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 54.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/109700065_0001_c3.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106100057_0003_c3.jpg"><img src="../../processed/dataset-v1/test/106100057_0003_c3.jpg" loading="lazy" alt="test/106100057_0003_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 54.0% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/106100057_0003_c3.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/106900070_0000_c3.jpg"><img src="../../processed/dataset-v1/test/106900070_0000_c3.jpg" loading="lazy" alt="test/106900070_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 53.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900070_0000_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400006_0005_c4.jpg"><img src="../../processed/dataset-v1/test/111400006_0005_c4.jpg" loading="lazy" alt="test/111400006_0005_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 52.9% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400006_0005_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/112600008_0002_c1.jpg"><img src="../../processed/dataset-v1/test/112600008_0002_c1.jpg" loading="lazy" alt="test/112600008_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 52.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/112600008_0002_c1.jpg</small></article>
+<article data-pair="1-7">
+<a href="../../processed/dataset-v1/test/105600073_0009_c1.jpg"><img src="../../processed/dataset-v1/test/105600073_0009_c1.jpg" loading="lazy" alt="test/105600073_0009_c1.jpg"></a>
+<h2>死节 → 树脂</h2>
+<p>增强版 52.6% · 已提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/105600073_0009_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111500002_0003_c4.jpg"><img src="../../processed/dataset-v1/test/111500002_0003_c4.jpg" loading="lazy" alt="test/111500002_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 52.5% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111500002_0003_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600074_0008_c4.jpg"><img src="../../processed/dataset-v1/test/105600074_0008_c4.jpg" loading="lazy" alt="test/105600074_0008_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 52.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600074_0008_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/111400064_0001_c4.jpg"><img src="../../processed/dataset-v1/test/111400064_0001_c4.jpg" loading="lazy" alt="test/111400064_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 52.2% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/111400064_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/113100025_0000_c4.jpg"><img src="../../processed/dataset-v1/test/113100025_0000_c4.jpg" loading="lazy" alt="test/113100025_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 52.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/113100025_0000_c4.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/111500048_0000_c1.jpg"><img src="../../processed/dataset-v1/test/111500048_0000_c1.jpg" loading="lazy" alt="test/111500048_0000_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 51.9% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111500048_0000_c1.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/105600065_0006_c4.jpg"><img src="../../processed/dataset-v1/test/105600065_0006_c4.jpg" loading="lazy" alt="test/105600065_0006_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 51.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600065_0006_c4.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/111400014_0000_c3.jpg"><img src="../../processed/dataset-v1/test/111400014_0000_c3.jpg" loading="lazy" alt="test/111400014_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 51.8% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/111400014_0000_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900051_0002_c4.jpg"><img src="../../processed/dataset-v1/test/106900051_0002_c4.jpg" loading="lazy" alt="test/106900051_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 51.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900051_0002_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/113100028_0000_c4.jpg"><img src="../../processed/dataset-v1/test/113100028_0000_c4.jpg" loading="lazy" alt="test/113100028_0000_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 50.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/113100028_0000_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600079_0004_c1.jpg"><img src="../../processed/dataset-v1/test/105600079_0004_c1.jpg" loading="lazy" alt="test/105600079_0004_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 50.9% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600079_0004_c1.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/109700017_0001_c4.jpg"><img src="../../processed/dataset-v1/test/109700017_0001_c4.jpg" loading="lazy" alt="test/109700017_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 50.2% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/109700017_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/101700073_0001_c4.jpg"><img src="../../processed/dataset-v1/test/101700073_0001_c4.jpg" loading="lazy" alt="test/101700073_0001_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 49.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700073_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/105600083_0008_c4.jpg"><img src="../../processed/dataset-v1/test/105600083_0008_c4.jpg" loading="lazy" alt="test/105600083_0008_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 49.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600083_0008_c4.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/105600023_0006_c3.jpg"><img src="../../processed/dataset-v1/test/105600023_0006_c3.jpg" loading="lazy" alt="test/105600023_0006_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 49.8% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/105600023_0006_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/109700066_0004_c4.jpg"><img src="../../processed/dataset-v1/test/109700066_0004_c4.jpg" loading="lazy" alt="test/109700066_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 49.5% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/109700066_0004_c4.jpg</small></article>
+<article data-pair="4-7">
+<a href="../../processed/dataset-v1/test/112600069_0001_c4.jpg"><img src="../../processed/dataset-v1/test/112600069_0001_c4.jpg" loading="lazy" alt="test/112600069_0001_c4.jpg"></a>
+<h2>活节 → 树脂</h2>
+<p>增强版 49.1% · 已提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/112600069_0001_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106100073_0002_c4.jpg"><img src="../../processed/dataset-v1/test/106100073_0002_c4.jpg" loading="lazy" alt="test/106100073_0002_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 49.0% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/106100073_0002_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/104800014_0006_c4.jpg"><img src="../../processed/dataset-v1/test/104800014_0006_c4.jpg" loading="lazy" alt="test/104800014_0006_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 49.0% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/104800014_0006_c4.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/105600068_0000_c3.jpg"><img src="../../processed/dataset-v1/test/105600068_0000_c3.jpg" loading="lazy" alt="test/105600068_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 49.0% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/105600068_0000_c3.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/103400033_0003_c4.jpg"><img src="../../processed/dataset-v1/test/103400033_0003_c4.jpg" loading="lazy" alt="test/103400033_0003_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 48.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/103400033_0003_c4.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/106900038_0004_c4.jpg"><img src="../../processed/dataset-v1/test/106900038_0004_c4.jpg" loading="lazy" alt="test/106900038_0004_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 48.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106900038_0004_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/112600070_0003_c1.jpg"><img src="../../processed/dataset-v1/test/112600070_0003_c1.jpg" loading="lazy" alt="test/112600070_0003_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 47.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/112600070_0003_c1.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/106100009_0002_c3.jpg"><img src="../../processed/dataset-v1/test/106100009_0002_c3.jpg" loading="lazy" alt="test/106100009_0002_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 47.4% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/106100009_0002_c3.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/111500002_0000_c3.jpg"><img src="../../processed/dataset-v1/test/111500002_0000_c3.jpg" loading="lazy" alt="test/111500002_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 46.8% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/111500002_0000_c3.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/104800024_0000_c1.jpg"><img src="../../processed/dataset-v1/test/104800024_0000_c1.jpg" loading="lazy" alt="test/104800024_0000_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 46.5% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/104800024_0000_c1.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/105600037_0000_c3.jpg"><img src="../../processed/dataset-v1/test/105600037_0000_c3.jpg" loading="lazy" alt="test/105600037_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 45.8% · 已提示复核</p>
+<p>原 ResNet18 预测为死节</p><small>test/105600037_0000_c3.jpg</small></article>
+<article data-pair="0-1">
+<a href="../../processed/dataset-v1/test/112600070_0002_c0.jpg"><img src="../../processed/dataset-v1/test/112600070_0002_c0.jpg" loading="lazy" alt="test/112600070_0002_c0.jpg"></a>
+<h2>裂纹 → 死节</h2>
+<p>增强版 45.7% · 已提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/112600070_0002_c0.jpg</small></article>
+<article data-pair="3-1">
+<a href="../../processed/dataset-v1/test/106100009_0000_c3.jpg"><img src="../../processed/dataset-v1/test/106100009_0000_c3.jpg" loading="lazy" alt="test/106100009_0000_c3.jpg"></a>
+<h2>带裂纹的节 → 死节</h2>
+<p>增强版 45.5% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/106100009_0000_c3.jpg</small></article>
+<article data-pair="4-3">
+<a href="../../processed/dataset-v1/test/104800004_0002_c4.jpg"><img src="../../processed/dataset-v1/test/104800004_0002_c4.jpg" loading="lazy" alt="test/104800004_0002_c4.jpg"></a>
+<h2>活节 → 带裂纹的节</h2>
+<p>增强版 45.1% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/104800004_0002_c4.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600007_0002_c1.jpg"><img src="../../processed/dataset-v1/test/105600007_0002_c1.jpg" loading="lazy" alt="test/105600007_0002_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 45.1% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/105600007_0002_c1.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/101700045_0000_c1.jpg"><img src="../../processed/dataset-v1/test/101700045_0000_c1.jpg" loading="lazy" alt="test/101700045_0000_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 43.9% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/101700045_0000_c1.jpg</small></article>
+<article data-pair="6-5">
+<a href="../../processed/dataset-v1/test/103400076_0000_c6.jpg"><img src="../../processed/dataset-v1/test/103400076_0000_c6.jpg" loading="lazy" alt="test/103400076_0000_c6.jpg"></a>
+<h2>Quartzity → 髓心</h2>
+<p>增强版 43.8% · 已提示复核</p>
+<p>原 ResNet18 预测为髓心</p><small>test/103400076_0000_c6.jpg</small></article>
+<article data-pair="1-4">
+<a href="../../processed/dataset-v1/test/105600083_0003_c1.jpg"><img src="../../processed/dataset-v1/test/105600083_0003_c1.jpg" loading="lazy" alt="test/105600083_0003_c1.jpg"></a>
+<h2>死节 → 活节</h2>
+<p>增强版 43.3% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/105600083_0003_c1.jpg</small></article>
+<article data-pair="1-3">
+<a href="../../processed/dataset-v1/test/111400034_0000_c1.jpg"><img src="../../processed/dataset-v1/test/111400034_0000_c1.jpg" loading="lazy" alt="test/111400034_0000_c1.jpg"></a>
+<h2>死节 → 带裂纹的节</h2>
+<p>增强版 42.7% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/111400034_0000_c1.jpg</small></article>
+<article data-pair="3-4">
+<a href="../../processed/dataset-v1/test/105600044_0002_c3.jpg"><img src="../../processed/dataset-v1/test/105600044_0002_c3.jpg" loading="lazy" alt="test/105600044_0002_c3.jpg"></a>
+<h2>带裂纹的节 → 活节</h2>
+<p>增强版 41.4% · 已提示复核</p>
+<p>原 ResNet18 预测为带裂纹的节</p><small>test/105600044_0002_c3.jpg</small></article>
+<article data-pair="7-0">
+<a href="../../processed/dataset-v1/test/104800025_0001_c7.jpg"><img src="../../processed/dataset-v1/test/104800025_0001_c7.jpg" loading="lazy" alt="test/104800025_0001_c7.jpg"></a>
+<h2>树脂 → 裂纹</h2>
+<p>增强版 39.7% · 已提示复核</p>
+<p>原 ResNet18 预测为髓心</p><small>test/104800025_0001_c7.jpg</small></article>
+<article data-pair="4-1">
+<a href="../../processed/dataset-v1/test/112600070_0005_c4.jpg"><img src="../../processed/dataset-v1/test/112600070_0005_c4.jpg" loading="lazy" alt="test/112600070_0005_c4.jpg"></a>
+<h2>活节 → 死节</h2>
+<p>增强版 38.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/112600070_0005_c4.jpg</small></article>
+<article data-pair="0-4">
+<a href="../../processed/dataset-v1/test/112600070_0001_c0.jpg"><img src="../../processed/dataset-v1/test/112600070_0001_c0.jpg" loading="lazy" alt="test/112600070_0001_c0.jpg"></a>
+<h2>裂纹 → 活节</h2>
+<p>增强版 38.8% · 已提示复核</p>
+<p>原 ResNet18 预测为活节</p><small>test/112600070_0001_c0.jpg</small></article>
+<article data-pair="7-0">
+<a href="../../processed/dataset-v1/test/101700068_0000_c7.jpg"><img src="../../processed/dataset-v1/test/101700068_0000_c7.jpg" loading="lazy" alt="test/101700068_0000_c7.jpg"></a>
+<h2>树脂 → 裂纹</h2>
+<p>增强版 36.4% · 已提示复核</p>
+<p>原 ResNet18 预测为树脂</p><small>test/101700068_0000_c7.jpg</small></article></main>
+<script>
+const filter = document.querySelector('#filter');
+filter.onchange = () => document.querySelectorAll('article').forEach(card => {
+  card.hidden = Boolean(filter.value && card.dataset.pair !== filter.value);
+});
+</script></html>

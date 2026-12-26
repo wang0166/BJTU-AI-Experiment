@@ -35,6 +35,25 @@ git lfs pull --include="experiments_paddle/d_r18_unweighted_ce/best.pdparams,exp
 
 最后一条命令只下载两种最终模型的最佳权重；需要全部权重时再运行 `git lfs pull`。下载中断后可重新运行该命令获取缺失文件。仓库中的 `processed/dataset-v1/` 数据集需另行取得。
 
+## 增强版识别
+
+本机双击 [木材缺陷识别网页/Start.cmd](木材缺陷识别网页/Start.cmd) 可启动独立网页。默认选择 DINOv2（增强版融合模型），也可切换到 ResNet18。已裁好的局部图可以直接识别。整板照片可先点击「框选缺陷」，拖框圈住单处缺陷，确认预览再识别。前两名得分接近时会提示复核。
+
+增强版是独立的迁移学习实验，使用 PyTorch 微调并导出 ONNX，在网页上用 CPU 运行。它沿用冻结数据划分，未替换原课程实验的 Paddle 权重、台账或报告。验证准确率 88.65%，全量测试准确率 86.50%。参见[训练与复现](docs/enhanced.md)、[验证集结果](experiments_enhanced/valid/comparison.md)、[测试集结果](experiments_enhanced/test/comparison.md)和[错分图集](experiments_enhanced/test/errors.html)。
+
+## 单张图片试用
+
+在仓库根目录安装 CPU 依赖后，可用正式冻结权重识别一张单缺陷裁剪图：
+
+```powershell
+python -m venv .venv-infer
+& .\.venv-infer\Scripts\python.exe -m pip install -r requirements.txt
+& .\.venv-infer\Scripts\python.exe scripts/predict_image.py "processed/dataset-v1/test/101700000_0000_c1.jpg"
+& .\.venv-infer\Scripts\python.exe scripts/predict_image.py "C:\path\to\your\crop.jpg" --model vgg11_bn
+```
+
+CPU 默认优先加载 `models/enhanced/`，增强版文件缺失或加载失败时回退至 ResNet18。用 `--model enhanced` 可明确要求增强版。用 `--model resnet18` 或 `--model vgg11_bn` 可运行旧模型。输出为概率最高的三个类别。请使用单个缺陷的 RGB 裁剪图，其他尺寸会缩放到 224×224。所有模型都需要 `processed/dataset-v1/class_mapping.json`。旧模型还需要 `experiments_paddle/*/best.pdparams`，可按上文运行 `git lfs pull` 下载。增强版 ONNX 文件在本地生成，未包含在旧模型的 LFS 发布中。
+
 ## Windows CUDA 环境
 
 项目使用 Python 3.11、PaddlePaddle GPU 3.3.0 和 CUDA 11.8 软件源。创建专用环境后，在仓库根目录运行：

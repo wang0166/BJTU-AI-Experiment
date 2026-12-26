@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>木材表面缺陷识别</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f4ee; color: #292822; font: 18px/1.5 "Microsoft YaHei", sans-serif; }
+    main { max-width: 1100px; margin: auto; padding: clamp(24px, 5vw, 65px) 24px; }
+    h1 { margin: 0 0 8px; font-size: clamp(32px, 5vw, 55px); line-height: 1.2; }
+    h2 { margin: 0 0 16px; font-size: 23px; }
+    p { margin: 0 0 16px; }
+    .hint { color: #58554b; }
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    section { min-width: 0; background: white; padding: clamp(16px, 3vw, 30px); border: 1px solid #d9d6cb; border-radius: 12px; }
+    .preview { position: relative; height: 255px; display: flex; align-items: center; justify-content: center; background: #f6f4ee; border-radius: 8px; overflow: hidden; margin: 12px 0 16px; }
+    .preview img, .preview canvas { max-width: 100%; max-height: 100%; flex: none; }
+    .preview canvas { width: min(100%, 255px); height: auto; }
+    .preview img.cropping { cursor: crosshair; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+    #selection { position: absolute; pointer-events: none; outline: 2px solid white; box-shadow: 0 0 0 100vmax #0006; }
+    #crop-tools { margin-bottom: 16px; font-size: 16px; }
+    #crop-tools button { background: white; color: #294939; padding: 6px 12px; }
+    #crop-tools p { margin: 0; }
+    .preview p { margin: 0; }
+    input { display: block; max-width: 100%; margin: 7px 0 0; font: inherit; font-size: 15px; }
+    input::file-selector-button, select, button { padding: 9px 12px; border: 1px solid #6d705e; border-radius: 6px; background: white; color: inherit; font: inherit; }
+    input::file-selector-button { margin-right: 8px; cursor: pointer; }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    button { background: #294939; border-color: #294939; color: white; cursor: pointer; padding-inline: 20px; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #917333; outline-offset: 3px; }
+    #best { font-size: clamp(26px, 3vw, 39px); font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+    #confidence { color: #294939; font-weight: 700; }
+    ol { display: grid; gap: 12px; padding-left: 1.4em; }
+    li > div { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; }
+    progress { width: 100%; height: 10px; accent-color: #477359; }
+    .english { color: #58554b; }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>木材表面缺陷识别</h1>
+    <p class="hint">每次识别一处缺陷。局部图可直接识别，整板照片建议先框选缺陷，裁剪时会留出约 20% 的周边木纹。</p>
+    <div class="panels">
+      <section aria-labelledby="input-heading">
+        <h2 id="input-heading">输入图片</h2>
+        <label for="file">选择图片</label>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/bmp,.bmp" aria-describedby="file-hint">
+        <p class="hint" id="file-hint">JPG、PNG、WebP 或 BMP，最多 15 MB</p>
+        <div class="preview">
+          <p id="placeholder" class="hint">图片预览</p>
+          <img id="preview" alt="原图" draggable="false" hidden>
+          <div id="selection" hidden></div>
+          <canvas id="cropped" role="img" aria-label="待识别的正方形区域" hidden></canvas>
+        </div>
+        <div class="actions" id="crop-tools" hidden>
+          <button id="crop">框选缺陷</button>
+          <button id="clear" hidden>恢复整图</button>
+          <p class="hint" id="crop-hint" role="status"></p>
+        </div>
+        <div class="actions">
+          <label for="model">模型</label>
+          <select id="model">
+            <!-- enhanced-option -->
+            <option value="resnet18">ResNet18</option>
+            <option value="vgg11_bn">VGG11-BN</option>
+          </select>
+          <button id="predict" disabled>识别</button>
+        </div>
+      </section>
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">识别结果</h2>
+        <p id="status" class="hint" role="status">请选择一张图片。</p>
+        <div id="result" hidden>
+          <p id="best"></p>
+          <p id="confidence"></p>
+          <p id="review" role="status" hidden>模型把握较低，建议对照原图复核前两名。</p>
+          <h2>前三名预测</h2>
+          <ol id="ranking"></ol>
+          <p class="hint">置信度表示模型对本次分类的估计。对于八类以外的图片，模型仍会从这八类中给出预测。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const file = document.querySelector('#file');
+    const model = document.querySelector('#model');
+    const button = document.querySelector('#predict');
+    const preview = document.querySelector('#preview');
+    const cropTools = document.querySelector('#crop-tools');
+    const crop = document.querySelector('#crop');
+    const clear = document.querySelector('#clear');
+    const cropHint = document.querySelector('#crop-hint');
+    const selection = document.querySelector('#selection');
+    const cropped = document.querySelector('#cropped');
+    const placeholder = document.querySelector('#placeholder');
+    const status = document.querySelector('#status');
+    const result = document.querySelector('#result');
+    const ranking = document.querySelector('#ranking');
+    const names = {
+      'Crack': '裂纹', 'Dead knot': '死节', 'Knot missing': '缺节',
+      'Knot with crack': '带裂纹的节', 'Live Knot': '活节',
+      'Marrow': '髓心', 'Quartzity': 'Quartzity', 'Resin': '树脂'
+    };
+    const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let previewUrl, drag;
+    let editing = false;
+
+    function resetResult() {
+      const selected = file.files[0];
+      const tooLarge = selected?.size > 15 * 1024 * 1024;
+      result.hidden = true;
+      button.disabled = !selected || tooLarge || editing;
+      status.textContent = tooLarge ? '图片超过 15 MB，请缩小后再试。' :
+        editing ? '请先完成框选或取消。' : selected ? '图片已就绪。' : '请选择一张图片。';
+    }
+
+    function setView(mode) {
+      drag = null;
+      selection.hidden = true;
+      editing = mode === 'edit';
+      cropped.hidden = mode !== 'crop';
+      preview.hidden = !previewUrl || !cropped.hidden;
+      preview.classList.toggle('cropping', editing);
+      crop.hidden = editing;
+      crop.textContent = cropped.hidden ? '框选缺陷' : '重新框选';
+      clear.hidden = mode === 'original';
+      clear.textContent = editing ? '取消框选' : '恢复整图';
+      cropHint.textContent = editing ? '在原图上拖框圈住一处缺陷，松开后预览。' :
+        cropped.hidden ? '将识别整张图' : '仅识别上方选区';
+      resetResult();
+    }
+
+    file.addEventListener('change', () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      cropTools.hidden = true;
+      previewUrl = file.files[0] ? URL.createObjectURL(file.files[0]) : undefined;
+      if (previewUrl) preview.src = previewUrl;
+      else preview.removeAttribute('src');
+      placeholder.hidden = Boolean(previewUrl);
+      placeholder.textContent = '图片预览';
+      setView('original');
+    });
+    preview.addEventListener('load', () => {
+      cropTools.hidden = !previewUrl || file.files[0].size > 15 * 1024 * 1024;
+    });
+    preview.addEventListener('error', () => {
+      if (!previewUrl) return;
+      cropTools.hidden = true;
+      preview.hidden = true;
+      placeholder.hidden = false;
+      placeholder.textContent = '浏览器无法预览这张图片';
+    });
+    model.addEventListener('change', resetResult);
+
+    crop.addEventListener('click', () => setView('edit'));
+    clear.addEventListener('click', () => setView('original'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && editing) setView('original');
+    });
+
+    // Map the visible image (excluding the surrounding margins) to source pixels.
+    const clamp = (n, limit) => Math.min(limit, Math.max(0, n));
+    function imagePoint(event) {
+      const rect = preview.getBoundingClientRect();
+      return {
+        x: clamp((event.clientX - rect.left) / rect.width, 1) * preview.naturalWidth,
+        y: clamp((event.clientY - rect.top) / rect.height, 1) * preview.naturalHeight
+      };
+    }
+
+    function cropSquare(a, b, width, height) {
+      const extent = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+      const side = Math.min(width, height, Math.max(64, Math.round(extent * 1.2)));
+      const x = clamp(Math.round((a.x + b.x - side) / 2), width - side);
+      const y = clamp(Math.round((a.y + b.y - side) / 2), height - side);
+      return {x, y, side};
+    }
+
+    preview.addEventListener('pointerdown', event => {
+      if (!editing || drag || !event.isPrimary || event.button !== 0) return;
+      preview.setPointerCapture(event.pointerId);
+      drag = {id: event.pointerId, start: imagePoint(event)};
+    });
+    function updateSelection(event) {
+      if (drag?.id !== event.pointerId) return;
+      const rect = preview.getBoundingClientRect();
+      const frame = preview.parentElement.getBoundingClientRect();
+      const scale = rect.width / preview.naturalWidth;
+      const end = imagePoint(event);
+      if (Math.max(Math.abs(drag.start.x - end.x), Math.abs(drag.start.y - end.y)) * scale < 4) {
+        selection.hidden = true;
+        return;
+      }
+      const box = cropSquare(drag.start, end, preview.naturalWidth, preview.naturalHeight);
+      selection.hidden = false;
+      selection.style.left = (rect.left - frame.left + box.x * scale) + 'px';
+      selection.style.top = (rect.top - frame.top + box.y * scale) + 'px';
+      selection.style.width = selection.style.height = (box.side * scale) + 'px';
+      return box;
+    }
+    preview.addEventListener('pointermove', updateSelection);
+    function cancelDrag(event) {
+      if (drag?.id === event.pointerId) {
+        drag = null;
+        selection.hidden = true;
+      }
+    }
+    preview.addEventListener('pointercancel', cancelDrag);
+    preview.addEventListener('lostpointercapture', cancelDrag);
+    preview.addEventListener('pointerup', event => {
+      const box = updateSelection(event);
+      if (!box) return cancelDrag(event);
+      const {x, y, side} = box;
+      const size = Math.min(side, 1024);
+      cropped.width = cropped.height = size;
+      const context = cropped.getContext('2d');
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(preview, x, y, side, side, 0, 0, size, size);
+      setView('crop');
+    });
+
+    button.addEventListener('click', async () => {
+      const selected = file.files[0];
+      if (!selected || editing) return;
+      const modelLabel = model.selectedOptions[0].textContent;
+      file.disabled = model.disabled = button.disabled = crop.disabled = clear.disabled = true;
+      result.hidden = true;
+      status.textContent = '正在识别…';
+      try {
+        const body = cropped.hidden ? selected : await new Promise(resolve => cropped.toBlob(resolve, 'image/png'));
+        if (!body) throw new Error('无法生成裁剪图片，请重新框选。');
+        const response = await fetch(`/predict?model=${encodeURIComponent(model.value)}`, { method: 'POST', body });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error);
+        const [best] = data.predictions;
+        document.querySelector('#review').hidden = !data.review;
+        document.querySelector('#best').textContent = names[best.label] ?? best.label;
+        document.querySelector('#confidence').textContent = `置信度 ${percent.format(best.confidence)}`;
+        ranking.replaceChildren(...data.predictions.map(({ label, confidence }) => {
+          const item = document.createElement('li');
+          const line = document.createElement('div');
+          const title = document.createElement('span');
+          title.textContent = names[label] && names[label] !== label ? `${names[label]}（${label}）` : label;
+          const value = document.createElement('strong');
+          value.textContent = percent.format(confidence);
+          const progress = document.createElement('progress');
+          progress.max = 1;
+          progress.value = confidence;
+          progress.setAttribute('aria-hidden', 'true');
+          line.append(title, value);
+          item.append(line, progress);
+          return item;
+        }));
+        status.textContent = `${modelLabel} · ${selected.name}`;
+        result.hidden = false;
+      } catch (error) {
+        status.textContent = error instanceof TypeError ? '连接失败，请确认本机演示程序仍在运行。' : error.message;
+      } finally {
+        file.disabled = model.disabled = button.disabled = crop.disabled = clear.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
